@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrikas Vilniuje · D variantas</title>
+<meta name="description" content="Elektrikas Artūras, Vilnius. Instaliacija, gedimai, kabeliai, apšvietimas, apsaugos įranga. Skambinkite +370 608 26399.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+<style>
+/* Inspiracija: Prinoth Clean Motion (juoda + turkio, energijos srautas)
+   Idea: elektra keliauja nuo tinklo iki jūsų rozetės; kiekviena stotelė yra paslauga
+   Signature: prisegta sekcija, kurioje slenkant srovė teka trasa per 4 stoteles
+   COLOUR/TYPE: #000, turkio #49C5B6, pilka #8A8F8E; Archivo plati */
+:root{color-scheme:light;--bg:#F6F7F5;--ink:#111414;--mut:#4E5554;--t:#49C5B6;--tt:#137A6F;--l:#DDE2E1;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Archivo",system-ui,sans-serif}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+a{color:inherit}
+.c{max-width:1280px;margin:0 auto;padding:0 max(5vw,20px)}
+.wide{font-stretch:125%;font-weight:700;letter-spacing:-.01em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--t);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:30;padding:22px 0;background:linear-gradient(#F6F7F5e6,#F6F7F500)}
+.top .c{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .wm{text-decoration:none;font-size:18px;display:flex;gap:10px;align-items:center}
+.top .wm i{width:10px;height:10px;border-radius:50%;background:var(--t);box-shadow:0 0 12px var(--t)}
+.top nav{display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--mut);transition:color .3s}.top nav a:hover{color:var(--tt)}
+.pill{border:1px solid var(--t);color:var(--tt)!important;padding:10px 18px;border-radius:999px;transition:background-color .3s,color .3s}
+.pill:hover{background:var(--t);color:#000!important}
+@media(max-width:760px){.top nav a:not(.pill){display:none}.top .wm{font-size:14px}.top .pill{padding:8px 14px;font-size:14px}}
+</style>
+<header class="top"><div class="c">
+ <a class="wm wide" href="#hero"><i aria-hidden="true"></i>Vilniaus elektrikas</a>
+ <nav aria-label="Pagrindinė"><a href="#kelias">Darbai</a><a href="#kainos">Kainos</a><a class="pill" href="tel:+37060826399">+370 608 26399</a></nav>
+</div></header>
+
+<main>
+<style>
+.hero{position:relative;display:grid;align-items:end;padding:clamp(130px,16vh,180px) 0 64px;overflow:hidden}
+#flow{position:absolute;inset:0;width:100%;height:100%}
+.hero .c{position:relative;z-index:1;width:100%}
+.h1{font-size:clamp(52px,10vw,170px);line-height:.85;overflow-wrap:break-word}
+.h1 .t{color:var(--tt)}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-top:40px}
+.hero p{font-size:20px;line-height:1.45;color:var(--mut);max-width:34ch}
+.call{display:inline-flex;gap:12px;align-items:center;background:var(--t);color:#000;text-decoration:none;font-weight:700;font-size:18px;padding:18px 28px;border-radius:999px;transition:transform .5s var(--ease)}
+.call:hover{transform:scale(1.04)}.call:active{transform:scale(.98)}
+.wa{display:inline-flex;align-items:center;border:1px solid var(--t);color:var(--tt);text-decoration:none;font-weight:700;font-size:18px;padding:18px 28px;border-radius:999px;transition:background-color .3s,color .3s,transform .5s var(--ease)}
+.wa:hover{background:var(--t);color:#000}.wa:active{transform:scale(.98)}
+.note{position:absolute;right:max(5vw,20px);top:96px;font-size:13px;color:var(--mut);z-index:1}
+</style>
+<section class="hero" id="hero">
+ <canvas id="flow" aria-hidden="true"></canvas>
+ <span class="note">Vizualizacija</span>
+ <div class="c">
+  <h1 class="h1 wide">Vilniaus<br><span class="t">elektrikas</span></h1>
+  <div class="row">
+   <p>Elektros instaliacija, gedimai, apšvietimas ir apsaugos sistemos.</p>
+   <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="call" href="tel:+37060826399">Skambinti +370 608 26399</a><a class="wa" href="https://wa.me/37060826399" target="_blank" rel="noopener">Rašyti</a></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.path{position:relative;border-top:1px solid var(--l)}
+.stage{min-height:100svh;display:grid;grid-template-rows:auto 1fr;padding:96px 0 48px}
+.stage h2{font-size:clamp(30px,4vw,56px);line-height:1}
+.stage .lead{color:var(--mut);margin-top:12px;max-width:44ch}
+.dia{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:32px}
+.dia svg{width:100%;height:auto;display:block;overflow:visible}
+.st{display:grid;gap:12px}
+.st article{border:1px solid var(--l);border-radius:16px;padding:20px 22px;transition:border-color .5s var(--ease),background-color .5s var(--ease)}
+.st article.on{border-color:var(--t);background:#E6F6F4}
+.st h3{font-size:22px;line-height:1.15;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.st h3 b{width:8px;height:8px;border-radius:50%;background:#D3D8D7;transition:background-color .4s,box-shadow .4s;flex:none}
+.st article.on h3 b{background:var(--t);box-shadow:0 0 12px var(--t)}
+.st p{color:var(--mut);font-size:16px}
+@media(max-width:900px){.dia{grid-template-columns:minmax(0,1fr)}.stage{min-height:auto}}
+</style>
+<section class="path" id="kelias">
+ <div class="stage c" id="stage">
+  <div><h2 class="wide">Nuo skydelio iki šviesos</h2><p class="lead">Kiekvienoje elektros kelio vietoje yra darbas, kurį atlieku.</p></div>
+  <div class="dia">
+   <svg viewBox="0 0 720 400" role="img" aria-label="Vizualizacija: srovė teka nuo skydelio laidais iki šviestuvo ir kameros">
+    <defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path id="trk" d="M70 320 H200 C240 320 250 300 250 260 V140 C250 100 270 90 310 90 H440 C480 90 490 110 490 150 V230 C490 270 510 280 550 280 H650" fill="none" stroke="#E3E7E6" stroke-width="10" stroke-linecap="round"/>
+    <path id="live" d="M70 320 H200 C240 320 250 300 250 260 V140 C250 100 270 90 310 90 H440 C480 90 490 110 490 150 V230 C490 270 510 280 550 280 H650" fill="none" stroke="#49C5B6" stroke-width="4" stroke-linecap="round" filter="url(#gl)"/>
+    <g class="node" data-i="0" transform="translate(70 320)"><rect x="-44" y="-62" width="88" height="110" rx="10" fill="#FFFFFF" stroke="#C9CFCE" stroke-width="2"/><g fill="#C9CFCE"><rect x="-32" y="-48" width="14" height="40" rx="3"/><rect x="-14" y="-48" width="14" height="40" rx="3"/><rect x="4" y="-48" width="14" height="40" rx="3"/><rect x="22" y="-48" width="10" height="40" rx="3"/></g><circle class="led" cx="0" cy="26" r="6" fill="#C9CFCE"/></g>
+    <g class="node" data-i="1" transform="translate(250 200)"><rect x="-30" y="-30" width="60" height="60" rx="8" fill="#FFFFFF" stroke="#C9CFCE" stroke-width="2"/><circle class="led" r="10" fill="none" stroke="#C9CFCE" stroke-width="3"/></g>
+    <g class="node" data-i="2" transform="translate(375 90)"><path d="M-40-60H40M0-60V-30" stroke="#C9CFCE" stroke-width="3"/><path d="M-34-30H34L22 0H-22Z" fill="#FFFFFF" stroke="#C9CFCE" stroke-width="2"/><circle class="led" cy="10" r="12" fill="#C9CFCE"/><path class="cone" d="M-22 2 L-90 150 H90 L22 2Z" fill="#F5C542" opacity="0"/></g>
+    <g class="node" data-i="3" transform="translate(650 280)"><rect x="-34" y="-24" width="68" height="40" rx="8" fill="#FFFFFF" stroke="#C9CFCE" stroke-width="2"/><circle class="led" cx="-6" cy="-4" r="11" fill="none" stroke="#C9CFCE" stroke-width="3"/><path d="M28-12 46-22V14L28 4" fill="none" stroke="#C9CFCE" stroke-width="2"/></g>
+    <circle id="spark" r="7" fill="#137A6F" filter="url(#gl)"/>
+   </svg>
+   <div class="st" id="st"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.pr{padding:clamp(80px,10vw,140px) 0;border-top:1px solid var(--l)}
+.pr .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.h2{font-size:clamp(40px,6vw,92px);line-height:.9}
+.pr p{color:var(--mut);max-width:34ch;margin-top:20px}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--l);font-size:18px}
+.pl b{color:var(--tt);font-size:clamp(20px,2.3vw,28px);font-stretch:115%;font-weight:700;white-space:nowrap}
+@media(max-width:860px){.pr .g{grid-template-columns:minmax(0,1fr)}.pl div{font-size:16px}}
+</style>
+<section class="pr" id="kainos">
+ <div class="c g">
+  <div><h2 class="h2 wide">Kainos nuo</h2><p>Atsiųskite nuotrauką per Viber ar WhatsApp, ir pasakysiu tikslią kainą prieš atvykstant.</p></div>
+  <div class="pl" id="pl"></div>
+ </div>
+</section>
+
+<style>
+.end{padding:clamp(80px,12vw,170px) 0 48px;border-top:1px solid var(--l)}
+.big{display:block;font-size:clamp(32px,6vw,96px);line-height:.9;text-decoration:none;overflow-wrap:break-word;transition:color .4s var(--ease)}
+.big:hover{color:var(--tt)}
+.end .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:18px}
+.end .row a{text-decoration:none;border-bottom:1px solid var(--t)}
+.end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding-top:20px;border-top:1px solid var(--l);font-size:14px;color:var(--mut)}
+</style>
+<section class="end" id="kontaktai">
+ <div class="c">
+  <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis, ir sutariame laiką.</p>
+  <a class="big wide" href="tel:+37060826399">+370 608 26399</a>
+  <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><a href="mailto:sarutrak@proton.me">El. paštas</a><span>Vilnius</span></div>
+  <footer><span>Artūras, individuali veikla</span><span>Privatumo politika</span></footer>
+ </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const st=[['Skydelis ir gedimai','Nauja instaliacija, automatai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Apsaugos ir kita elektros įranga','Stebėjimo kameros ir signalizacija.']];
+document.getElementById('st').innerHTML=st.map(s=>`<article><h3 class="wide"><b></b>${s[0]}</h3><p>${s[1]}</p></article>`).join('');
+const pr=[['Lizdo gręžimas rozetei ar jungikliui','nuo 3 €/vnt.'],['Griovelio pjovimas','nuo 3 €/m'],['Dėžutės montavimas','nuo 2 €/vnt.'],['Laido klojimas','nuo 1 €/m'],['Virštinkinis skydelis','nuo 20 €/vnt.'],['Šviestuvo montavimas','nuo 15 €/vnt.'],['Apsaugos sistema','nuo 800 €/kompl.']];
+document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arts=[...document.querySelectorAll('#st article')],nodes=[...document.querySelectorAll('.node')];
+const T='#49C5B6';
+function light(n){arts.forEach((a,i)=>a.classList.toggle('on',i<=n));nodes.forEach((g,i)=>{const on=i<=n,l=g.querySelector('.led'),c=g.querySelector('.cone'),col=c?'#F5C542':T;if(l.getAttribute('fill')!=='none')l.setAttribute('fill',on?col:'#C9CFCE');else l.setAttribute('stroke',on?col:'#C9CFCE');if(c)c.setAttribute('opacity',on?.3:0)})}
+
+/* herojaus srauto drobė */
+const cv=document.getElementById('flow'),cx=cv.getContext('2d');
+let W,H,lines=[];
+function size(){const d=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ lines=Array.from({length:9},(_,i)=>({y:H*(.12+i*.07),a:18+i*6,f:.002+i*.0004,p:Math.random()*6,dots:Array.from({length:3},()=>Math.random())}))}
+size();addEventListener('resize',size);
+function draw(t){cx.clearRect(0,0,W,H);
+ lines.forEach((L,i)=>{cx.beginPath();for(let x=0;x<=W;x+=12){const y=L.y+Math.sin(x*L.f+L.p+t*.0003)*L.a;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.strokeStyle=`rgba(19,122,111,${.12+i*.02})`;cx.lineWidth=1;cx.stroke();
+  L.dots.forEach((d,k)=>{const x=((d+t*.00004*(1+i*.15))%1)*W,y=L.y+Math.sin(x*L.f+L.p+t*.0003)*L.a;cx.beginPath();cx.arc(x,y,2.2,0,7);cx.fillStyle=T;cx.shadowColor=T;cx.shadowBlur=14;cx.fill();cx.shadowBlur=0})})}
+
+const live=document.getElementById('live'),spark=document.getElementById('spark'),Lt=live.getTotalLength();
+function at(p){live.style.strokeDasharray=Lt;live.style.strokeDashoffset=Lt*(1-p);const pt=live.getPointAtLength(Lt*p);spark.setAttribute('cx',pt.x);spark.setAttribute('cy',pt.y);light(p<.02?-1:Math.min(3,Math.floor(p*4.2)))}
+
+if(window.gsap&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.ticker.add((time)=>draw(time*1000));
+ gsap.from('.h1',{yPercent:30,opacity:0,duration:1.2,ease:'expo.out'});
+ gsap.from('.hero .row>*',{y:24,opacity:0,duration:.9,stagger:.1,delay:.3,ease:'expo.out'});
+ at(0);
+ const o={p:0};
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:901px)',()=>{gsap.to(o,{p:1,ease:'none',onUpdate:()=>at(o.p),scrollTrigger:{trigger:'#stage',start:'top top',end:'+=1600',pin:true,scrub:.5,invalidateOnRefresh:true}})});
+ mm.add('(max-width:900px)',()=>{gsap.to(o,{p:1,ease:'none',onUpdate:()=>at(o.p),scrollTrigger:{trigger:'#stage',start:'top 70%',end:'bottom 60%',scrub:.5}})});
+ gsap.utils.toArray('.h2,.pl div,.big').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+}else{draw(0);at(1)}
+}
+</script>
+</body>
+</html>

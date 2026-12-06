@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrikas Vilniuje · G variantas</title>
+<meta name="description" content="Elektrikas Artūras, Vilnius. Instaliacija, gedimai, kabeliai, apšvietimas, apsaugos įranga. Skambinkite +370 608 26399.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<style>
+/* Idea: tamsus butas naktį; vienas jungiklis, ir šviesa užsidega kambarys po kambario
+   Picture: 3D buto maketas (Three.js), vienas aukštas, balkonas, nupjautos sienos
+   Colour/Type: naktis #0B0E14, šilta šviesa #FFC978, diena #F7F5F0; Schibsted Grotesk
+   Visas puslapis pereina iš tamsos į šviesą kartu su butu */
+:root{--bg:#0B0E14;--ink:#EDEBE6;--mut:#8C8F98;--line:#232733;--acc:#FFC978;--ease:cubic-bezier(.16,1,.3,1)}
+body.on{--bg:#F7F5F0;--ink:#16171A;--mut:#5D5E63;--line:#DEDBD2;--acc:#D98A1C}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+a{color:inherit}
+.c{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:16px 0;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background-color 1.2s}
+.top .c{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .wm{font-weight:800;text-decoration:none;font-size:18px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--mut);transition:color .3s}.top nav a:hover{color:var(--ink)}
+@media(max-width:700px){.top nav a:not(:last-child){display:none}}
+</style>
+<header class="top"><div class="c">
+ <a class="wm" href="#hero">Vilniaus elektrikas</a>
+ <nav aria-label="Pagrindinė"><a href="#darbai">Paslaugos</a><a href="#kainos">Kainos</a><a href="tel:+37060826399">+370 608 26399</a></nav>
+</div></header>
+
+<style>
+.lsw{position:fixed;right:max(2.4vw,16px);bottom:max(3vh,16px);z-index:40;display:flex;align-items:center;gap:14px}
+.lsw .tip{font-size:14px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.lsw.used .tip{opacity:0;transform:translateX(8px);pointer-events:none}
+#sw{position:relative;width:78px;height:112px;padding:0;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(160deg,#FBFAF7,#E3E0D8);box-shadow:0 1px 0 #fff inset,0 -2px 0 #CFCBC1 inset,0 18px 38px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.25);transition:transform .4s var(--ease)}
+#sw:hover{transform:translateY(-2px)}
+#sw:active{transform:scale(.97)}
+#sw .rk{position:absolute;left:15px;top:14px;width:48px;height:84px;border-radius:9px;background:linear-gradient(180deg,#F4F2EC 0%,#FFFFFF 46%,#E2DED5 54%,#EFECE5 100%);box-shadow:0 0 0 1px #D2CEC4,0 2px 4px rgba(0,0,0,.12);transform:perspective(220px) rotateX(14deg);transition:transform .22s cubic-bezier(.3,1.6,.5,1),background .22s}
+#sw[aria-pressed=true] .rk{transform:perspective(220px) rotateX(-14deg);background:linear-gradient(180deg,#EFECE5 0%,#E2DED5 46%,#FFFFFF 54%,#F4F2EC 100%)}
+#sw .led{position:absolute;left:50%;top:10px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#FF9B3D;box-shadow:0 0 8px 2px rgba(255,155,61,.8);transition:background-color .3s,box-shadow .3s}
+#sw[aria-pressed=true] .led{background:#9EE37D;box-shadow:0 0 6px 1px rgba(158,227,125,.7)}
+#sw .mk{position:absolute;left:50%;bottom:12px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:#C9C4B9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.lsw:not(.used) .tip{animation:nudge 1.8s ease-in-out infinite}
+@media(max-width:600px){#sw{width:62px;height:90px;border-radius:13px}#sw .rk{left:12px;top:11px;width:38px;height:68px}.lsw .tip{font-size:13px}}
+</style>
+<style>
+#sw{width:110px;height:156px;border-radius:22px}
+#sw .rk{left:21px;top:20px;width:68px;height:116px;border-radius:12px}
+#sw .led{width:8px;height:8px;margin-left:-4px;top:14px}
+#sw .mk{width:20px;margin-left:-10px;bottom:16px}
+.lsw .tip{font-size:16px;padding:10px 16px}
+@media(max-width:600px){#sw{width:84px;height:120px;border-radius:17px}#sw .rk{left:16px;top:15px;width:52px;height:90px}.lsw .tip{font-size:14px}}
+</style>
+<style>
+@media(max-width:600px){
+ .stage{height:44vh!important}
+ .lsw{flex-direction:column;align-items:flex-end;gap:8px;right:14px;bottom:14px}
+ .lsw .tip{font-size:13px;padding:7px 11px}
+ #sw{width:62px;height:90px;border-radius:13px}#sw .rk{left:12px;top:11px;width:38px;height:68px;border-radius:8px}
+ #sw .led{width:6px;height:6px;margin-left:-3px;top:10px}#sw .mk{width:14px;margin-left:-7px;bottom:11px}
+ .acts{padding-right:76px}
+}
+</style>
+<div class="lsw" id="lsw"><span class="tip" aria-hidden="true">Įjunk šviesą</span><button id="sw" type="button" aria-pressed="false"><span class="rk" aria-hidden="true"><span class="led"></span><span class="mk"></span></span><span class="sr" id="swl">Įjungti šviesą</span></button></div>
+
+<style>
+:root{--bg:#17282B;--ink:#EEF3F1;--mut:#9DB1AE;--line:rgba(255,255,255,.14);--acc:#E8915A;--serif:"Newsreader",Georgia,serif}
+body.on{--bg:#A9CBC8;--ink:#1B2422;--mut:#3D5451;--line:rgba(0,0,0,.14);--acc:#8B3A1E}
+
+.h1,.h2,.big,.it h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em}
+.h1{font-size:clamp(48px,6.2vw,104px)}
+.lbls{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lbls span{position:absolute;left:0;top:0;font:500 15px/1 var(--serif);color:#1B2422;background:rgba(255,255,255,.55);padding:7px 12px 7px 22px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:background-color .6s,opacity .6s;opacity:.75}
+.lbls span::before{content:"";position:absolute;left:10px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#7D8B88}
+.lbls.on span{background:#fff;opacity:1}
+.lbls span.pin{background:#8B3A1E;color:#fff;font-size:17px;padding:9px 16px 9px 26px;opacity:1}.lbls span.pin::before{background:#E8915A}
+.lbls span.tv::before{background:#FF3B3B}
+@media(max-width:600px){.lbls span{font-size:12px;padding:5px 9px 5px 18px}.lbls span::before{left:7px}}
+</style>
+<main>
+<style>
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;align-items:center;gap:24px;padding:96px max(5vw,20px) 40px max(5vw,20px,calc((100% - 1440px)/2 + 5vw));margin:0}
+.h1{font-size:clamp(44px,5.6vw,92px);line-height:.88;font-weight:850;letter-spacing:-.05em;overflow-wrap:break-word}
+.hero p{font-size:19px;line-height:1.45;color:var(--mut);max-width:32ch;margin-top:24px;transition:color 1.2s}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.sw{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:18px;line-height:1;font-family:inherit;padding:16px 22px 16px 16px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer;transition:transform .5s var(--ease),background-color .6s var(--ease)}
+.sw:hover{transform:scale(1.03)}.sw:active{transform:scale(.98)}
+.sw .k{width:44px;height:26px;border-radius:999px;background:#2A2F3B;position:relative;transition:background-color .4s}
+.sw .k::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#C9CBD2;transition:transform .4s var(--ease),background-color .4s}
+.sw[aria-pressed=true] .k{background:var(--acc)}.sw[aria-pressed=true] .k::after{transform:translateX(18px);background:#fff}
+.call{display:inline-flex;align-items:center;padding:16px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),background-color 1.2s,color 1.2s}
+.call:hover{transform:scale(1.03)}
+.wa{display:inline-flex;align-items:center;padding:16px 22px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),border-color 1.2s,color 1.2s}
+.wa:hover{transform:scale(1.03)}
+
+.stage{position:absolute;inset:0;z-index:0}
+.hero>div:first-child{position:relative;z-index:1;pointer-events:none}.hero>div:first-child a{pointer-events:auto}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.hint{position:absolute;left:62%;bottom:24px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
+</style>
+<section class="hero" id="hero">
+ <div>
+  <h1 class="h1">Vilniaus<br>elektrikas</h1>
+  <p>Elektros instaliacija, gedimai, apšvietimas ir apsaugos sistemos.</p>
+  <div class="acts">
+   <a class="call" href="tel:+37060826399">Skambinti</a>
+   <a class="wa" href="https://wa.me/37060826399" target="_blank" rel="noopener">Rašyti</a>
+  </div>
+ </div>
+ <div class="stage"><canvas id="gl" aria-label="3D vizualizacija: Vilniaus žemėlapis su senamiesčiu, Nerimi ir televizijos bokštu" role="img"></canvas></div>
+</section>
+
+<style>
+.idx{padding:clamp(72px,10vw,140px) 0}
+.h2{font-size:clamp(40px,6vw,88px);line-height:.92;font-weight:800;letter-spacing:-.045em;margin-bottom:48px}
+.list{border-top:1px solid var(--ink)}
+.it{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .5s var(--ease)}
+.it:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.it h3{font-size:clamp(26px,3.2vw,44px);line-height:1;font-weight:750;letter-spacing:-.03em;transition:transform .55s var(--ease)}
+.it:hover h3{transform:translateX(12px)}
+.it p{color:var(--mut)}
+@media(max-width:760px){.it{grid-template-columns:minmax(0,1fr)}}
+.pr{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
+.pr .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.pr p{color:var(--mut);max-width:34ch}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
+.pl b{font-size:clamp(22px,2.4vw,30px);font-weight:750;letter-spacing:-.02em;white-space:nowrap;color:var(--acc);transition:color 1.2s}
+@media(max-width:860px){.pr .g{grid-template-columns:minmax(0,1fr)}.pl div{font-size:16px}}
+.end{padding:clamp(80px,12vw,170px) 0 48px;border-top:1px solid var(--line)}
+.big{display:block;white-space:nowrap;font-size:clamp(34px,7.4vw,118px);line-height:.88;font-weight:850;letter-spacing:-.055em;text-decoration:none;overflow-wrap:break-word;transition:color .4s}
+.big:hover{color:var(--acc)}
+.end .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:18px}
+.end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<section class="idx" id="darbai"><div class="c"><h2 class="h2">Paslaugos</h2><div class="list" id="list"></div></div></section>
+<section class="pr" id="kainos"><div class="c g"><div><h2 class="h2">Kainos nuo</h2><p>Atsiųskite nuotrauką per Viber ar WhatsApp, ir pasakysiu tikslią kainą prieš atvykstant.</p></div><div class="pl" id="pl"></div></div></section>
+<section class="end" id="kontaktai"><div class="c">
+ <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis, ir sutariame laiką.</p>
+ <a class="big" href="tel:+37060826399">+370 608 26399</a>
+ <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><a href="mailto:sarutrak@proton.me">El. paštas</a><span>Vilnius</span></div>
+ <footer><span>Artūras, individuali veikla</span><span>Privatumo politika</span></footer>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Apsaugos įranga','Stebėjimo kameros ir signalizacija.']];
+document.getElementById('list').innerHTML=it.map(i=>`<a class="it" href="tel:+37060826399"><h3>${i[0]}</h3><p>${i[1]}</p></a>`).join('');
+const pr=[['Lizdo gręžimas rozetei ar jungikliui','nuo 3 €/vnt.'],['Griovelio pjovimas','nuo 3 €/m'],['Dėžutės montavimas','nuo 2 €/vnt.'],['Laido klojimas','nuo 1 €/m'],['Virštinkinis skydelis','nuo 20 €/vnt.'],['Šviestuvo montavimas','nuo 15 €/vnt.'],['Apsaugos sistema','nuo 800 €/kompl.']];
+document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('gl'),sw=document.getElementById('sw'),swl=document.getElementById('swl');
+let on=false;
+let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.textContent=v?'Išjungti šviesą':'Įjungti šviesą';document.getElementById('lsw').classList.add('used');clearTimeout(pageT);
+ const t=window.FLAT?FLAT.set(v):0;document.body.classList.remove('on')}
+sw.addEventListener('click',()=>setLights(!on));
+
+if(window.gsap&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.h1,.hero p,.acts',{y:30,opacity:0,duration:1,stagger:.1,ease:'expo.out'});
+ gsap.from('.stage',{opacity:0,scale:.94,duration:1.4,ease:'expo.out',delay:.2});
+ gsap.utils.toArray('.h2,.it,.pl div,.big').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+}
+}
+</script>
+<script>
+{
+const canvas=document.getElementById('gl');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const G=window.gsap;
+try{
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0,0);
+const camera=new THREE.PerspectiveCamera(28,1,.5,400);const scene=new THREE.Scene();
+let seed=21;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const C=c=>new THREE.Color(c).convertSRGBToLinear();
+const std=(c,o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o||{}));m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();return m};
+const P=(lon,lat)=>[(lon-25.262)*64.4*2,-(lat-54.689)*111*2]; // 1 vnt = 0,5 km
+/* šviesos: naktis -> vakaras */
+const hemi=new THREE.HemisphereLight(0xb9d4ff,0x2a3a3a,.32);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xa9c2ff,.6);sun.position.set(-10,18,8);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-10,right:10,top:9,bottom:-9,near:2,far:60});sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun);
+/* sala */
+const blob=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2;const r=1+.07*Math.sin(a*3+1)+.05*Math.sin(a*5+2)+.03*Math.sin(a*9);blob.push(new THREE.Vector2(Math.cos(a)*7.6*r,Math.sin(a)*5.4*r))}
+const shp=new THREE.Shape(blob);const TH=.7;const lg=new THREE.ExtrudeGeometry(shp,{depth:TH,bevelEnabled:true,bevelThickness:.12,bevelSize:.18,bevelSegments:4,curveSegments:48});lg.rotateX(-Math.PI/2);
+const top=std('#ECEBC3',{roughness:1}),side=std('#D9CCA4',{roughness:1});
+const land=new THREE.Mesh(lg,[top,side]);land.position.y=-TH-.12;land.receiveShadow=true;scene.add(land);
+const inIsland=(x,z)=>{const a=Math.atan2(-z,x);const r=1+.07*Math.sin(a*3+1)+.05*Math.sin(a*5+2)+.03*Math.sin(a*9);return Math.hypot(x/7.6,z/5.4)<r*.93};
+/* Neris ir Vilnia */
+const NER=[[25.17,54.700],[25.20,54.703],[25.225,54.708],[25.243,54.701],[25.252,54.692],[25.262,54.690],[25.270,54.696],[25.280,54.694],[25.290,54.691],[25.300,54.690],[25.315,54.696],[25.34,54.70]].map(([a,b])=>{const [x,z]=P(a,b);return new THREE.Vector3(x,0,z)});
+const ner=new THREE.CatmullRomCurve3(NER);const nPts=ner.getPoints(300);
+const riverMat=std('#7FC3DA',{roughness:.2,metalness:.1,emissive:'#4FA6C4',emissiveIntensity:.55});
+{const g=new THREE.TubeGeometry(ner,300,.26,8,false);const m=new THREE.Mesh(g,riverMat);m.scale.y=.06;m.position.y=.02;scene.add(m)}
+const embank=std('#F4F1E6',{roughness:.9});{const g=new THREE.TubeGeometry(ner,300,.31,8,false);const m=new THREE.Mesh(g,embank);m.scale.y=.03;m.position.y=.01;scene.add(m)}
+const VIL=[[25.296,54.686],[25.300,54.681],[25.303,54.676],[25.31,54.670]].map(([a,b])=>{const [x,z]=P(a,b);return new THREE.Vector3(x,0,z)});
+const vil=new THREE.CatmullRomCurve3(VIL);{const m=new THREE.Mesh(new THREE.TubeGeometry(vil,60,.09,6,false),riverMat);m.scale.y=.08;m.position.y=.02;scene.add(m)}
+const vPts=vil.getPoints(60);
+const dRiver=(x,z)=>{let d=99;for(const p of nPts){const e=Math.hypot(p.x-x,p.z-z);if(e<d)d=e}for(const p of vPts){const e=Math.hypot(p.x-x,p.z-z)+.15;if(e<d)d=e}return d};
+/* tiltai */
+[[25.2755,54.6935],[25.2628,54.6908],[25.2885,54.6915]].forEach(([a,b])=>{const [x,z]=P(a,b);const m=new THREE.Mesh(new THREE.BoxGeometry(.12,.04,.8),std('#F7F5EE'));m.position.set(x,.03,z);m.rotation.y=.25;scene.add(m)});
+/* langų tekstūra */
+const winTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,64,64);for(let y=6;y<60;y+=12)for(let x=5;x<60;x+=12){if(rnd()<.75){g.fillStyle=`hsl(${34+rnd()*10},100%,${60+rnd()*20}%)`;g.fillRect(x,y,6,7)}}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
+/* zonos (šviesos banga nuo centro) */
+const [cx0,cz0]=P(25.262,54.688);
+const RINGS=5;const wallMats=[],roofMats=[];
+for(let i=0;i<RINGS;i++){const w=new THREE.MeshStandardMaterial({color:C('#F3EFE7'),roughness:.8,emissive:C('#FFC77A'),emissiveMap:winTex,emissiveIntensity:0});wallMats.push(w);
+ const g=new THREE.MeshStandardMaterial({color:C('#C9CDD2'),roughness:.7,emissive:C('#FFC77A'),emissiveMap:winTex,emissiveIntensity:0});roofMats.push(g)}
+const ringOf=(x,z)=>Math.min(RINGS-1,Math.floor(Math.hypot(x-cx0,z-cz0)/1.6));
+const occ=[];const free=(x,z,r)=>{for(const o of occ)if(Math.hypot(o[0]-x,o[1]-z)<o[2]+r)return false;return true};
+/* orientyrai (užimta vieta) */
+const LM={tv:P(25.2147,54.6872),ged:P(25.2914,54.6867),cat:P(25.2877,54.6858),cross:P(25.2995,54.6870),seimas:P(25.2627,54.6912),europa:P(25.2785,54.6961),rot:P(25.2873,54.6772),vingis:P(25.235,54.684),pin:P(25.262,54.684)};
+[[LM.tv,.6],[LM.ged,.55],[LM.cat,.35],[LM.cross,.5],[LM.seimas,.4],[LM.europa,.45],[LM.rot,.3],[LM.pin,.25]].forEach(([p,r])=>occ.push([p[0],p[1],r]));
+/* namai: senamiestis su čerpiniais stogais, kiti rajonai pilkesni blokai */
+const B=[];const OT=P(25.286,54.680);
+for(let i=0;i<2600&&B.length<620;i++){const x=(rnd()-.5)*14,z=(rnd()-.5)*10;if(!inIsland(x,z))continue;const dr=dRiver(x,z);if(dr<.42)continue;
+ const dOT=Math.hypot(x-OT[0],z-OT[1]);const dense=dOT<1.6?.95:Math.hypot(x-cx0,z-cz0)<4?.45:.24;if(Math.hypot(x-LM.vingis[0],z-LM.vingis[1])<1.1)continue;if(rnd()>dense)continue;
+ const old=dOT<1.6;const w=old?.16+rnd()*.12:.14+rnd()*.16,d=old?.14+rnd()*.1:.12+rnd()*.12;if(!free(x,z,Math.max(w,d)*.6))continue;occ.push([x,z,Math.max(w,d)*.6]);
+ const h=old?.12+rnd()*.12:(rnd()<.12?.35+rnd()*.35:.12+rnd()*.18);B.push({x,z,w,d,h,old,ry:(rnd()-.5)*.4,ring:ringOf(x,z)})}
+const box=new THREE.BoxGeometry(1,1,1);{const uv=box.attributes.uv;for(let k=0;k<uv.count;k++)uv.setXY(k,uv.getX(k)*1,uv.getY(k)*1)}
+const pyr=new THREE.ConeGeometry(.72,1,4,1);pyr.rotateY(Math.PI/4);
+const roofOrange=[std('#E8915A'),std('#D9764A'),std('#EFA06A')];const flat=std('#BFC3C8');
+const o3=new THREE.Object3D();
+for(let r=0;r<RINGS;r++){const L=B.filter(b=>b.ring===r);if(!L.length)continue;
+ const im=new THREE.InstancedMesh(box,wallMats[r],L.length);im.castShadow=im.receiveShadow=true;
+ L.forEach((b,i)=>{o3.position.set(b.x,b.h/2,b.z);o3.rotation.set(0,b.ry,0);o3.scale.set(b.w,b.h,b.d);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});scene.add(im);
+ const O=L.filter(b=>b.old);[0,1,2].forEach(k=>{const S=O.filter((b,i)=>i%3===k);if(!S.length)return;const rm=new THREE.InstancedMesh(pyr,roofOrange[k],S.length);rm.castShadow=true;S.forEach((b,i)=>{o3.position.set(b.x,b.h+.06,b.z);o3.rotation.set(0,b.ry,0);o3.scale.set(b.w,.12,b.d);o3.updateMatrix();rm.setMatrixAt(i,o3.matrix)});scene.add(rm)});
+ const N=L.filter(b=>!b.old);if(N.length){const fm=new THREE.InstancedMesh(box,flat,N.length);N.forEach((b,i)=>{o3.position.set(b.x,b.h+.01,b.z);o3.rotation.set(0,b.ry,0);o3.scale.set(b.w*1.02,.02,b.d*1.02);o3.updateMatrix();fm.setMatrixAt(i,o3.matrix)});scene.add(fm)}}
+/* medžiai */
+const T=[];for(let i=0;i<6000&&T.length<1100;i++){const x=(rnd()-.5)*15,z=(rnd()-.5)*10.8;if(!inIsland(x,z))continue;if(dRiver(x,z)<.36)continue;if(!free(x,z,.07))continue;const park=Math.hypot(x-LM.vingis[0],z-LM.vingis[1])<1.2;if(!park&&rnd()<.35)continue;T.push({x,z,s:.7+rnd()*.6,cone:rnd()<.45});occ.push([x,z,.06])}
+const coneG=new THREE.ConeGeometry(.07,.24,7);coneG.translate(0,.16,0);const ballG=new THREE.IcosahedronGeometry(.085,1);ballG.translate(0,.13,0);const trunkG=new THREE.CylinderGeometry(.012,.015,.06,5);trunkG.translate(0,.03,0);
+const greens=[std('#3E7D34'),std('#5E9E45'),std('#8DBE5A')];
+[0,1,2].forEach(k=>{const S=T.filter((t,i)=>i%3===k);const cones=S.filter(t=>t.cone),balls=S.filter(t=>!t.cone);
+ [[cones,coneG],[balls,ballG]].forEach(([arr,geo])=>{if(!arr.length)return;const im=new THREE.InstancedMesh(geo,greens[k],arr.length);im.castShadow=true;arr.forEach((t,i)=>{o3.position.set(t.x,0,t.z);o3.rotation.set(0,t.x*3,0);o3.scale.setScalar(t.s);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});scene.add(im)})});
+{const im=new THREE.InstancedMesh(trunkG,std('#8A6A4A'),T.length);T.forEach((t,i)=>{o3.position.set(t.x,0,t.z);o3.rotation.set(0,0,0);o3.scale.setScalar(t.s);o3.updateMatrix();im.setMatrixAt(i,o3.matrix)});scene.add(im)}
+/* orientyrų modeliai */
+const white=std('#F6F3EC',{roughness:.6}),brick=std('#B9583A'),grey=std('#C7CBD0'),glass=std('#9FC3D8',{roughness:.15,metalness:.4,emissive:'#9FD7FF',emissiveIntensity:0});
+const add=(geo,mat,x,y,z,cast=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m};
+const hill=(p,r,h)=>add(new THREE.SphereGeometry(r,24,12,0,Math.PI*2,0,Math.PI/2),std('#7FB35A'),p[0],0,p[1]).scale.y=h/r;
+hill(LM.ged,.45,.38);add(new THREE.CylinderGeometry(.08,.09,.32,8),brick,LM.ged[0],.38+.16,LM.ged[1]);add(new THREE.ConeGeometry(.09,.08,8),std('#8E3B25'),LM.ged[0],.74,LM.ged[1]);
+hill(LM.cross,.5,.42);[-.12,0,.12].forEach(dx=>{add(new THREE.BoxGeometry(.025,.3,.025),white,LM.cross[0]+dx,.42+.15,LM.cross[1]);add(new THREE.BoxGeometry(.12,.025,.025),white,LM.cross[0]+dx,.42+.22,LM.cross[1])});
+add(new THREE.BoxGeometry(.34,.18,.22),white,LM.cat[0],.09,LM.cat[1]);add(new THREE.BoxGeometry(.34,.05,.06),white,LM.cat[0],.2,LM.cat[1]+.13);for(let i=0;i<6;i++)add(new THREE.CylinderGeometry(.012,.012,.17,6),white,LM.cat[0]-.14+i*.056,.085,LM.cat[1]+.13);
+add(new THREE.BoxGeometry(.07,.36,.07),white,LM.cat[0]+.12,.18,LM.cat[1]+.28);add(new THREE.ConeGeometry(.05,.08,4),grey,LM.cat[0]+.12,.4,LM.cat[1]+.28);
+add(new THREE.BoxGeometry(.5,.14,.3),grey,LM.seimas[0],.07,LM.seimas[1]);add(new THREE.BoxGeometry(.22,.3,.18),white,LM.seimas[0]+.1,.15,LM.seimas[1]-.05);
+[[0,0,.95],[.18,.12,.7],[-.17,.1,.55]].forEach(([dx,dz,h])=>add(new THREE.BoxGeometry(.13,h,.13),glass,LM.europa[0]+dx,h/2,LM.europa[1]+dz));
+add(new THREE.BoxGeometry(.26,.14,.16),white,LM.rot[0],.07,LM.rot[1]);add(new THREE.CylinderGeometry(.03,.03,.12,8),white,LM.rot[0],.2,LM.rot[1]);
+/* TV bokštas */
+const tvG=new THREE.Group();tvG.position.set(LM.tv[0],0,LM.tv[1]);scene.add(tvG);
+const tw=std('#E9ECEF',{roughness:.5}),tglow=new THREE.MeshStandardMaterial({color:0x333333,emissive:C('#CFE9FF'),emissiveIntensity:0,roughness:.3});
+const tc=(rt,rb,h,y,m,s=24)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);o.position.y=y+h/2;o.castShadow=true;tvG.add(o);return o};
+tc(.2,.26,.08,0,tw);tc(.05,.11,1.9,.08,tw);tc(.24,.15,.12,1.95,tw);tc(.25,.25,.09,2.07,tglow);tc(.15,.24,.09,2.16,tw);tc(.035,.05,.6,2.25,tw,12);tc(.014,.022,.6,2.85,tw,8);
+const beacon=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),new THREE.MeshBasicMaterial({color:0x441010}));beacon.position.y=3.47;tvG.add(beacon);
+const halo=new THREE.Mesh(new THREE.RingGeometry(.28,.7,48),new THREE.MeshBasicMaterial({color:0xcfe9ff,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));halo.rotation.x=-Math.PI/2;halo.position.y=2.11;tvG.add(halo);
+/* Artūro smeigtukas */
+const pinM=std('#8B3A1E',{roughness:.4});const pin=new THREE.Group();pin.position.set(LM.pin[0],0,LM.pin[1]);
+{const s=new THREE.Mesh(new THREE.SphereGeometry(.09,20,14),pinM);s.position.y=.42;pin.add(s);const c=new THREE.Mesh(new THREE.ConeGeometry(.07,.2,20),pinM);c.rotation.x=Math.PI;c.position.y=.3;pin.add(c);const d=new THREE.Mesh(new THREE.CircleGeometry(.09,20),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.18}));d.rotation.x=-Math.PI/2;d.position.y=.01;pin.add(d)}
+/* debesys */
+const cloudM=std('#FFFFFF',{roughness:1});const clouds=[];
+[[-8,3.2,-4],[7.5,3.6,-5],[8.5,2.6,4.5],[-7.5,2.4,5]].forEach(([x,y,z],i)=>{const g=new THREE.Group();for(let k=0;k<5;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(.45+rnd()*.35,16,12),cloudM);s.position.set((k-2)*.45,(rnd()-.3)*.25,(rnd()-.5)*.4);s.scale.y=.7;g.add(s)}g.position.set(x,y,z);scene.add(g);clouds.push(g)});
+/* šviesos zonos */
+const RL=[];for(let r=0;r<RINGS;r++){const a=r*1.3;const L=new THREE.PointLight(0xffc27a,0,3.5+r,2);L.position.set(cx0+Math.cos(a)*r*1.4,.9,cz0+Math.sin(a)*r*1.1);scene.add(L);RL.push(L)}
+const XL=[];for(let i=0;i<10;i++){const a=i/10*Math.PI*2+.3;const x=Math.cos(a)*5.4,z=Math.sin(a)*3.7;if(!inIsland(x,z))continue;const L=new THREE.PointLight(0xffc27a,0,3.2,2);L.position.set(x,.8,z);scene.add(L);XL.push({L,r:ringOf(x,z)})}
+const tvL=new THREE.PointLight(0xcfe9ff,0,4,2);tvL.position.set(LM.tv[0],2.1,LM.tv[1]);scene.add(tvL);
+/* etiketės */
+const lbl=document.createElement('div');lbl.className='lbls';canvas.parentElement.appendChild(lbl);const labels=[];
+const tag=(t,p,y,cls)=>{const el=document.createElement('span');el.textContent=t;if(cls)el.className=cls;lbl.appendChild(el);labels.push({el,v:new THREE.Vector3(p[0],y,p[1])});return el};
+
+/* kamera */
+const S={R:30,el:.72};let base=-.35,drag=null,last=performance.now(),t0=0;const RAD=8.6;
+const desk=()=>innerWidth>900;
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w)return;renderer.setSize(w,h,false);camera.aspect=w/h;const zoneW=desk()?w*.6:w;const v=THREE.MathUtils.degToRad(camera.fov)/2;const hz=Math.atan(Math.tan(v)*zoneW/h);S.R=RAD/Math.sin(Math.min(v,hz));if(desk())camera.setViewOffset(w,h,-(w*.5-zoneW/2-w*.01),0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);addEventListener('resize',resize);
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;base-=(e.clientX-drag.x)*.006;S.el=Math.max(.45,Math.min(1.3,S.el+(e.clientY-drag.y)*.003));drag.x=e.clientX;drag.y=e.clientY});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+const v3=new THREE.Vector3();let lit=false;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag&&!RM)t0+=dt;const az=base+Math.sin(t0*.15)*.3;const ce=Math.cos(S.el);camera.position.set(S.R*ce*Math.sin(az),S.R*Math.sin(S.el)+.3,S.R*ce*Math.cos(az));camera.lookAt(0,.3,0);
+ clouds.forEach((c,i)=>{c.position.x+=Math.sin(t0*.2+i)*.002});pin.position.y=Math.sin(t0*2)*.03;
+ if(lit)beacon.material.color.setHex(Math.sin(now*.004)>0?0xff3030:0x441010);
+ renderer.render(scene,camera);const w=canvas.clientWidth,h=canvas.clientHeight;
+ labels.forEach(l=>{v3.copy(l.v).project(camera);l.el.style.transform=`translate(${(v3.x*.5+.5)*w}px,${(-v3.y*.5+.5)*h}px) translate(-50%,-100%)`})}
+resize();
+if(G)G.ticker.add(()=>frame(performance.now()));else(function f(n){frame(n);requestAnimationFrame(f)})(performance.now());
+window.FLAT={set(v){lit=v;const d=RM||!G?0:1;const step=.32;
+ if(!G){wallMats.concat(roofMats).forEach(m=>m.emissiveIntensity=v?1.4:0);RL.forEach(L=>L.intensity=v?1.2:0);XL.forEach(o=>o.L.intensity=v?1:0);tglow.emissiveIntensity=v?3:0;halo.material.opacity=v?.45:0;tvL.intensity=v?2:0;return 0}
+ for(let r=0;r<RINGS;r++){const dl=v?r*step*d:0;G.to(wallMats[r],{emissiveIntensity:v?1.5:0,duration:.6*d,delay:dl});G.to(roofMats[r],{emissiveIntensity:v?.9:0,duration:.6*d,delay:dl});G.to(RL[r],{intensity:v?1.3:0,duration:.6*d,delay:dl});XL.forEach(o=>{if(o.r===r)G.to(o.L,{intensity:v?1.1:0,duration:.6*d,delay:dl+.1*d})})}
+ const tdl=v?RINGS*step*d:0;G.to(tglow,{emissiveIntensity:v?3.2:0,duration:.5*d,delay:tdl});G.to(halo.material,{opacity:v?.5:0,duration:.6*d,delay:tdl});G.to(tvL,{intensity:v?2.4:0,duration:.6*d,delay:tdl});G.to(glass,{emissiveIntensity:v?.6:0,duration:.6*d,delay:tdl*.8});
+ G.to(riverMat,{emissiveIntensity:v?.3:.55,duration:1*d,delay:tdl});
+ 
+ if(!v)beacon.material.color.setHex(0x441010);
+ const after=v?tdl+.7*d:0;
+ 
+ 
+ G.delayedCall(v?tdl:0,()=>lbl.classList.toggle('on',v));
+ return v?tdl+.7*d:0}};
+}catch(e){console.error(e);canvas.replaceWith(Object.assign(document.createElement('p'),{textContent:'3D vizualizacija šioje naršyklėje neįsijungė.'}))}
+}
+
+</script>
+<style>
+#sw{width:140px!important;height:200px!important;border-radius:26px!important}
+#sw .rk{left:27px!important;top:26px!important;width:86px!important;height:148px!important;border-radius:15px!important}
+#sw .led{width:10px!important;height:10px!important;margin-left:-5px!important;top:18px!important}
+#sw .mk{width:26px!important;margin-left:-13px!important;bottom:20px!important}
+.lsw .tip{font-size:17px!important;padding:11px 17px!important}
+@media(max-width:900px){.stage{order:1!important;height:46vh!important;margin-top:8px}}
+@media(max-width:600px){
+ #sw{width:92px!important;height:132px!important;border-radius:18px!important}
+ #sw .rk{left:18px!important;top:17px!important;width:56px!important;height:98px!important;border-radius:10px!important}
+ #sw .led{width:8px!important;height:8px!important;margin-left:-4px!important;top:12px!important}
+ #sw .mk{width:18px!important;margin-left:-9px!important;bottom:14px!important}
+ .lsw .tip{font-size:14px!important;padding:8px 12px!important}
+ .acts{padding-right:0!important}
+}
+</style>
+</body>
+</html>

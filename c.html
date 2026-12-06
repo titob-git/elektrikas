@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrikas Vilniuje · C variantas</title>
+<meta name="description" content="Elektrikas Artūras, Vilnius. Instaliacija, gedimai, kabeliai, apšvietimas, apsaugos įranga. Skambinkite +370 608 26399.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+/* Skill: awwwards
+   Idea: trys laidai (rudas fazė, mėlynas nulis, geltonai žalias įžeminimas) bėga per visą puslapį ir slenkant pasiekia lizdą
+   Signature: laidai braižosi kartu su slinkimu; herojuje jie įsijungia į rozetę ir ši užsidega
+   Motion verb: spragteli kaip jungiklis (greitas startas, minkštas sustojimas)
+   COLOUR/TYPE: balta, juoda, trijų laidų spalvos; Schibsted Grotesk */
+:root{color-scheme:light;--bg:#FAFAF7;--ink:#111111;--mut:#5C5C58;--line:#DEDDD6;--L:#7B4A26;--N:#2160C4;--PE:#C9B61B;--PE2:#2E8B3A;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+a{color:inherit}
+.c{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--N);outline-offset:3px}
+.u{text-decoration:none;background:linear-gradient(var(--N),var(--N)) 0 100%/0 2px no-repeat;transition:background-size .5s var(--ease)}
+.u:hover{background-size:100% 2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg id="rail" aria-hidden="true" viewBox="0 0 60 1000" preserveAspectRatio="none">
+ <defs><pattern id="pe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#C9B61B"/><rect x="5" width="5" height="10" fill="#2E8B3A"/></pattern></defs>
+ <path class="w" d="M14 0 C 24 160, 4 320, 14 480 S 24 820, 14 1000" stroke="#7B4A26"/>
+ <path class="w" d="M30 0 C 40 160, 20 320, 30 480 S 40 820, 30 1000" stroke="#2160C4"/>
+ <path class="w" d="M46 0 C 56 160, 36 320, 46 480 S 56 820, 46 1000" stroke="url(#pe)"/>
+</svg>
+<style>
+#rail{position:fixed;left:max(1vw,8px);top:0;width:44px;height:100vh;z-index:0;pointer-events:none}
+#rail .w{fill:none;stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@media(max-width:900px){#rail{display:none}}
+</style>
+
+<style>
+.top{position:fixed;inset:0 0 auto 0;z-index:20;padding:20px 0;mix-blend-mode:difference;color:#fff}
+.top .c{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top .wm{font-weight:800;text-decoration:none;font-size:18px}
+@media(max-width:700px){.top nav a:not(:last-child){display:none}}
+</style>
+<header class="top"><div class="c">
+ <a class="wm" href="#hero">Vilniaus elektrikas</a>
+ <nav aria-label="Pagrindinė"><a class="u" href="#darbai">Paslaugos</a><a class="u" href="#kainos">Kainos</a><a class="u" href="tel:+37060826399">+370 608 26399</a></nav>
+</div></header>
+
+<main>
+<style>
+.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 48px;position:relative;z-index:1}
+.hero .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:center}
+.h1{font-size:clamp(44px,7.2vw,112px);line-height:.86;font-weight:850;letter-spacing:-.055em;overflow-wrap:break-word}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.h1 .ln>span{display:inline-block}
+.hero p{font-size:20px;line-height:1.45;color:var(--mut);max-width:32ch;margin-top:28px}
+.call{display:inline-flex;align-items:center;justify-content:center;min-width:180px;border:2px solid var(--ink);gap:14px;margin-top:32px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:18px;padding:16px 26px;border-radius:999px;transition:transform .5s var(--ease)}
+.call:hover{transform:scale(1.04)}.call:active{transform:scale(.98)}
+.wa{display:inline-flex;align-items:center;justify-content:center;min-width:180px;gap:14px;margin-top:32px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;padding:16px 26px;border-radius:999px;transition:transform .5s var(--ease),background-color .3s,color .3s}
+.wa:hover{background:var(--ink);color:var(--bg)}.wa:active{transform:scale(.98)}
+.call i{width:10px;height:10px;border-radius:50%;background:var(--PE);display:block}
+.sock{width:100%;max-width:460px;justify-self:end}
+.sock svg{display:block;width:100%;height:auto;overflow:visible}
+.sock small{display:block;font-size:13px;color:var(--mut);text-align:right;margin-top:8px}
+@media(max-width:900px){.hero .g{grid-template-columns:minmax(0,1fr)}.sock{justify-self:center;max-width:320px}}
+</style>
+<section class="hero" id="hero">
+ <div class="c g">
+  <div>
+   <h1 class="h1" aria-label="Vilniaus elektrikas"><span class="ln"><span>Vilniaus</span></span><span class="ln"><span>elektrikas</span></span></h1>
+   <p>Elektros instaliacija, gedimai, apšvietimas ir apsaugos sistemos.</p>
+   <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><a class="call" href="tel:+37060826399"><i aria-hidden="true"></i>Skambinti</a><a class="wa" href="https://wa.me/37060826399" target="_blank" rel="noopener">Rašyti</a></div>
+  </div>
+  <figure class="sock" style="margin:0">
+   <svg viewBox="0 0 400 460" role="img" aria-label="Iliustracija: trys laidai jungiasi į rozetę">
+    <defs>
+     <pattern id="pe2" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="14" fill="#C9B61B"/><rect x="7" width="7" height="14" fill="#2E8B3A"/></pattern>
+     <radialGradient id="face" cx=".4" cy=".35"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECEBE5"/></radialGradient>
+     <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000" flood-opacity=".14"/></filter>
+    </defs>
+    <g fill="none" stroke-width="14" stroke-linecap="round">
+     <path class="hw" d="M120 460 C120 400 160 380 170 300" stroke="#7B4A26"/>
+     <path class="hw" d="M200 460 C200 400 200 380 200 300" stroke="#2160C4"/>
+     <path class="hw" d="M280 460 C280 400 240 380 230 300" stroke="url(#pe2)"/>
+    </g>
+    <g filter="url(#sh)"><rect x="50" y="20" width="300" height="300" rx="56" fill="url(#face)" stroke="#DEDDD6" stroke-width="2"/></g>
+    <circle cx="200" cy="170" r="98" fill="#F3F2EC" stroke="#DEDDD6" stroke-width="2"/>
+    <circle cx="160" cy="170" r="13" fill="#2A2A2A"/><circle cx="240" cy="170" r="13" fill="#2A2A2A"/>
+    <rect x="190" y="76" width="20" height="16" rx="4" fill="#BDBCB4"/><rect x="190" y="248" width="20" height="16" rx="4" fill="#BDBCB4"/>
+    <circle id="ind" cx="300" cy="70" r="9" fill="#D8D7D0"/>
+    <circle id="indg" cx="300" cy="70" r="22" fill="#C9B61B" opacity="0"/>
+   </svg>
+   <small>Iliustracija</small>
+  </figure>
+ </div>
+</section>
+
+<style>
+.idx{padding:clamp(72px,10vw,140px) 0;position:relative;z-index:1}
+.h2{font-size:clamp(40px,6vw,88px);line-height:.92;font-weight:800;letter-spacing:-.045em;margin-bottom:48px}
+.list{border-top:1px solid var(--ink)}
+.it{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--ink);position:relative;isolation:isolate}
+.it::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1}
+.it:hover::before{transform:scaleY(1)}
+.it:hover{color:#fff}.it:hover p{color:#fff}
+.it h3{font-size:clamp(26px,3.2vw,44px);line-height:1;font-weight:750;letter-spacing:-.03em;padding-left:8px;transition:transform .55s var(--ease)}
+.it:hover h3{transform:translateX(16px)}
+.it p{color:var(--mut);transition:color .3s}
+.it svg{justify-self:end;margin-right:8px}
+@media(max-width:760px){.it{grid-template-columns:minmax(0,1fr)}.it svg{display:none}}
+</style>
+<section class="idx" id="darbai">
+ <div class="c">
+  <h2 class="h2">Paslaugos</h2>
+  <div class="list" id="list"></div>
+ </div>
+</section>
+
+<style>
+.pr{background:var(--ink);color:var(--bg);padding:clamp(72px,10vw,140px) 0;position:relative;z-index:1}
+.pr .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.pr .h2{color:var(--bg)}
+.pr p{color:#A9A8A2;max-width:34ch}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid #2E2E2C;font-size:18px}
+.pl b{font-size:clamp(22px,2.4vw,30px);font-weight:750;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:860px){.pr .g{grid-template-columns:minmax(0,1fr)}.pl div{font-size:16px}}
+</style>
+<section class="pr" id="kainos">
+ <div class="c g">
+  <div><h2 class="h2">Kainos nuo</h2><p>Atsiųskite nuotrauką per Viber ar WhatsApp, ir pasakysiu tikslią kainą prieš atvykstant.</p></div>
+  <div class="pl" id="pl"></div>
+ </div>
+</section>
+
+<style>
+.end{padding:clamp(80px,12vw,170px) 0 56px;position:relative;z-index:1}
+.big{display:block;font-size:clamp(44px,9vw,150px);line-height:.88;font-weight:850;letter-spacing:-.055em;text-decoration:none;overflow-wrap:break-word;transition:color .4s var(--ease)}
+.big:hover{color:var(--N)}
+.end .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:18px}
+.end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<section class="end" id="kontaktai">
+ <div class="c">
+  <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis, ir sutariame laiką.</p>
+  <a class="big" href="tel:+37060826399">+370 608 26399</a>
+  <div class="row"><a class="u" href="https://wa.me/37060826399">WhatsApp</a><a class="u" href="viber://chat?number=%2B37060826399">Viber</a><a class="u" href="mailto:sarutrak@proton.me">El. paštas</a><span>Vilnius</span></div>
+  <footer><span>Artūras, individuali veikla</span><span>Privatumo politika</span></footer>
+ </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.','#7B4A26'],
+['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.','#2160C4'],
+['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.','#2E8B3A'],
+['Apsaugos įranga','Stebėjimo kameros ir signalizacija.','#111111']];
+document.getElementById('list').innerHTML=it.map(i=>`<a class="it" href="tel:+37060826399" style="--c:${i[2]};text-decoration:none"><h3>${i[0]}</h3><p>${i[1]}</p><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>`).join('');
+const pr=[['Lizdo gręžimas rozetei ar jungikliui','nuo 3 €/vnt.'],['Griovelio pjovimas','nuo 3 €/m'],['Dėžutės montavimas','nuo 2 €/vnt.'],['Laido klojimas','nuo 1 €/m'],['Virštinkinis skydelis','nuo 20 €/vnt.'],['Šviestuvo montavimas','nuo 15 €/vnt.'],['Apsaugos sistema','nuo 800 €/kompl.']];
+document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ind=document.getElementById('ind'),indg=document.getElementById('indg');
+if(window.gsap&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ const hw=[...document.querySelectorAll('.hw')];
+ hw.forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:-L})});
+ const tl=gsap.timeline({defaults:{ease:'expo.out'}});
+ tl.from('.h1 .ln>span',{yPercent:110,duration:1.1,stagger:.1})
+   .from('.hero p,.call,.wa',{y:24,opacity:0,duration:.8,stagger:.08},'-=.7')
+   .from('.sock',{y:60,opacity:0,duration:1},'-=1')
+   .to(hw,{strokeDashoffset:0,duration:.9,stagger:.12,ease:'power3.inOut'},'-=.5')
+   .to(ind,{attr:{fill:'#C9B61B'},duration:.15,ease:'none'})
+   .to(indg,{opacity:.45,duration:.3},'<')
+   .to('.sock svg',{scale:.985,duration:.08,yoyo:true,repeat:1,transformOrigin:'50% 50%'},'<');
+ gsap.to(indg,{opacity:.15,scale:1.25,transformOrigin:'center',transformBox:'fill-box',repeat:-1,yoyo:true,duration:1.8,ease:'sine.inOut',delay:3});
+ const rw=[...document.querySelectorAll('#rail .w')];
+ rw.forEach(p=>{const L=p.getTotalLength();gsap.set(p,{strokeDasharray:L,strokeDashoffset:L})});
+ gsap.to(rw,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.6}});
+ gsap.utils.toArray('.h2,.it,.pl div,.big').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+}else{ind.setAttribute('fill','#C9B61B')}
+}
+</script>
+<style>@media(max-width:600px){.call,.wa{min-width:0!important;flex:1 1 0;padding:16px 12px!important}}</style>
+<style>@media(max-width:900px){#rail{display:block!important;left:2px!important;width:26px!important}.c{padding-left:40px!important}.pl b{font-size:18px!important}.pl div{font-size:15px!important}}</style>
+</body>
+</html>
