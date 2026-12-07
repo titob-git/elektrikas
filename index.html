@@ -1,9 +1,397 @@
-<!DOCTYPE html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Vilniaus elektrikas · variantai</title>
-<style>body{margin:0;font:17px/1.5 system-ui,sans-serif;background:#F4F3EE;color:#16171A}main{max-width:640px;margin:0 auto;padding:48px 20px}h1{font-size:32px;line-height:1.1;margin:0 0 8px}p{color:#5D5E63;margin:0 0 28px}a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;margin-bottom:12px;background:#fff;border:1px solid #DEDBD2;border-radius:14px;text-decoration:none;color:inherit;font-weight:600}a span{font-weight:400;color:#5D5E63;font-size:15px}a:hover{border-color:#16171A}</style></head>
-<body><main><h1>Vilniaus elektrikas</h1><p>5 svetainės dizaino variantai. Pasirinkite, kuris patinka labiausiai.</p>
-<a href="c.html">C variantas <span>Trys laidai ir rozetė</span></a>
-<a href="d.html">D variantas <span>Elektros kelias nuo skydelio</span></a>
-<a href="e.html">E variantas <span>3D butas su šviesos jungikliu</span></a>
-<a href="f.html">F variantas <span>3D Lietuvos žemėlapis</span></a>
-<a href="g.html">G variantas <span>3D Vilniaus žemėlapis</span></a>
-</main></body></html>
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elektrikas Vilniuje · E variantas</title>
+<meta name="description" content="Elektrikas Artūras, Vilnius. Instaliacija, gedimai, kabeliai, apšvietimas, apsaugos įranga. Skambinkite +370 608 26399.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+/* Idea: tamsus butas naktį; vienas jungiklis, ir šviesa užsidega kambarys po kambario
+   Picture: 3D buto maketas (Three.js), vienas aukštas, balkonas, nupjautos sienos
+   Colour/Type: naktis #0B0E14, šilta šviesa #FFC978, diena #F7F5F0; Schibsted Grotesk
+   Visas puslapis pereina iš tamsos į šviesą kartu su butu */
+:root{--bg:#0B0E14;--ink:#EDEBE6;--mut:#8C8F98;--line:#232733;--acc:#FFC978;--ease:cubic-bezier(.16,1,.3,1)}
+body.on{--bg:#F7F5F0;--ink:#16171A;--mut:#5D5E63;--line:#DEDBD2;--acc:#D98A1C}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+a{color:inherit}
+.c{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:20;padding:16px 0;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background-color 1.2s}
+.top .c{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.top .wm{font-weight:800;text-decoration:none;font-size:18px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--mut);transition:color .3s}.top nav a:hover{color:var(--ink)}
+@media(max-width:700px){.top nav a:not(:last-child){display:none}}
+</style>
+<header class="top"><div class="c">
+ <a class="wm" href="#hero">Vilniaus elektrikas</a>
+ <nav aria-label="Pagrindinė"><a href="#darbai">Darbai</a><a href="#kainos">Kainos</a><a href="tel:+37060826399">+370 608 26399</a></nav>
+</div></header>
+
+<style>
+.lsw{position:fixed;right:max(2.4vw,16px);bottom:max(3vh,16px);z-index:40;display:flex;align-items:center;gap:14px}
+.lsw .tip{font-size:14px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);padding:8px 12px;border-radius:999px;white-space:nowrap;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.lsw.used .tip{opacity:0;transform:translateX(8px);pointer-events:none}
+#sw{position:relative;width:78px;height:112px;padding:0;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(160deg,#FBFAF7,#E3E0D8);box-shadow:0 1px 0 #fff inset,0 -2px 0 #CFCBC1 inset,0 18px 38px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.25);transition:transform .4s var(--ease)}
+#sw:hover{transform:translateY(-2px)}
+#sw:active{transform:scale(.97)}
+#sw .rk{position:absolute;left:15px;top:14px;width:48px;height:84px;border-radius:9px;background:linear-gradient(180deg,#F4F2EC 0%,#FFFFFF 46%,#E2DED5 54%,#EFECE5 100%);box-shadow:0 0 0 1px #D2CEC4,0 2px 4px rgba(0,0,0,.12);transform:perspective(220px) rotateX(14deg);transition:transform .22s cubic-bezier(.3,1.6,.5,1),background .22s}
+#sw[aria-pressed=true] .rk{transform:perspective(220px) rotateX(-14deg);background:linear-gradient(180deg,#EFECE5 0%,#E2DED5 46%,#FFFFFF 54%,#F4F2EC 100%)}
+#sw .led{position:absolute;left:50%;top:10px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#FF9B3D;box-shadow:0 0 8px 2px rgba(255,155,61,.8);transition:background-color .3s,box-shadow .3s}
+#sw[aria-pressed=true] .led{background:#9EE37D;box-shadow:0 0 6px 1px rgba(158,227,125,.7)}
+#sw .mk{position:absolute;left:50%;bottom:12px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:#C9C4B9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.lsw:not(.used) .tip{animation:nudge 1.8s ease-in-out infinite}
+@media(max-width:600px){#sw{width:62px;height:90px;border-radius:13px}#sw .rk{left:12px;top:11px;width:38px;height:68px}.lsw .tip{font-size:13px}}
+</style>
+<style>
+#sw{width:110px;height:156px;border-radius:22px}
+#sw .rk{left:21px;top:20px;width:68px;height:116px;border-radius:12px}
+#sw .led{width:8px;height:8px;margin-left:-4px;top:14px}
+#sw .mk{width:20px;margin-left:-10px;bottom:16px}
+.lsw .tip{font-size:16px;padding:10px 16px}
+@media(max-width:600px){#sw{width:84px;height:120px;border-radius:17px}#sw .rk{left:16px;top:15px;width:52px;height:90px}.lsw .tip{font-size:14px}}
+</style>
+<style>
+@media(max-width:600px){
+ .stage{height:44vh!important}
+ .lsw{flex-direction:column;align-items:flex-end;gap:8px;right:14px;bottom:14px}
+ .lsw .tip{font-size:13px;padding:7px 11px}
+ #sw{width:62px;height:90px;border-radius:13px}#sw .rk{left:12px;top:11px;width:38px;height:68px;border-radius:8px}
+ #sw .led{width:6px;height:6px;margin-left:-3px;top:10px}#sw .mk{width:14px;margin-left:-7px;bottom:11px}
+ .acts{padding-right:76px}
+}
+</style>
+<div class="lsw" id="lsw"><span class="tip" aria-hidden="true">Įjunk šviesą</span><button id="sw" type="button" aria-pressed="false"><span class="rk" aria-hidden="true"><span class="led"></span><span class="mk"></span></span><span class="sr" id="swl">Įjungti šviesą</span></button></div>
+
+<main>
+<style>
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;align-items:center;gap:24px;padding:96px max(5vw,20px) 40px;max-width:1440px;margin:0 auto}
+.h1{font-size:clamp(44px,5.6vw,92px);line-height:.88;font-weight:850;letter-spacing:-.05em;overflow-wrap:break-word}
+.hero p{font-size:19px;line-height:1.45;color:var(--mut);max-width:32ch;margin-top:24px;transition:color 1.2s}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.sw{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:18px;line-height:1;font-family:inherit;padding:16px 22px 16px 16px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer;transition:transform .5s var(--ease),background-color .6s var(--ease)}
+.sw:hover{transform:scale(1.03)}.sw:active{transform:scale(.98)}
+.sw .k{width:44px;height:26px;border-radius:999px;background:#2A2F3B;position:relative;transition:background-color .4s}
+.sw .k::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#C9CBD2;transition:transform .4s var(--ease),background-color .4s}
+.sw[aria-pressed=true] .k{background:var(--acc)}.sw[aria-pressed=true] .k::after{transform:translateX(18px);background:#fff}
+.call{display:inline-flex;align-items:center;padding:16px 22px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),background-color 1.2s,color 1.2s}
+.call:hover{transform:scale(1.03)}
+.wa{display:inline-flex;align-items:center;padding:16px 22px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),border-color 1.2s,color 1.2s}
+.wa:hover{transform:scale(1.03)}
+
+.stage{position:absolute;inset:0;z-index:0}
+.hero>div:first-child{position:relative;z-index:1;pointer-events:none}.hero>div:first-child a{pointer-events:auto}
+#gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+#gl:active{cursor:grabbing}
+.hint{position:absolute;left:62%;bottom:24px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
+</style>
+<section class="hero" id="hero">
+ <div>
+  <h1 class="h1">Vilniaus<br>elektrikas</h1>
+  <p>Elektros instaliacija, gedimai, apšvietimas ir apsaugos sistemos.</p>
+  <div class="acts">
+   <a class="call" href="tel:+37060826399">Skambinti</a>
+   <a class="wa" href="https://wa.me/37060826399" target="_blank" rel="noopener">Rašyti</a>
+  </div>
+ </div>
+ <div class="stage"><canvas id="gl" aria-label="3D vizualizacija: butas su balkonu, kuriame įsijungia apšvietimas" role="img"></canvas></div>
+</section>
+
+<style>
+.idx{padding:clamp(72px,10vw,140px) 0}
+.h2{font-size:clamp(40px,6vw,88px);line-height:.92;font-weight:800;letter-spacing:-.045em;margin-bottom:48px}
+.list{border-top:1px solid var(--ink)}
+.it{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .5s var(--ease)}
+.it:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.it h3{font-size:clamp(26px,3.2vw,44px);line-height:1;font-weight:750;letter-spacing:-.03em;transition:transform .55s var(--ease)}
+.it:hover h3{transform:translateX(12px)}
+.it p{color:var(--mut)}
+@media(max-width:760px){.it{grid-template-columns:minmax(0,1fr)}}
+.pr{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
+.pr .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.pr p{color:var(--mut);max-width:34ch}
+.pl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
+.pl b{font-size:clamp(22px,2.4vw,30px);font-weight:750;letter-spacing:-.02em;white-space:nowrap;color:var(--acc);transition:color 1.2s}
+@media(max-width:860px){.pr .g{grid-template-columns:minmax(0,1fr)}.pl div{font-size:16px}}
+.end{padding:clamp(80px,12vw,170px) 0 48px;border-top:1px solid var(--line)}
+.big{display:block;font-size:clamp(44px,9vw,150px);line-height:.88;font-weight:850;letter-spacing:-.055em;text-decoration:none;overflow-wrap:break-word;transition:color .4s}
+.big:hover{color:var(--acc)}
+.end .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:18px}
+.end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<section class="idx" id="darbai"><div class="c"><h2 class="h2">Paslaugos</h2><div class="list" id="list"></div></div></section>
+<section class="pr" id="kainos"><div class="c g"><div><h2 class="h2">Kainos nuo</h2><p>Atsiųskite nuotrauką per Viber ar WhatsApp, ir pasakysiu tikslią kainą prieš atvykstant.</p></div><div class="pl" id="pl"></div></div></section>
+<section class="end" id="kontaktai"><div class="c">
+ <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis, ir sutariame laiką.</p>
+ <a class="big" href="tel:+37060826399">+370 608 26399</a>
+ <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><a href="mailto:sarutrak@proton.me">El. paštas</a><span>Vilnius</span></div>
+ <footer><span>Artūras, individuali veikla</span><span>Privatumo politika</span></footer>
+</div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Apsaugos įranga','Stebėjimo kameros ir signalizacija.']];
+document.getElementById('list').innerHTML=it.map(i=>`<a class="it" href="tel:+37060826399"><h3>${i[0]}</h3><p>${i[1]}</p></a>`).join('');
+const pr=[['Lizdo gręžimas rozetei ar jungikliui','nuo 3 €/vnt.'],['Griovelio pjovimas','nuo 3 €/m'],['Dėžutės montavimas','nuo 2 €/vnt.'],['Laido klojimas','nuo 1 €/m'],['Virštinkinis skydelis','nuo 20 €/vnt.'],['Šviestuvo montavimas','nuo 15 €/vnt.'],['Apsaugos sistema','nuo 800 €/kompl.']];
+document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('gl'),sw=document.getElementById('sw'),swl=document.getElementById('swl');
+let on=false;
+let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.textContent=v?'Išjungti šviesą':'Įjungti šviesą';document.getElementById('lsw').classList.add('used');clearTimeout(pageT);
+ const t=window.FLAT?FLAT.set(v):0;if(v)pageT=setTimeout(()=>document.body.classList.add('on'),(t||0)*1000+250);else document.body.classList.remove('on')}
+sw.addEventListener('click',()=>setLights(!on));
+
+if(window.gsap&&!reduce){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.from('.h1,.hero p,.acts',{y:30,opacity:0,duration:1,stagger:.1,ease:'expo.out'});
+ gsap.from('.stage',{opacity:0,scale:.94,duration:1.4,ease:'expo.out',delay:.2});
+ gsap.utils.toArray('.h2,.it,.pl div,.big').forEach(el=>gsap.from(el,{y:40,opacity:0,duration:.9,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+}
+}
+</script>
+<script>
+{
+const canvas=document.getElementById('gl');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const G=window.gsap;
+try{
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.setClearColor(0x000000,0);
+const camera=new THREE.PerspectiveCamera(28,1,.2,300);
+/* ---------- helpers ---------- */
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const C=c=>new THREE.Color(c).convertSRGBToLinear();
+const P=(lat,lon,y=0)=>new THREE.Vector3((lon-25.272)*643.6,y,-(lat-54.688)*1112);
+const std=(c,o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85,metalness:0},o||{}));m.color.convertSRGBToLinear();m.emissive.convertSRGBToLinear();return m};
+function mk(g,m,x,y,z,parent,cs=true,rs=true){const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);o.castShadow=cs;o.receiveShadow=rs;if(parent)parent.add(o);return o}
+function scaleUV(g,w,h,d){const uv=g.attributes.uv,dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let j=0;j<4;j++){const i=f*4+j;uv.setXY(i,uv.getX(i)*dims[f][0],uv.getY(i)*dims[f][1])}uv.needsUpdate=true;return g}
+/* box by min corner, plan coords (x along length, y up, z depth) */
+function bx(p,x,y,z,w,h,d,m,cs=true){const g=scaleUV(new THREE.BoxGeometry(w,h,d),w,h,d);return mk(g,m,x+w/2,y+h/2,z+d/2,p,cs,true)}
+function cyl(p,x,y,z,rt,rb,h,m,seg=16){return mk(new THREE.CylinderGeometry(rt,rb,h,seg),m,x,y+h/2,z,p)}
+function cvs(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t}
+function rep(t,sx,sy){const c=t.clone();c.wrapS=c.wrapT=THREE.RepeatWrapping;c.repeat.set(sx,sy);c.needsUpdate=true;return c}
+const lerp=(a,b,t)=>a+(b-a)*t;
+/* ---------- textures ---------- */
+const TX={};
+TX.marble=cvs(512,512,(g,w,h)=>{g.fillStyle='#F4F2EE';g.fillRect(0,0,w,h);
+  for(let i=0;i<2600;i++){g.fillStyle=`rgba(${200+rnd()*40|0},${195+rnd()*40|0},${190+rnd()*40|0},.08)`;g.fillRect(rnd()*w,rnd()*h,2+rnd()*6,2+rnd()*6)}
+  const vein=(col,lw,n)=>{for(let k=0;k<n;k++){g.strokeStyle=col;g.lineWidth=lw*(.4+rnd());g.beginPath();let x=rnd()*w,y=rnd()*h,a=rnd()*6.28;g.moveTo(x,y);for(let s=0;s<40;s++){a+=(rnd()-.5)*.7;x+=Math.cos(a)*14;y+=Math.sin(a)*14;g.lineTo(x,y)}g.stroke()}};
+  g.shadowColor='rgba(70,70,70,.6)';g.shadowBlur=8;vein('rgba(95,92,88,.55)',2.6,10);g.shadowBlur=2;vein('rgba(120,116,110,.5)',1.1,18);vein('rgba(170,140,90,.45)',1.6,6);
+  g.shadowBlur=0;g.strokeStyle='rgba(0,0,0,.07)';g.lineWidth=2;g.strokeRect(1,1,w-2,h-2)});
+TX.subway=cvs(256,256,(g,w,h)=>{g.fillStyle='#D9D6D0';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=-1;c<5;c++){const x=c*64+(r%2?32:0),y=r*32;const v=244+rnd()*8|0;g.fillStyle=`rgb(${v},${v},${v-2})`;g.fillRect(x+2,y+2,60,28)}});
+TX.salt=cvs(256,256,(g,w,h)=>{g.fillStyle='#5A2614';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=-1;c<5;c++){const x=c*64+(r%2?32:0),y=r*32;const hue=14+rnd()*16,l=46+rnd()*22;g.fillStyle=`hsl(${hue},${70+rnd()*20}%,${l}%)`;g.fillRect(x+2,y+2,60,28);for(let k=0;k<6;k++){g.fillStyle=`hsla(${hue+10},90%,${l+15}%,.35)`;g.fillRect(x+2+rnd()*50,y+2+rnd()*22,8+rnd()*14,2+rnd()*4)}}});
+TX.mosaic=cvs(256,256,(g,w,h)=>{g.fillStyle='#EAF7F7';g.fillRect(0,0,w,h);for(let y=0;y<16;y++)for(let x=0;x<16;x++){g.fillStyle=`hsl(${182+rnd()*10},${45+rnd()*25}%,${66+rnd()*12}%)`;g.fillRect(x*16+1,y*16+1,14,14)}});
+TX.wood=cvs(256,256,(g,w,h)=>{for(let i=0;i<8;i++){const l=28+rnd()*10;g.fillStyle=`hsl(26,38%,${l}%)`;g.fillRect(0,i*32,w,31);for(let k=0;k<26;k++){g.strokeStyle=`hsla(24,40%,${l-8}%,.35)`;g.beginPath();const y=i*32+rnd()*30;g.moveTo(0,y);g.bezierCurveTo(w*.3,y+rnd()*4-2,w*.6,y+rnd()*4-2,w,y);g.stroke()}g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,i*32+31,w,1)}});
+TX.tiles=cvs(256,256,(g,w,h)=>{g.fillStyle='#6F7378';g.fillRect(0,0,w,h);for(let y=0;y<2;y++)for(let x=0;x<2;x++){const v=128+rnd()*16|0;g.fillStyle=`rgb(${v},${v+3},${v+7})`;g.fillRect(x*128+2,y*128+2,124,124);for(let k=0;k<300;k++){g.fillStyle='rgba(255,255,255,.05)';g.fillRect(x*128+rnd()*124,y*128+rnd()*124,2,2)}}});
+TX.lattice=cvs(256,256,(g,w,h)=>{g.clearRect(0,0,w,h);g.strokeStyle='#A47A50';g.lineWidth=16;g.lineCap='square';for(let i=-4;i<8;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64+256,256);g.stroke();g.beginPath();g.moveTo(i*64+256,0);g.lineTo(i*64,256);g.stroke()}});
+TX.cow=cvs(128,128,(g,w,h)=>{g.fillStyle='#F2EEE8';g.fillRect(0,0,w,h);for(let i=0;i<9;i++){g.fillStyle=pick(['#3B2A20','#6B4A34','#2A211C']);g.beginPath();g.ellipse(rnd()*w,rnd()*h,8+rnd()*18,6+rnd()*12,rnd()*3,0,6.3);g.fill()}});
+TX.caustic=cvs(256,256,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.strokeStyle='rgba(180,255,255,.55)';g.lineWidth=2.5;for(let i=0;i<34;i++){g.beginPath();const x=rnd()*w,y=rnd()*h,r=10+rnd()*22;for(let a=0;a<=6.3;a+=.5){const rr=r*(.7+rnd()*.5);a===0?g.moveTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr):g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.stroke()}});
+TX.blackTile=cvs(256,256,(g,w,h)=>{g.fillStyle='#3a3f42';g.fillRect(0,0,w,h);for(let r=0;r<8;r++)for(let c=-1;c<5;c++){const x=c*64+(r%2?32:0),y=r*32;const v=18+rnd()*10|0;g.fillStyle=`rgb(${v},${v+1},${v+3})`;g.fillRect(x+2,y+2,60,28);g.fillStyle='rgba(255,255,255,.08)';g.fillRect(x+4,y+4,56,4)}});
+TX.caustic.wrapS=TX.caustic.wrapT=THREE.RepeatWrapping;
+/* environment for reflections */
+const pmrem=new THREE.PMREMGenerator(renderer);
+const envScene=new THREE.Scene();
+(function(){const room=new THREE.Mesh(new THREE.BoxGeometry(30,14,30),new THREE.MeshBasicMaterial({color:0xbfb9b1,side:THREE.BackSide}));room.position.y=5;envScene.add(room);
+ const pane=(w,h,x,y,z,ry,c)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.rotation.y=ry;envScene.add(m)};
+ pane(12,6,0,6,-14.5,0,0xffffff);pane(10,5,14.5,5,0,-Math.PI/2,0xfff1de);pane(8,4,-14.5,6,4,Math.PI/2,0xdde8ff);const top=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({color:0xffffff}));top.rotation.x=Math.PI/2;top.position.y=11.9;envScene.add(top)})();
+const envTex=pmrem.fromScene(envScene,.04).texture;
+
+const M={};
+M.marble=std('#ffffff',{map:rep(TX.marble,1/1.2,1/1.2),roughness:.14,envMapIntensity:1});
+M.stair=std('#ffffff',{map:rep(TX.marble,1/1.4,1/1.4),roughness:.18});
+M.edge=std('#E7E3DC',{roughness:.9});
+M.wall=std('#F3F1EC',{roughness:.7});M.cut=std('#6B635C',{roughness:.9});
+M.subway=std('#ffffff',{map:rep(TX.subway,1/.6,1/.6),roughness:.2});
+M.salt=std('#ffffff',{map:rep(TX.salt,1/.8,1/.8),emissiveMap:rep(TX.salt,1/.8,1/.8),emissive:0xff9a5c,emissiveIntensity:.55,roughness:.75});
+M.copper=std('#C27A4A',{metalness:1,roughness:.28});
+M.patina=std('#9C5B37',{metalness:.75,roughness:.45});
+M.mosaic=std('#ffffff',{map:rep(TX.mosaic,1/.4,1/.4),roughness:.2});
+M.water=new THREE.MeshPhysicalMaterial({color:0x3fc3cc,roughness:.04,metalness:0,clearcoat:1,transparent:true,opacity:.72,emissive:0x0a7d8a,emissiveIntensity:.45});
+M.caustic=new THREE.MeshBasicMaterial({map:TX.caustic,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false});
+M.glass=new THREE.MeshPhysicalMaterial({color:0xe6f3f5,roughness:.03,metalness:0,transparent:true,opacity:.17,envMapIntensity:1.8,side:THREE.DoubleSide,depthWrite:false});
+M.frame=std('#1E1E1E',{roughness:.45,metalness:.6});
+M.white=std('#FAFAF8',{roughness:.32});M.matte=std('#F2F0EC',{roughness:.6});
+M.oven=std('#151515',{roughness:.12,metalness:.4});
+M.beige=std('#E4DBCD',{roughness:.95});M.linen=std('#F6F3EE',{roughness:.9});M.tan=std('#C9A884',{roughness:.9});M.green=std('#2E3B33',{roughness:.9});
+M.leather=std('#5A3A28',{roughness:.55});M.wood=std('#4A3326',{roughness:.6});M.wardrobe=std('#6A4A35',{roughness:.6});
+M.deck=std('#ffffff',{map:rep(TX.wood,1/1.2,1/1.2),roughness:.8});M.tiles=std('#ffffff',{map:rep(TX.tiles,1/1.2,1/1.2),roughness:.8});
+M.lattice=std('#ffffff',{map:rep(TX.lattice,1/1.0,1/1.0),alphaTest:.5,side:THREE.DoubleSide,roughness:.8});
+M.cow=std('#ffffff',{map:rep(TX.cow,1/.6,1/.6),roughness:.9});
+M.black=std('#222222',{roughness:.5,metalness:.5});M.plant=std('#4C7A45',{roughness:.9});M.pot=std('#D9D3C9',{roughness:.8});
+M.fire=new THREE.MeshBasicMaterial({color:0xff7a2a});M.tv=std('#0d0d0d',{roughness:.15,metalness:.3});M.grey=std('#9A9DA0',{roughness:.6});M.blackTile=std('#ffffff',{map:rep(TX.blackTile,1/.6,1/.6),roughness:.15});
+[M.water,M.glass,M.fire].forEach(m=>{m.color.convertSRGBToLinear();m.emissive&&m.emissive.convertSRGBToLinear()});
+function slab(p,pts,mats,th=.24){const s=new THREE.Shape(pts.map(([x,z])=>new THREE.Vector2(x,-z)));const g=new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false});g.rotateX(-Math.PI/2);return mk(g,mats||[M.marble,M.edge],0,-th,0,p,true,true)}
+function wall(p,x1,z1,x2,z2,h=.34,t=.12,mat){const w=Math.abs(x2-x1)||t,d=Math.abs(z2-z1)||t;const x=Math.min(x1,x2)-(x1===x2?t/2:0),z=Math.min(z1,z2)-(z1===z2?t/2:0);bx(p,x,0,z,w,h,d,mat||M.wall);bx(p,x-.002,h,z-.002,w+.004,.015,d+.004,M.cut,false)}
+function glassWall(p,x,z1,z2,h){bx(p,x-.03,0,z1,.06,.05,z2-z1,M.frame);bx(p,x-.03,h-.06,z1,.06,.06,z2-z1,M.frame);const n=Math.max(2,Math.round((z2-z1)/.9));for(let i=0;i<=n;i++)bx(p,x-.03,0,lerp(z1,z2,i/n)-.025,.06,h,.05,M.frame);const gl=mk(new THREE.PlaneGeometry(z2-z1,h),M.glass,x,h/2,(z1+z2)/2,p,false,false);gl.rotation.y=Math.PI/2;bx(p,x-.035,h*.48,z1+.05,.07,.04,.4,M.copper)}
+function lattice(p,x1,z1,x2,z2,h=1.05){const L=Math.hypot(x2-x1,z2-z1);const g=new THREE.PlaneGeometry(L,h);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*L,uv.getY(i)*h);const m=mk(g,M.lattice,(x1+x2)/2,h/2,(z1+z2)/2,p,true,true);m.rotation.y=-Math.atan2(z2-z1,x2-x1);
+  const ry=m.rotation.y;const post=(x,z)=>bx(p,x-.04,0,z-.04,.08,h+.05,.08,M.deck);post(x1,z1);post(x2,z2);const top=mk(new THREE.BoxGeometry(L,.05,.1),M.deck,(x1+x2)/2,h+.03,(z1+z2)/2,p);top.rotation.y=ry}
+function rods(p,pts,y0f,y1,sp=.11){pts.forEach(([x1,z1,x2,z2])=>{const L=Math.hypot(x2-x1,z2-z1),n=Math.floor(L/sp);for(let i=0;i<=n;i++){const x=lerp(x1,x2,i/n),z=lerp(z1,z2,i/n),y0=typeof y0f==='function'?y0f(x,z):y0f;cyl(p,x,y0,z,.012,.012,y1-y0,M.copper,8)}})}
+function plant(p,x,z,s=1){cyl(p,x,0,z,.13*s,.1*s,.3*s,M.pot,14);for(let i=0;i<7;i++){const l=mk(new THREE.SphereGeometry(.12*s,8,6),M.plant,x+(rnd()-.5)*.2*s,.38*s+rnd()*.25*s,z+(rnd()-.5)*.2*s,p);l.scale.set(1,1.5,.6);l.rotation.set(rnd(),rnd()*3,rnd())}}
+function chairBent(p,x,z,ry){const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;p.add(c);cyl(c,0,.44,0,.2,.2,.04,M.wood,20);[[.14,.14],[-.14,.14],[.14,-.14],[-.14,-.14]].forEach(([a,b])=>{const l=cyl(c,a,0,b,.014,.018,.45,M.wood,6)});const hoop=mk(new THREE.TorusGeometry(.17,.016,6,20,Math.PI),M.wood,0,.62,-.17,c);
+  cyl(c,-.17,.46,-.17,.016,.016,.16,M.wood,6);cyl(c,.17,.46,-.17,.016,.016,.16,M.wood,6)}
+function stool(p,x,z){const c=new THREE.Group();c.position.set(x,0,z);p.add(c);cyl(c,0,.72,0,.18,.17,.06,M.leather,20);[0,1,2,3].forEach(i=>{const a=i*Math.PI/2+.78;const l=mk(new THREE.CylinderGeometry(.01,.01,.76,6),M.copper,Math.cos(a)*.13,.37,Math.sin(a)*.13,c);l.rotation.set(Math.sin(a)*.12,0,-Math.cos(a)*.12)});const r=mk(new THREE.TorusGeometry(.15,.008,6,24),M.copper,0,.3,0,c);r.rotation.x=Math.PI/2}
+function bistroChair(p,x,z,ry){const c=new THREE.Group();c.position.set(x,0,z);c.rotation.y=ry;p.add(c);bx(c,-.2,.44,-.2,.4,.03,.4,M.black);bx(c,-.2,.44,-.22,.4,.42,.03,M.black);[[-.18,-.18],[.16,-.18],[-.18,.16],[.16,.16]].forEach(([a,b])=>bx(c,a,0,b,.025,.44,.025,M.black));bx(c,-.17,.475,-.17,.34,.04,.34,M.linen)}
+/* ===== butas D39 pagal planą (63,81 m², balkonas 6,18 m²), šviesus interjeras ===== */
+TX.herr=cvs(512,512,(g,w,h)=>{g.fillStyle='#CDAE86';g.fillRect(0,0,w,h);const C=64,s=32,T=22;for(let c=0;c<8;c++){const dir=c%2?1:-1,x0=c*C,x1=x0+C;for(let y=-96;y<h+96;y+=T){const l=70+rnd()*9,sat=34+rnd()*10;g.fillStyle=`hsl(${30+rnd()*6},${sat}%,${l}%)`;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y+dir*s);g.lineTo(x1,y+dir*s+T);g.lineTo(x0,y+T);g.closePath();g.fill();g.strokeStyle='rgba(120,90,60,.35)';g.lineWidth=1;g.stroke()}}});
+M.herr=std('#ffffff',{map:rep(TX.herr,1/1.6,1/1.6),roughness:.55});
+M.wall=std('#F1EFEB',{roughness:.8});M.grey=std('#BEBBB5',{roughness:.9});M.boucle=std('#E4DBCE',{roughness:1});M.boucle2=std('#D8CDBE',{roughness:1});
+M.oak=std('#CFAE84',{roughness:.6});M.wood=M.oak;M.leather=std('#C9B8A2',{roughness:.8});M.oakL=std('#E2CDAE',{roughness:.6});M.blk=std('#1E1E1E',{roughness:.4,metalness:.5});M.rug=std('#E6DFD3',{roughness:1});M.linen=std('#F7F4EF',{roughness:.9});
+const scene=new THREE.Scene();scene.environment=envTex;
+const hemi=new THREE.HemisphereLight(0xffffff,0xd9cfc2,.06);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xfff2e0,.06);key.position.set(9,20,12);key.castShadow=true;Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:2,far:60});key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0003;key.shadow.normalBias=.02;scene.add(key,key.target);
+const moon=new THREE.DirectionalLight(0x9db4ff,.32);moon.position.set(-12,16,10);scene.add(moon);
+const Lg=new THREE.Group();Lg.position.set(-4.95,0,-4.3);scene.add(Lg);const p=Lg;
+const LIGHTS=[];
+function lamp(x,y,z,max,dist,fix,delay,shadow){const L=new THREE.PointLight(0xffcf9a,0,dist||4.5,2);L.position.set(x,y,z);if(shadow){L.castShadow=true;L.shadow.mapSize.set(512,512);L.shadow.bias=-.002}p.add(L);LIGHTS.push({L,max,fix:fix||[],delay});return L}
+const glow=()=>{const m=new THREE.MeshStandardMaterial({color:0x2a2622,emissive:0xffd2a0,emissiveIntensity:0,roughness:.4});m.emissive.convertSRGBToLinear();return m};
+function spot(x,z,max,dist,delay){const g=glow();cyl(p,x,2.5,z,.14,.14,.03,g,24);cyl(p,x,2.53,z,.004,.004,.25,M.blk,4);return lamp(x,2.35,z,max,dist,[g],delay)}
+function sconce(x,z,nx,nz,delay){const g=glow();const m=cyl(p,x+nx*.07,1.75,z+nz*.07,.045,.045,.32,M.blk,14);const gu=mk(new THREE.CircleGeometry(.04,14),g,x+nx*.07,2.075,z+nz*.07,p,false,false);gu.rotation.x=-Math.PI/2;const gd=mk(new THREE.CircleGeometry(.04,14),g,x+nx*.07,1.745,z+nz*.07,p,false,false);gd.rotation.x=Math.PI/2;return lamp(x+nx*.25,1.9,z+nz*.25,.65,3,[g],delay)}
+const H=2.6,hi=1.15,S_=.34;
+/* grindys */
+slab(p,[[0,0],[4.6,0],[4.6,1.36],[9.9,1.36],[9.9,6.74],[0,6.74]],[M.herr,M.edge]);
+bx(p,.05,.002,.05,2.6,.012,1.5,std('#ffffff',{map:rep(TX.subway,1/.6,1/.6),roughness:.3}),false);
+/* išorinės sienos: tolimos (viršus, dešinė) pilnos, artimos (kairė, apačia) nupjautos */
+wall(p,0,0,2.85,0,H,.3);wall(p,3.85,0,4.6,0,H,.3);bx(p,2.85,2.15,-.15,1.0,H-2.15,.3,M.wall);
+bx(p,2.88,0,-.07,.94,2.1,.05,M.oak);bx(p,3.7,1.0,-.05,.12,.03,.04,M.blk);
+wall(p,4.6,0,4.6,1.36,H,.3);wall(p,4.6,1.36,9.9,1.36,H,.3);
+const win=(z1,z2)=>{bx(p,9.84,.85,z1,.12,.05,z2-z1,M.blk);bx(p,9.84,2.25,z1,.12,.05,z2-z1,M.blk);const gl=mk(new THREE.PlaneGeometry(z2-z1,1.4),M.glass,9.9,1.55,(z1+z2)/2,p,false,false);gl.rotation.y=Math.PI/2};
+wall(p,9.9,1.36,9.9,2.4,H,.3,M.grey);wall(p,9.9,3.0,9.9,4.5,H,.3,M.grey);wall(p,9.9,6.1,9.9,6.74,H,.3,M.grey);
+[[2.4,3.0],[4.5,6.1]].forEach(([a,c])=>{bx(p,9.75,0,a,.3,.85,c-a,M.grey);bx(p,9.75,2.3,a,.3,.3,c-a,M.grey);win(a,c)});
+wall(p,0,0,0,6.74,S_,.3);
+wall(p,0,6.74,.83,6.74,S_,.3);wall(p,2.56,6.74,4.15,6.74,S_,.3);wall(p,5.6,6.74,6.88,6.74,S_,.3);wall(p,8.8,6.74,9.9,6.74,S_,.3);
+[[.83,2.56],[4.15,5.6],[6.88,8.8]].forEach(([a,c])=>bx(p,a,0,6.64,c-a,.05,.2,M.blk));
+/* vidinės sienos */
+wall(p,2.7,0,2.7,.76,hi);wall(p,0,1.6,2.7,1.6,hi);
+wall(p,2.7,1.6,2.7,2.35,hi);wall(p,2.7,3.05,2.7,6.74,hi);
+wall(p,5.9,3.2,5.9,6.74,hi,.12,M.grey);
+/* juodų rėmų stiklo pertvara tarp koridoriaus ir kambario */
+{const z=3.2,x1=2.7,x2=5.9,dg=[4.85,5.5];bx(p,x1,0,z-.03,x2-x1,.05,.06,M.blk);bx(p,x1,2.3,z-.03,x2-x1,.05,.06,M.blk);bx(p,x1,1.15,z-.02,x2-x1,.03,.04,M.blk);
+ [2.7,3.5,4.3,4.85,5.5,5.9].forEach(x=>bx(p,x-.02,0,z-.03,.04,2.35,.06,M.blk));
+ [[2.7,4.85],[5.5,5.9]].forEach(([a,c])=>{const gl=mk(new THREE.PlaneGeometry(c-a,2.3),M.glass,(a+c)/2,1.15,z,p,false,false)})}
+/* balkonas */
+const b=new THREE.Group();p.add(b);bx(b,6.3,-.12,6.89,3.65,.12,1.7,M.tiles);
+[[6.3,8.59,9.95,8.59],[6.3,6.89,6.3,8.59],[9.95,6.89,9.95,8.59]].forEach(([x1,z1,x2,z2])=>{const L=Math.hypot(x2-x1,z2-z1);const gl=mk(new THREE.PlaneGeometry(L,1.0),M.glass,(x1+x2)/2,.5,(z1+z2)/2,b,false,false);gl.rotation.y=-Math.atan2(z2-z1,x2-x1);const t=mk(new THREE.BoxGeometry(L,.04,.06),M.blk,(x1+x2)/2,1.02,(z1+z2)/2,b);t.rotation.y=gl.rotation.y});
+bistroChair(b,7.3,7.8,Math.PI/2);bistroChair(b,8.5,7.8,-Math.PI/2);cyl(b,7.9,0,7.8,.03,.04,.68,M.blk,10);cyl(b,7.9,.68,7.8,.3,.3,.02,M.oak,30);plant(b,9.6,7.2,1.1);
+{const g=glow();cyl(b,7.9,.7,7.8,.06,.06,.12,g,12);lamp(7.9,.95,7.8,.7,2.5,[g],5.2)}
+/* vonia */
+bx(p,.08,0,.08,.7,.55,1.45,M.white);bx(p,.15,.4,.15,.56,.02,1.31,M.water);
+bx(p,.85,0,.06,.6,.8,.45,M.oakL);bx(p,.83,.8,.04,.64,.05,.49,M.marble);bx(p,.9,1.0,.02,.5,.75,.02,std('#dfe6ea',{metalness:1,roughness:.05}));
+{const t=new THREE.Group();t.position.set(1.75,0,.1);p.add(t);bx(t,-.18,0,0,.36,.85,.14,M.white);bx(t,-.16,0,.1,.32,.4,.42,M.white);cyl(t,0,.4,.38,.19,.17,.05,M.white,20)}
+bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M.oven,2.35,.45,.67,p,false,false)}
+{const g=glow();bx(p,.92,1.8,.03,.46,.03,.03,g,false);lamp(1.3,2.1,.8,.9,3,[g],4.4)}
+/* prieškambaris ir koridorius */
+bx(p,4.0,0,.05,.55,2.3,1.95,M.oakL);[.7,1.4].forEach(z=>bx(p,3.97,.95,z,.03,.28,.03,M.blk));
+bx(p,3.0,.001,.3,.95,.01,.7,M.rug,false);
+bx(p,4.7,0,1.4,.65,2.3,.65,M.wall);
+spot(3.4,1.0,.9,4,0);spot(4.3,2.4,.8,4,.6);
+/* miegamasis */
+bx(p,.05,0,1.7,2.6,2.3,.6,M.oakL);[.7,1.35,2.0].forEach(x=>bx(p,x,.95,2.31,.03,.28,.03,M.blk));
+bx(p,.06,0,2.35,.6,2.3,1.15,M.oakL);
+bx(p,.05,0,4.2,.07,1.1,1.8,M.boucle2);bx(p,.12,0,4.3,1.95,.3,1.6,M.oakL);bx(p,.14,.3,4.32,1.92,.2,1.56,M.linen);
+bx(p,.6,.48,4.29,1.4,.05,1.62,M.boucle);bx(p,1.5,.5,4.27,.4,.05,1.66,std('#C9B8A2',{roughness:1}));
+[4.7,5.5].forEach(z=>{const pl=mk(new THREE.BoxGeometry(.3,.14,.6),M.linen,.35,.56,z,p);pl.rotation.z=-.35});
+[[.1,3.75],[.1,5.95]].forEach(([x,z],i)=>{bx(p,x,0,z,.45,.48,.4,M.oak);const g=glow();cyl(p,x+.22,.48,z+.2,.09,.11,.04,M.blk,16);cyl(p,x+.22,.52,z+.2,.012,.012,.28,M.blk,6);cyl(p,x+.22,.78,z+.2,.13,.09,.18,g,18);lamp(x+.3,.95,z+.2,.6,2.3,[g],3.2+i*.1,i===0)});
+bx(p,2.45,.001,3.6,.1,.01,.1,M.rug,false);bx(p,2.3,0,4.7,.3,.5,1.3,M.oakL);bx(p,2.6,.75,4.85,.03,.6,1.0,M.tv);
+bx(p,.7,.001,3.9,1.8,.01,2.4,M.rug,false);
+spot(1.35,3.9,.9,5,3);
+/* antras kambarys */
+bx(p,2.8,0,3.3,1.4,2.3,.6,M.oakL);bx(p,2.8,0,4.7,.85,.45,1.45,M.boucle2);bx(p,2.8,0,4.7,.2,.8,1.45,M.boucle2);bx(p,2.8,.45,4.72,.82,.12,1.41,M.linen);
+bx(p,5.05,.72,5.5,.8,.04,.6,M.oak);[[5.07,5.52],[5.8,5.52],[5.07,6.05],[5.8,6.05]].forEach(([x,z])=>bx(p,x,0,z,.03,.72,.03,M.blk));
+chairBent(p,5.45,5.25,Math.PI);
+{const g=glow();cyl(p,5.7,.76,5.65,.06,.06,.02,M.blk,12);cyl(p,5.7,.78,5.65,.01,.01,.35,M.blk,6);cyl(p,5.7,1.1,5.65,.1,.06,.12,g,14);lamp(5.6,1.05,5.75,.5,2,[g],3.9)}
+plant(p,3.1,6.35,1.0);
+spot(4.3,4.95,.9,5,3.8);
+/* svetainė su virtuve */
+bx(p,6.05,0,1.42,.65,2.25,.6,M.white); // šaldytuvas
+bx(p,6.7,0,1.42,3.0,.86,.6,M.white);bx(p,6.68,.86,1.4,3.04,.04,.64,M.marble);
+bx(p,7.15,.885,1.55,.5,.005,.36,std('#cfd3d6',{metalness:1,roughness:.2}));cyl(p,7.4,.9,1.6,.015,.015,.3,M.blk,8);
+bx(p,8.85,.885,1.5,.55,.005,.5,M.oven);bx(p,8.87,.12,1.99,.52,.58,.02,M.oven);
+bx(p,6.7,1.5,1.42,3.0,.7,.35,M.oakL);
+{const g=glow();bx(p,6.75,1.48,1.72,2.9,.02,.04,g,false);lamp(8.2,1.3,2.0,.8,3,[g],1)}
+spot(7.6,2.3,.8,4.5,1.1);
+cyl(p,7.79,0,3.6,.2,.26,.05,M.blk,24);cyl(p,7.79,.05,3.6,.05,.05,.68,M.blk,12);cyl(p,7.79,.73,3.6,.5,.5,.035,M.oak,40);
+[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>chairBent(p,7.79+a*.5,3.6+c*.5,Math.atan2(a,c)+Math.PI));
+{const g=glow();mk(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI/2),M.blk,7.79,2.0,3.6,p);cyl(p,7.79,2.2,3.6,.004,.004,.4,M.blk,4);mk(new THREE.CircleGeometry(.2,24),g,7.79,1.999,3.6,p,false,false).rotation.x=Math.PI/2;lamp(7.79,1.85,3.6,1.5,4.5,[g],1.6,true)}
+bx(p,6.95,.001,4.4,2.5,.012,2.2,M.rug,false);
+bx(p,6.0,0,4.4,.42,.45,1.4,M.white);bx(p,5.99,.75,4.55,.03,.65,1.1,M.tv);
+{const g=glow();bx(p,5.98,.72,4.57,.02,.02,1.06,g,false);lamp(6.2,.9,5.1,.45,2,[g],2.6)}
+/* kampinė boucle sofa */
+bx(p,8.95,0,4.25,.85,.42,2.0,M.boucle);bx(p,9.45,0,4.25,.35,.85,2.0,M.boucle);bx(p,8.95,.42,4.3,.5,.08,1.9,M.boucle2);
+bx(p,8.1,0,5.6,.9,.42,.65,M.boucle);
+[[9.4,4.7],[9.4,5.5]].forEach(([x,z])=>{const c=mk(new THREE.BoxGeometry(.16,.4,.5),M.boucle2,x,.68,z,p);c.rotation.z=.25});
+cyl(p,7.6,0,5.0,.36,.36,.38,M.oak,40);cyl(p,7.6,.38,5.0,.55,.55,.06,M.oak,48);bx(p,7.45,.44,4.85,.4,.05,.3,M.linen);
+{const a=new THREE.Group();a.position.set(7.95,0,6.25);p.add(a);cyl(a,0,0,0,.4,.38,.42,M.boucle,32);const back=mk(new THREE.CylinderGeometry(.42,.42,.35,32,1,true,Math.PI*.15,Math.PI*1.1),M.boucle,0,.6,0,a);back.material.side=THREE.DoubleSide}
+/* lanko formos toršeras */
+{const g=glow();cyl(p,9.55,0,6.35,.2,.2,.03,M.oakL,24);cyl(p,9.55,0,6.35,.015,.015,1.6,M.oakL,8);const arc=mk(new THREE.TorusGeometry(.75,.015,8,24,Math.PI/2),M.oakL,8.8,1.6,6.35,p);
+ const sh=mk(new THREE.SphereGeometry(.24,24,12,0,Math.PI*2,0,Math.PI/2),M.oakL,8.8,2.15,6.35,p);sh.position.y=2.3;sh.position.x=8.8;
+ mk(new THREE.CircleGeometry(.22,24),g,8.8,2.299,6.35,p,false,false).rotation.x=Math.PI/2;lamp(8.8,2.1,6.2,1.0,3.5,[g],2.4)}
+/* sieniniai šviestuvai (kaip nuotraukoje) */
+[3.35,4.15].forEach((z,i)=>sconce(9.75,z,-1,0,2+i*.1));sconce(9.75,6.42,-1,0,2.2);
+[6.9,8.4].forEach((x,i)=>sconce(x,1.21,0,1,2.25+i*.05));
+plant(p,6.55,6.35,1.3);
+Lg.traverse(o=>{if(o.isMesh&&o.material!==M.glass&&o.material!==M.water)o.castShadow=true});
+const loftMats=Object.values(M);loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)m.envMapIntensity=.1});
+/* kamera: modelis visada telpa į savo zoną (sfera r) ir nepalenda po tekstu */
+const S={R:24,az:-.62,el:.7,tx:0,ty:.3,tz:0};let base=-.62,drag=null,last=performance.now(),t0=0;const RAD=6.9;
+const host=canvas.parentElement;
+function desk(){return innerWidth>900}
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w)return;renderer.setSize(w,h,false);camera.aspect=w/h;
+ const zoneW=desk()?w*.56:w;const v=THREE.MathUtils.degToRad(camera.fov)/2;const hz=Math.atan(Math.tan(v)*zoneW/h);
+ S.R=RAD/Math.sin(Math.min(v,hz))*1.02;
+ if(desk())camera.setViewOffset(w,h,-(w*.5-zoneW/2-w*.02),0,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);addEventListener('resize',resize);
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;base-=(e.clientX-drag.x)*.006;S.el=Math.max(.35,Math.min(1.25,S.el+(e.clientY-drag.y)*.003));drag.x=e.clientX;drag.y=e.clientY});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+function placeCam(){const ce=Math.cos(S.el);camera.position.set(S.tx+S.R*ce*Math.sin(S.az),S.ty+S.R*Math.sin(S.el),S.tz+S.R*ce*Math.cos(S.az));camera.lookAt(S.tx,S.ty,S.tz)}
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag&&!RM)t0+=dt;S.az=base+Math.sin(t0*.18)*.35;placeCam();renderer.render(scene,camera)}
+resize();placeCam();
+if(G)G.ticker.add(()=>frame(performance.now()));else(function f(n){frame(n);requestAnimationFrame(f)})(performance.now());
+window.FLAT={set(on){const d=RM||!G?0:1;const total=on?(Math.max(...LIGHTS.map(l=>l.delay))*.22+.5)*d:0;
+ LIGHTS.forEach(l=>{const dl=on?l.delay*.22*d:0;
+  if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?.5*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in'});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:.25*d,delay:dl}))}
+  else{l.L.intensity=on?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=on?2.4:0)}});
+ if(G){loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)G.to(m,{envMapIntensity:on?.45:.1,duration:1.2*d})});G.to(hemi,{intensity:on?.16:.06,duration:1.2*d});G.to(renderer,{toneMappingExposure:on?1.15:.95,duration:1.2*d})}return total}};
+
+}catch(e){console.error(e);canvas.replaceWith(Object.assign(document.createElement('p'),{textContent:'3D vizualizacija šioje naršyklėje neįsijungė.'}))}
+}
+</script>
+<style>
+#sw{width:140px!important;height:200px!important;border-radius:26px!important}
+#sw .rk{left:27px!important;top:26px!important;width:86px!important;height:148px!important;border-radius:15px!important}
+#sw .led{width:10px!important;height:10px!important;margin-left:-5px!important;top:18px!important}
+#sw .mk{width:26px!important;margin-left:-13px!important;bottom:20px!important}
+.lsw .tip{font-size:17px!important;padding:11px 17px!important}
+@media(max-width:900px){.stage{order:1!important;height:46vh!important;margin-top:8px}}
+@media(max-width:600px){
+ #sw{width:92px!important;height:132px!important;border-radius:18px!important}
+ #sw .rk{left:18px!important;top:17px!important;width:56px!important;height:98px!important;border-radius:10px!important}
+ #sw .led{width:8px!important;height:8px!important;margin-left:-4px!important;top:12px!important}
+ #sw .mk{width:18px!important;margin-left:-9px!important;bottom:14px!important}
+ .lsw .tip{font-size:14px!important;padding:8px 12px!important}
+ .acts{padding-right:0!important}
+}
+</style>
+</body>
+</html>
