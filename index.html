@@ -393,5 +393,12 @@ window.FLAT={set(on){const d=RM||!G?0:1;const total=on?(Math.max(...LIGHTS.map(l
  .acts{padding-right:0!important}
 }
 </style>
+<script>
+/* šviesa įsijungia pati, kai lankytojas pradeda slinkti žemyn ir jungiklio dar nespaudė */
+{const sw=document.getElementById('sw'),lsw=document.getElementById('lsw');let done=false;
+ const h=()=>{if(done)return;if(lsw&&lsw.classList.contains('used')){done=true;removeEventListener('scroll',h);return}
+  if(scrollY>innerHeight*.25){done=true;removeEventListener('scroll',h);if(sw&&sw.getAttribute('aria-pressed')!=='true')sw.click()}};
+ addEventListener('scroll',h,{passive:true})}
+</script>
 </body>
 </html>
