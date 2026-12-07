@@ -341,7 +341,7 @@ bx(p,8.95,0,4.25,.85,.42,2.0,M.boucle);bx(p,9.45,0,4.25,.35,.85,2.0,M.boucle);bx
 bx(p,8.1,0,5.6,.9,.42,.65,M.boucle);
 [[9.4,4.7],[9.4,5.5]].forEach(([x,z])=>{const c=mk(new THREE.BoxGeometry(.16,.4,.5),M.boucle2,x,.68,z,p);c.rotation.z=.25});
 cyl(p,7.6,0,5.0,.36,.36,.38,M.oak,40);cyl(p,7.6,.38,5.0,.55,.55,.06,M.oak,48);bx(p,7.45,.44,4.85,.4,.05,.3,M.linen);
-{const a=new THREE.Group();a.position.set(7.95,0,6.25);p.add(a);cyl(a,0,0,0,.4,.38,.42,M.boucle,32);const back=mk(new THREE.CylinderGeometry(.42,.42,.35,32,1,true,Math.PI*.15,Math.PI*1.1),M.boucle,0,.6,0,a);back.material.side=THREE.DoubleSide}
+
 /* lanko formos toršeras */
 {const g=glow();cyl(p,9.55,0,6.35,.2,.2,.03,M.oakL,24);cyl(p,9.55,0,6.35,.015,.015,1.6,M.oakL,8);const arc=mk(new THREE.TorusGeometry(.75,.015,8,24,Math.PI/2),M.oakL,8.8,1.6,6.35,p);
  const sh=mk(new THREE.SphereGeometry(.24,24,12,0,Math.PI*2,0,Math.PI/2),M.oakL,8.8,2.15,6.35,p);sh.position.y=2.3;sh.position.x=8.8;
