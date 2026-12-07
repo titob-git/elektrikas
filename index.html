@@ -394,11 +394,22 @@ window.FLAT={set(on){const d=RM||!G?0:1;const total=on?(Math.max(...LIGHTS.map(l
 }
 </style>
 <script>
-/* šviesa įsijungia pati, kai lankytojas pradeda slinkti žemyn ir jungiklio dar nespaudė */
-{const sw=document.getElementById('sw'),lsw=document.getElementById('lsw');let done=false;
- const h=()=>{if(done)return;if(lsw&&lsw.classList.contains('used')){done=true;removeEventListener('scroll',h);return}
-  if(scrollY>innerHeight*.25){done=true;removeEventListener('scroll',h);if(sw&&sw.getAttribute('aria-pressed')!=='true')sw.click()}};
- addEventListener('scroll',h,{passive:true})}
+/* Pirmas bandymas slinkti: puslapis stovi, įsijungia šviesa, pasikeičia puslapio spalva, tik tada leidžiama slinkti */
+{const sw=document.getElementById('sw'),lsw=document.getElementById('lsw'),root=document.documentElement;
+ let state='idle'; // idle -> locked -> done
+ const keys=['ArrowDown','PageDown','Space',' ','End'];
+ const block=e=>{if(state==='locked'){e.preventDefault();if(scrollY>0)scrollTo(0,0)}};
+ function finish(){state='done';root.style.overflow='';['wheel','touchmove','keydown','scroll'].forEach(t=>removeEventListener(t,t==='keydown'?onKey:t==='scroll'?onScroll:onIntent,{passive:false}))}
+ function start(e){if(state!=='idle')return;
+  if((lsw&&lsw.classList.contains('used'))||(sw&&sw.getAttribute('aria-pressed')==='true')){state='done';return}
+  state='locked';if(e&&e.cancelable)e.preventDefault();root.style.overflow='hidden';if(scrollY>0)scrollTo(0,0);
+  sw&&sw.click();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const t0=performance.now();
+  (function wait(){if(document.body.classList.contains('on')){setTimeout(finish,reduce?50:1300)}else if(performance.now()-t0>6000){finish()}else requestAnimationFrame(wait)})()}
+ function onIntent(e){if(state==='idle'&&scrollY<innerHeight*.5){if(e.type==='wheel'&&e.deltaY<=0)return;start(e)}else block(e)}
+ function onKey(e){if(!keys.includes(e.key)&&!keys.includes(e.code))return;onIntent(e)}
+ function onScroll(){if(state==='idle'&&scrollY>0&&scrollY<innerHeight*.5)start();else if(state==='locked'&&scrollY>0)scrollTo(0,0)}
+ addEventListener('wheel',onIntent,{passive:false});addEventListener('touchmove',onIntent,{passive:false});addEventListener('keydown',onKey);addEventListener('scroll',onScroll,{passive:true})}
 </script>
 </body>
 </html>
