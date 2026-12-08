@@ -19,6 +19,12 @@ body.on{--bg:#F7F5F0;--ink:#16171A;--mut:#5D5E63;--line:#DEDBD2;--acc:#D98A1C}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
 h1,h2,h3,p{margin:0;text-wrap:balance}
+/* šviesa nuo lempos virš puslapio: įsijungia jungikliu arba įjungus visas lempas */
+#rl{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 9% 3.5% at 50% 0%,#fffdf6 0%,rgba(255,248,230,.9) 40%,rgba(255,240,210,0) 100%),radial-gradient(ellipse 34% 30% at 50% 0%,rgba(255,250,238,1) 0%,rgba(255,244,224,.7) 45%,rgba(255,240,215,0) 100%),radial-gradient(ellipse 70% 125% at 50% -18%,#fbf3e4 0%,#f3e5cc 24%,#e7d3b2 46%,#d8bf98 66%,#cbb08a 82%,#c2a67f 100%)}
+#rl::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg at 50% -4%,transparent 0deg 148deg,rgba(255,247,228,.38) 166deg,rgba(255,249,235,.55) 180deg,rgba(255,247,228,.38) 194deg,transparent 212deg 360deg);filter:blur(28px)}
+body.on #rl{opacity:1;animation:rlOn 1.2s linear 1}
+@keyframes rlOn{0%{opacity:0}7%{opacity:.75}12%{opacity:.2}20%{opacity:.95}27%{opacity:.6}36%{opacity:1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){body.on #rl{animation:none}}
 a{color:inherit}
 .c{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
@@ -36,6 +42,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 @media(max-width:700px){.top nav a:not(:last-child){display:none}}
 .top .wm,.top nav a{white-space:nowrap}@media(max-width:420px){.top .wm{font-size:15px}.top nav{font-size:13px}}
 </style>
+<div id="rl" aria-hidden="true"></div>
 <header class="top"><div class="c">
  <a class="wm" href="#hero">Elektrikas Vilnius–Kaunas</a>
  <nav aria-label="Pagrindinė"><a href="#darbai">Darbai</a><a href="#kainos">Kainos</a><a href="tel:+37060826399">+370 608 26399</a></nav>
@@ -169,6 +176,8 @@ let on=false;
 let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.textContent=v?'Išjungti šviesą':'Įjungti šviesą';document.getElementById('lsw').classList.add('used');clearTimeout(pageT);
  const t=window.FLAT?FLAT.set(v):0;if(v)pageT=setTimeout(()=>document.body.classList.add('on'),(t||0)*1000+250);else document.body.classList.remove('on')}
 sw.addEventListener('click',()=>setLights(!on));
+/* kai visos lempos įjungtos po vieną: puslapis apšviečiamas, jungiklis rodo „įjungta“; išjungus bent vieną: atgal */
+addEventListener('flat-all',e=>{const all=e.detail;if(all===on)return;on=all;sw.setAttribute('aria-pressed',all);swl.textContent=all?'Išjungti šviesą':'Įjungti šviesą';clearTimeout(pageT);if(all)pageT=setTimeout(()=>document.body.classList.add('on'),500);else document.body.classList.remove('on')});
 {const h=document.getElementById('lhint');if(h)h.textContent=matchMedia('(hover:hover)').matches?'Spustelėkite kiekvieną lempą, kad ją įjungtumėte':'Palieskite kiekvieną lempą, kad ją įjungtumėte'}
 
 if(window.gsap&&!reduce){
@@ -404,7 +413,7 @@ canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('poin
 /* paspaudus ant lempos ji įsijungia arba išsijungia */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),fixMap=new Map();LIGHTS.forEach(l=>{l.on=false;l.fix.forEach(m=>fixMap.set(m,l))});
 function pickLight(cx,cy){const rc=canvas.getBoundingClientRect();mv.set((cx-rc.left)/rc.width*2-1,-(cy-rc.top)/rc.height*2+1);ray.setFromCamera(mv,camera);const hits=ray.intersectObject(Lg,true).filter(h=>h.object.visible&&[].concat(h.object.material)[0]!==M.glass);if(!hits.length)return null;for(const h of hits.slice(0,3)){for(const m of [].concat(h.object.material)){if(fixMap.has(m))return fixMap.get(m)}}const pt=Lg.worldToLocal(hits[0].point.clone());let best=null,bd=.6;LIGHTS.forEach(l=>{const d=l.L.position.distanceTo(pt);if(d<bd){bd=d;best=l}});return best}
-function toggleLight(l){l.on=!l.on;const v=l.on;if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25,overwrite:true}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
+function toggleLight(l){l.on=!l.on;const v=l.on;setTimeout(()=>dispatchEvent(new CustomEvent('flat-all',{detail:LIGHTS.every(x=>x.on)})),0);if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25,overwrite:true}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
 let tap=null;canvas.addEventListener('pointerdown',e=>{tap={x:e.clientX,y:e.clientY,t:performance.now()}});
 canvas.addEventListener('pointerup',e=>{if(!tap)return;const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=performance.now()-tap.t;tap=null;if(moved>8||dt>600)return;const l=pickLight(e.clientX,e.clientY);if(l){toggleLight(l);const h=document.getElementById('lhint');if(h)h.style.opacity=0}});
 let hovT=0;canvas.addEventListener('pointermove',e=>{if(drag||e.pointerType!=='mouse')return;const n=performance.now();if(n-hovT<90)return;hovT=n;canvas.style.cursor=pickLight(e.clientX,e.clientY)?'pointer':''});
