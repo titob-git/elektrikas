@@ -300,7 +300,14 @@ const b=new THREE.Group();p.add(b);bx(b,6.3,-.12,6.89,3.65,.12,1.7,M.tiles);
 bistroChair(b,7.3,7.8,Math.PI/2);bistroChair(b,8.5,7.8,-Math.PI/2);cyl(b,7.9,0,7.8,.03,.04,.68,M.blk,10);cyl(b,7.9,.68,7.8,.3,.3,.02,M.oak,30);plant(b,9.6,7.2,1.1);
 {const g=glow();cyl(b,7.9,.7,7.8,.06,.06,.12,g,12);lamp(7.9,.95,7.8,.7,2.5,[g],5.2)}
 /* vonia */
-bx(p,.08,0,.08,.7,.55,1.45,M.white);bx(p,.15,.4,.15,.56,.02,1.31,M.water);
+/* vonia su dušu */
+{const chrome=std('#D9DEE2',{metalness:1,roughness:.18}),inner=std('#CFD9DF',{roughness:.3});
+ bx(p,.08,0,.08,.72,.16,1.45,M.white);bx(p,.16,.16,.16,.56,.01,1.29,inner);
+ bx(p,.08,.16,.08,.08,.4,1.45,M.white);bx(p,.72,.16,.08,.08,.4,1.45,M.white);bx(p,.16,.16,.08,.56,.4,.08,M.white);bx(p,.16,.16,1.45,.56,.4,.08,M.white);
+ bx(p,.08,.56,.08,.72,.02,1.45,std('#FFFFFF',{roughness:.25}));
+ cyl(p,.44,.62,.06,.016,.016,1.32,chrome,10);bx(p,.36,.82,.03,.16,.07,.07,chrome);
+ bx(p,.43,1.93,.06,.02,.02,.17,chrome);const hd=cyl(p,.44,1.9,.24,.13,.13,.03,chrome,24);hd.rotation.x=.35;
+ const gl=mk(new THREE.PlaneGeometry(.8,1.35),M.glass,.8,1.25,.5,p,false,false);gl.rotation.y=Math.PI/2;bx(p,.79,.57,.1,.02,.02,.8,M.blk);bx(p,.79,1.92,.1,.02,.02,.8,M.blk)}
 bx(p,.85,0,.06,.6,.8,.45,M.oakL);bx(p,.83,.8,.04,.64,.05,.49,M.marble);bx(p,.9,1.0,.02,.5,.75,.02,std('#dfe6ea',{metalness:1,roughness:.05}));
 {const t=new THREE.Group();t.position.set(1.75,0,.1);p.add(t);bx(t,-.18,0,0,.36,.85,.14,M.white);bx(t,-.16,0,.1,.32,.4,.42,M.white);cyl(t,0,.4,.38,.19,.17,.05,M.white,20)}
 bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M.oven,2.35,.45,.67,p,false,false)}
@@ -308,7 +315,7 @@ bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M
 /* prieškambaris ir koridorius */
 bx(p,4.0,0,.05,.55,2.3,1.95,M.oakL);[.7,1.4].forEach(z=>bx(p,3.97,.95,z,.03,.28,.03,M.blk));
 bx(p,3.0,.001,.3,.95,.01,.7,M.rug,false);
-bx(p,4.7,0,1.4,.65,2.3,.65,M.wall);
+
 spot(3.4,1.0,.9,4,0);spot(4.3,2.4,.8,4,.6);
 /* miegamasis */
 bx(p,.05,0,1.7,2.6,2.3,.6,M.oakL);[.7,1.35,2.0].forEach(x=>bx(p,x,.95,2.31,.03,.28,.03,M.blk));
@@ -320,24 +327,29 @@ bx(p,.6,.48,4.29,1.4,.05,1.62,M.boucle);bx(p,1.5,.5,4.27,.4,.05,1.66,std('#C9B8A
 bx(p,2.45,.001,3.6,.1,.01,.1,M.rug,false);bx(p,2.3,0,4.7,.3,.5,1.3,M.oakL);bx(p,2.6,.75,4.85,.03,.6,1.0,M.tv);
 bx(p,.7,.001,3.9,1.8,.01,2.4,M.rug,false);
 spot(1.35,3.9,.9,5,3);
-/* antras kambarys */
-bx(p,2.8,0,3.3,1.4,2.3,.6,M.oakL);bx(p,2.8,0,4.7,.85,.45,1.45,M.boucle2);bx(p,2.8,0,4.7,.2,.8,1.45,M.boucle2);bx(p,2.8,.45,4.72,.82,.12,1.41,M.linen);
-bx(p,5.05,.72,5.5,.8,.04,.6,M.oak);[[5.07,5.52],[5.8,5.52],[5.07,6.05],[5.8,6.05]].forEach(([x,z])=>bx(p,x,0,z,.03,.72,.03,M.blk));
-chairBent(p,5.45,5.25,Math.PI);
-{const g=glow();cyl(p,5.7,.76,5.65,.06,.06,.02,M.blk,12);cyl(p,5.7,.78,5.65,.01,.01,.35,M.blk,6);cyl(p,5.7,1.1,5.65,.1,.06,.12,g,14);lamp(5.6,1.05,5.75,.5,2,[g],3.9)}
-plant(p,3.1,6.35,1.0);
+/* antras kambarys: spinta prie miegamojo sienos, viengulė lova, darbo stalas prie lango */
+bx(p,2.78,0,3.32,.6,2.3,1.3,M.oakL);[3.82,4.12].forEach(z=>bx(p,3.38,.95,z,.03,.28,.03,M.blk));
+bx(p,2.78,0,4.72,.08,.8,.92,M.boucle2);bx(p,2.86,0,4.72,1.95,.3,.92,M.oakL);bx(p,2.88,.3,4.74,1.92,.18,.88,M.linen);
+bx(p,3.4,.46,4.71,1.42,.05,.94,M.boucle);{const pl=mk(new THREE.BoxGeometry(.3,.13,.55),M.linen,3.08,.54,5.18,p);pl.rotation.z=-.35}
+bx(p,4.45,.72,6.08,1.2,.04,.58,M.oak);[[4.47,6.1],[5.62,6.1],[4.47,6.62],[5.62,6.62]].forEach(([x,z])=>bx(p,x,0,z,.03,.72,.03,M.blk));
+chairBent(p,5.05,5.7,Math.PI);
+{const g=glow();cyl(p,5.4,.76,6.4,.06,.06,.02,M.blk,12);cyl(p,5.4,.78,6.4,.01,.01,.35,M.blk,6);cyl(p,5.4,1.1,6.4,.1,.06,.12,g,14);lamp(5.3,1.05,6.3,.5,2,[g],3.9)}
+plant(p,5.6,3.5,1.0);
 spot(4.3,4.95,.9,5,3.8);
 /* svetainė su virtuve */
-bx(p,6.05,0,1.42,.65,2.25,.6,M.white); // šaldytuvas
+/* integruotas šaldytuvas ir aukštos spintelės iki prieškambario spintos */
+bx(p,6.05,0,1.42,.65,2.25,.6,M.white);bx(p,6.08,.12,2.02,.59,.01,.01,M.blk);bx(p,6.08,1.0,2.02,.59,.01,.01,M.blk);bx(p,6.62,1.1,2.03,.025,.7,.025,M.blk);bx(p,6.62,.3,2.03,.025,.5,.025,M.blk);
+bx(p,4.66,0,1.42,1.39,2.25,.6,M.white);[5.35].forEach(x=>bx(p,x,.05,2.02,.01,2.15,.01,std('#D5D3CE')));[5.27,5.43].forEach(x=>bx(p,x,.85,2.03,.025,.6,.025,M.blk));
 bx(p,6.7,0,1.42,3.0,.86,.6,M.white);bx(p,6.68,.86,1.4,3.04,.04,.64,M.marble);
 bx(p,7.15,.885,1.55,.5,.005,.36,std('#cfd3d6',{metalness:1,roughness:.2}));cyl(p,7.4,.9,1.6,.015,.015,.3,M.blk,8);
 bx(p,8.85,.885,1.5,.55,.005,.5,M.oven);bx(p,8.87,.12,1.99,.52,.58,.02,M.oven);
 bx(p,6.7,1.5,1.42,3.0,.7,.35,M.oakL);
+/* virtuvės rankenėlės */[7.0,7.6,8.2,9.4].forEach(x=>bx(p,x-.12,.76,2.03,.24,.02,.02,M.blk));[7.3,7.9,8.5,9.1].forEach(x=>bx(p,x,1.56,1.78,.02,.16,.02,M.blk));
 {const g=glow();bx(p,6.75,1.48,1.72,2.9,.02,.04,g,false);lamp(8.2,1.3,2.0,.8,3,[g],1)}
 spot(7.6,2.3,.8,4.5,1.1);
-cyl(p,7.79,0,3.6,.2,.26,.05,M.blk,24);cyl(p,7.79,.05,3.6,.05,.05,.68,M.blk,12);cyl(p,7.79,.73,3.6,.5,.5,.035,M.oak,40);
-[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>chairBent(p,7.79+a*.5,3.6+c*.5,Math.atan2(a,c)+Math.PI));
-{const g=glow();mk(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI/2),M.blk,7.79,2.0,3.6,p);cyl(p,7.79,2.2,3.6,.004,.004,.4,M.blk,4);mk(new THREE.CircleGeometry(.2,24),g,7.79,1.999,3.6,p,false,false).rotation.x=Math.PI/2;lamp(7.79,1.85,3.6,1.5,4.5,[g],1.6,true)}
+cyl(p,8.95,0,3.5,.2,.26,.05,M.blk,24);cyl(p,8.95,.05,3.5,.05,.05,.68,M.blk,12);cyl(p,8.95,.73,3.5,.5,.5,.035,M.oak,40);
+[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>chairBent(p,8.95+a*.5,3.5+c*.5,Math.atan2(a,c)+Math.PI));
+{const g=glow();mk(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI/2),M.blk,8.95,2.0,3.5,p);cyl(p,8.95,2.2,3.5,.004,.004,.4,M.blk,4);mk(new THREE.CircleGeometry(.2,24),g,8.95,1.999,3.5,p,false,false).rotation.x=Math.PI/2;lamp(8.95,1.85,3.5,1.5,4.5,[g],1.6,true)}
 bx(p,6.95,.001,4.4,2.5,.012,2.2,M.rug,false);
 bx(p,6.0,0,4.4,.42,.45,1.4,M.white);bx(p,5.99,.75,4.55,.03,.65,1.1,M.tv);
 {const g=glow();bx(p,5.98,.72,4.57,.02,.02,1.06,g,false);lamp(6.2,.9,5.1,.45,2,[g],2.6)}
