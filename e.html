@@ -273,7 +273,7 @@ const key=new THREE.DirectionalLight(0xfff2e0,.06);key.position.set(9,20,12);key
 const moon=new THREE.DirectionalLight(0x9db4ff,.32);moon.position.set(-12,16,10);scene.add(moon);
 const Lg=new THREE.Group();Lg.position.set(-4.95,0,-4.3);scene.add(Lg);const p=Lg;
 const LIGHTS=[];
-function lamp(x,y,z,max,dist,fix,delay,shadow){const L=new THREE.PointLight(0xffcf9a,0,dist||4.5,2);L.position.set(x,y,z);if(shadow){L.castShadow=true;L.shadow.mapSize.set(512,512);L.shadow.bias=-.002}p.add(L);LIGHTS.push({L,max,fix:fix||[],delay});return L}
+function lamp(x,y,z,max,dist,fix,delay,shadow){const L=new THREE.PointLight(0xffc98a,0,(dist||4.5)*.55,2);L.position.set(x,y,z);if(shadow){L.castShadow=true;L.shadow.mapSize.set(512,512);L.shadow.bias=-.002}p.add(L);LIGHTS.push({L,max:max*2.2,fix:fix||[],delay});return L}
 const glow=()=>{const m=new THREE.MeshStandardMaterial({color:0x2a2622,emissive:0xffd2a0,emissiveIntensity:0,roughness:.4});m.emissive.convertSRGBToLinear();return m};
 /* LED šviesos sklaida: priedinis (additive) paviršius, kurio skaistis valdomas kaip glow (emissiveIntensity 0..2.4) */
 function haloMat(tex,K){const m=new THREE.MeshBasicMaterial({map:tex,color:0xffd2a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});m._e=0;Object.defineProperty(m,'emissiveIntensity',{get(){return this._e},set(v){this._e=v;this.opacity=Math.min(1,v/2.4*K)}});return m}
@@ -412,11 +412,12 @@ function placeCam(){const ce=Math.cos(S.el);camera.position.set(S.tx+S.R*ce*Math
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag&&!RM)t0+=dt;S.az=base+Math.sin(t0*.18)*.35;placeCam();renderer.render(scene,camera)}
 resize();placeCam();
 if(G)G.ticker.add(()=>frame(performance.now()));else(function f(n){frame(n);requestAnimationFrame(f)})(performance.now());
-window.FLAT={set(on){const d=RM||!G?0:1;const total=on?(Math.max(...LIGHTS.map(l=>l.delay))*.4+1.1)*d:0;
- LIGHTS.forEach(l=>{l.on=on;const dl=on?l.delay*.4*d:0;
-  if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?1.1*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:(on?.9:.25)*d,delay:dl,overwrite:true}))}
+/* jungikliu: visos lempos užsidega po vieną per ~2,6 s, tolygiai */const ORDER=[...LIGHTS].sort((a,b)=>a.delay-b.delay);ORDER.forEach((l,i)=>l.seq=ORDER.length>1?i/(ORDER.length-1):0);
+window.FLAT={set(on){const d=RM||!G?0:1;const SPAN=2.6,DUR=.7;const total=on?(SPAN+DUR)*d:0;
+ LIGHTS.forEach(l=>{l.on=on;const dl=on?l.seq*SPAN*d:0;
+  if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?DUR*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:(on?.35:.25)*d,delay:dl,overwrite:true}))}
   else{l.L.intensity=on?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=on?2.4:0)}});
- if(G){loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)G.to(m,{envMapIntensity:on?.45:.1,duration:1.2*d,overwrite:true})});G.to(hemi,{intensity:on?.16:.06,duration:1.2*d,overwrite:true});G.to(renderer,{toneMappingExposure:on?1.15:.95,duration:1.2*d,overwrite:true})}return total}};
+ /* bendro apšvietimo nebekeliam: šviesa bute ateina tik iš įjungtų lempų */return total}};
 
 }catch(e){console.error(e);canvas.replaceWith(Object.assign(document.createElement('p'),{textContent:'3D vizualizacija šioje naršyklėje neįsijungė.'}))}
 }
