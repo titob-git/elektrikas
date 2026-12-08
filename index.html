@@ -269,6 +269,10 @@ const Lg=new THREE.Group();Lg.position.set(-4.95,0,-4.3);scene.add(Lg);const p=L
 const LIGHTS=[];
 function lamp(x,y,z,max,dist,fix,delay,shadow){const L=new THREE.PointLight(0xffcf9a,0,dist||4.5,2);L.position.set(x,y,z);if(shadow){L.castShadow=true;L.shadow.mapSize.set(512,512);L.shadow.bias=-.002}p.add(L);LIGHTS.push({L,max,fix:fix||[],delay});return L}
 const glow=()=>{const m=new THREE.MeshStandardMaterial({color:0x2a2622,emissive:0xffd2a0,emissiveIntensity:0,roughness:.4});m.emissive.convertSRGBToLinear();return m};
+/* LED šviesos sklaida: priedinis (additive) paviršius, kurio skaistis valdomas kaip glow (emissiveIntensity 0..2.4) */
+function haloMat(tex,K){const m=new THREE.MeshBasicMaterial({map:tex,color:0xffd2a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});m._e=0;Object.defineProperty(m,'emissiveIntensity',{get(){return this._e},set(v){this._e=v;this.opacity=Math.min(1,v/2.4*K)}});return m}
+function cvTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+function pebble(c,sx,sy,ox,oy){const P=(x,y)=>[ox+x*sx,oy+y*sy];c.moveTo(...P(.05,.5));c.bezierCurveTo(...P(.35,.52),...P(.5,.4),...P(.48,.2));c.bezierCurveTo(...P(.46,0),...P(.5,-.25),...P(.38,-.38));c.bezierCurveTo(...P(.25,-.52),...P(.05,-.5),...P(-.1,-.5));c.bezierCurveTo(...P(-.35,-.5),...P(-.5,-.3),...P(-.47,-.05));c.bezierCurveTo(...P(-.44,.25),...P(-.25,.5),...P(.05,.5))}
 function spot(x,z,max,dist,delay){const g=glow();cyl(p,x,2.5,z,.14,.14,.03,g,24);cyl(p,x,2.53,z,.004,.004,.25,M.blk,4);return lamp(x,2.35,z,max,dist,[g],delay)}
 function sconce(x,z,nx,nz,delay){const g=glow();const m=cyl(p,x+nx*.07,1.75,z+nz*.07,.045,.045,.32,M.blk,14);const gu=mk(new THREE.CircleGeometry(.04,14),g,x+nx*.07,2.075,z+nz*.07,p,false,false);gu.rotation.x=-Math.PI/2;const gd=mk(new THREE.CircleGeometry(.04,14),g,x+nx*.07,1.745,z+nz*.07,p,false,false);gd.rotation.x=Math.PI/2;return lamp(x+nx*.25,1.9,z+nz*.25,.65,3,[g],delay)}
 const H=2.6,hi=1.15,S_=.34;
@@ -307,10 +311,10 @@ bistroChair(b,7.3,7.8,Math.PI/2);bistroChair(b,8.5,7.8,-Math.PI/2);cyl(b,7.9,0,7
  cyl(p,.44,.62,.06,.016,.016,1.32,chrome,10);bx(p,.36,.82,.03,.16,.07,.07,chrome);
  bx(p,.43,1.93,.06,.02,.02,.17,chrome);const hd=cyl(p,.44,1.9,.24,.13,.13,.03,chrome,24);hd.rotation.x=.35;
  const gl=mk(new THREE.PlaneGeometry(.8,1.35),M.glass,.8,1.25,.5,p,false,false);gl.rotation.y=Math.PI/2;bx(p,.79,.57,.1,.02,.02,.8,M.blk);bx(p,.79,1.92,.1,.02,.02,.8,M.blk)}
-bx(p,.85,0,.06,.6,.8,.45,M.oakL);bx(p,.83,.8,.04,.64,.05,.49,M.marble);/* marmuro plytelės ant vonios sienų */{const mw=std('#ffffff',{map:rep(TX.marble,1/.9,1/.9),roughness:.18});bx(p,.15,0,.15,2.49,2.45,.004,mw);bx(p,2.636,0,.154,.004,1.15,.6,mw);bx(p,.15,0,1.536,2.486,1.15,.004,mw)}bx(p,.9,1.0,.162,.5,.75,.02,std('#dfe6ea',{metalness:1,roughness:.05}));
+bx(p,.85,0,.06,.6,.8,.45,M.oakL);bx(p,.83,.8,.04,.64,.05,.49,M.marble);/* marmuro plytelės ant vonios sienų */{const mw=std('#ffffff',{map:rep(TX.marble,1/.9,1/.9),roughness:.18});bx(p,.15,0,.15,2.49,2.45,.004,mw);bx(p,2.636,0,.154,.004,1.15,.6,mw);bx(p,.15,0,1.536,2.486,1.15,.004,mw)}
 {const t=new THREE.Group();t.position.set(1.75,0,.1);p.add(t);bx(t,-.18,0,0,.36,.85,.14,M.white);bx(t,-.16,0,.1,.32,.4,.42,M.white);cyl(t,0,.4,.38,.19,.17,.05,M.white,20)}
 bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M.oven,2.35,.45,.67,p,false,false)}
-/* LED apšviestas veidrodis ir lubų šviestuvai vonioje */{const g=glow();bx(p,.86,.96,.156,.58,.83,.006,g,false);lamp(1.15,1.4,.35,.6,2.2,[g],4.4)}spot(1.25,1.0,.45,2.6,4.45);spot(2.1,1.0,.45,2.6,4.5)
+/* LED apšviestas veidrodis ir lubų šviestuvai vonioje */{const MW=.52,MH=.74,cx=1.15,cy=1.4,HS=1.7;const sh=new THREE.Shape();pebble(sh,MW,MH,0,0);const mir=mk(new THREE.ShapeGeometry(sh,32),std('#e4eaee',{metalness:1,roughness:.04}),cx,cy,.168,p,false,false);const ht=cvTex(512,512,(c,w,h)=>{c.translate(w/2,h/2);c.scale(1,-1);c.fillStyle='#fff';c.shadowColor='#fff';[60,34,14].forEach(b=>{c.shadowBlur=b;c.beginPath();pebble(c,w/HS,h/HS*MH/MW*MW/MH,0,0);c.fill()})});const hm=haloMat(ht,1);const hp=mk(new THREE.PlaneGeometry(MW*HS,MH*HS),hm,cx,cy,.16,p,false,false);lamp(cx,cy,.4,.7,2.2,[hm],4.4)}spot(1.25,1.0,.45,2.6,4.45);spot(2.1,1.0,.45,2.6,4.5)
 /* prieškambaris ir koridorius */
 bx(p,4.0,0,.05,.55,2.3,1.95,M.oakL);[.7,1.4].forEach(z=>bx(p,3.97,.95,z,.03,.28,.03,M.blk));
 bx(p,3.0,.001,.3,.95,.01,.7,M.rug,false);
@@ -339,9 +343,9 @@ function glassDoor(hx,hz,ang,w){const d=new THREE.Group();d.position.set(hx,0,hz
  mk(new THREE.PlaneGeometry(w-.07,2.25),M.glass,w/2,1.15,0,d,false,false);
  bx(d,0,0,-.025,.035,2.3,.05,M.blk);bx(d,w-.035,0,-.025,.035,2.3,.05,M.blk);bx(d,0,2.26,-.025,w,.04,.05,M.blk);bx(d,0,0,-.025,w,.04,.05,M.blk);bx(d,0,1.13,-.02,w,.03,.04,M.blk);
  bx(d,w-.08,.95,.03,.02,.3,.03,M.blk);bx(d,w-.08,.95,-.06,.02,.3,.03,M.blk)}
-glassDoor(5.84,3.2,-2.36,.8);
+glassDoor(5.82,3.26,-Math.PI/2-.12,.8);
 glassDoor(2.62,1.5,Math.PI-.12,.78);
-glassDoor(2.7,3.03,Math.PI*.9,.66);
+glassDoor(2.62,3.0,-Math.PI/2-.12,.66);
 spot(4.3,4.95,.9,5,3.8);
 /* svetainė su virtuve */
 /* integruotas šaldytuvas ir aukštos spintelės iki prieškambario spintos */
@@ -352,7 +356,7 @@ bx(p,6.7,0,1.42,3.0,.86,.6,M.white);bx(p,6.68,.86,1.4,3.04,.04,.64,M.marble);
 bx(p,8.85,.885,1.5,.55,.005,.5,M.oven);bx(p,8.87,.12,1.99,.52,.58,.02,M.oven);
 bx(p,6.7,1.5,1.42,3.0,.7,.35,M.oakL);
 /* virtuvės rankenėlės */[7.0,7.6,8.2,9.4].forEach(x=>bx(p,x-.12,.76,2.03,.24,.02,.02,M.blk));[7.3,7.9,8.5,9.1].forEach(x=>bx(p,x,1.56,1.78,.02,.16,.02,M.blk));
-{const g=glow();bx(p,6.75,1.48,1.72,2.9,.02,.04,g,false);lamp(8.2,1.3,2.0,.8,3,[g],1)}
+/* LED juosta po kabančiomis spintelėmis: ryški linija, šviesa ant sienelės ir stalviršio */{const g=glow();bx(p,6.75,1.47,1.68,2.9,.025,.06,g,false);const bt=cvTex(16,256,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)});const ct=cvTex(16,256,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)});const bm=haloMat(bt,.95),cm=haloMat(ct,.7);mk(new THREE.PlaneGeometry(2.9,.58),bm,8.2,1.19,1.43,p,false,false);const cp=mk(new THREE.PlaneGeometry(2.9,.55),cm,8.2,.903,1.7,p,false,false);cp.rotation.x=-Math.PI/2;lamp(7.4,1.4,1.75,.7,2,[g,bm,cm],1);lamp(9.0,1.4,1.75,.7,2,[],1.05)}
 spot(7.6,2.3,.8,4.5,1.1);
 cyl(p,8.95,0,3.5,.2,.26,.05,M.blk,24);cyl(p,8.95,.05,3.5,.05,.05,.68,M.blk,12);cyl(p,8.95,.73,3.5,.5,.5,.035,M.oak,40);
 [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>chairBent(p,8.95+a*.5,3.5+c*.5,Math.atan2(a,c)+Math.PI));
