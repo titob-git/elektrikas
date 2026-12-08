@@ -145,7 +145,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
  <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis, ir sutariame laiką.</p>
  <a class="big" href="tel:+37060826399">+370 608 26399</a>
  <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><a href="mailto:sarutrak@proton.me">El. paštas</a><span>Vilnius</span></div>
- <footer><span>Artūras, individuali veikla</span><span>Privatumo politika</span></footer>
 </div></section>
 </main>
 
@@ -327,21 +326,26 @@ bx(p,.6,.48,4.29,1.4,.05,1.62,M.boucle);bx(p,1.5,.5,4.27,.4,.05,1.66,std('#C9B8A
 bx(p,2.45,.001,3.6,.1,.01,.1,M.rug,false);bx(p,2.3,0,4.7,.3,.5,1.3,M.oakL);bx(p,2.6,.75,4.85,.03,.6,1.0,M.tv);
 bx(p,.7,.001,3.9,1.8,.01,2.4,M.rug,false);
 spot(1.35,3.9,.9,5,3);
-/* antras kambarys: spinta prie miegamojo sienos, viengulė lova, darbo stalas prie lango */
+/* antras kambarys: spinta prie miegamojo sienos, rašomasis stalas tarp spintos ir lovos, lova kampe */
 bx(p,2.78,0,3.32,.6,2.3,1.3,M.oakL);[3.82,4.12].forEach(z=>bx(p,3.38,.95,z,.03,.28,.03,M.blk));
-bx(p,2.78,0,4.72,.08,.8,.92,M.boucle2);bx(p,2.86,0,4.72,1.95,.3,.92,M.oakL);bx(p,2.88,.3,4.74,1.92,.18,.88,M.linen);
-bx(p,3.4,.46,4.71,1.42,.05,.94,M.boucle);{const pl=mk(new THREE.BoxGeometry(.3,.13,.55),M.linen,3.08,.54,5.18,p);pl.rotation.z=-.35}
-bx(p,4.45,.72,6.08,1.2,.04,.58,M.oak);[[4.47,6.1],[5.62,6.1],[4.47,6.62],[5.62,6.62]].forEach(([x,z])=>bx(p,x,0,z,.03,.72,.03,M.blk));
-chairBent(p,5.05,5.7,Math.PI);
-{const g=glow();cyl(p,5.4,.76,6.4,.06,.06,.02,M.blk,12);cyl(p,5.4,.78,6.4,.01,.01,.35,M.blk,6);cyl(p,5.4,1.1,6.4,.1,.06,.12,g,14);lamp(5.3,1.05,6.3,.5,2,[g],3.9)}
-plant(p,5.6,3.5,1.0);
+bx(p,2.78,.72,4.72,.6,.04,.95,M.oak);[[2.8,4.74],[3.33,4.74],[2.8,5.62],[3.33,5.62]].forEach(([x,z])=>bx(p,x,0,z,.03,.72,.03,M.blk));
+chairBent(p,3.72,5.2,-Math.PI/2);
+{const g=glow();cyl(p,2.95,.76,4.9,.06,.06,.02,M.blk,12);cyl(p,2.95,.78,4.9,.01,.01,.35,M.blk,6);cyl(p,2.95,1.1,4.9,.1,.06,.12,g,14);lamp(3.05,1.05,5.0,.5,2,[g],3.9)}
+bx(p,2.78,0,5.76,.08,.8,.92,M.boucle2);bx(p,2.86,0,5.76,1.95,.3,.92,M.oakL);bx(p,2.88,.3,5.78,1.92,.18,.88,M.linen);
+bx(p,3.4,.46,5.75,1.42,.05,.94,M.boucle);{const pl=mk(new THREE.BoxGeometry(.3,.13,.55),M.linen,3.08,.54,6.22,p);pl.rotation.z=-.35}
+plant(p,5.68,6.5,1.0);
+/* stiklinės durys su juodu rėmu, atidarytos į kambarį link sienos */
+{const d=new THREE.Group();d.position.set(5.48,0,3.2);d.rotation.y=1.4;p.add(d);
+ const gl=mk(new THREE.PlaneGeometry(.6,2.25),M.glass,-.33,1.15,0,d,false,false);
+ bx(d,-.65,0,-.025,.04,2.3,.05,M.blk);bx(d,-.03,0,-.025,.03,2.3,.05,M.blk);bx(d,-.65,2.26,-.025,.65,.04,.05,M.blk);bx(d,-.65,0,-.025,.65,.04,.05,M.blk);bx(d,-.65,1.13,-.02,.65,.03,.04,M.blk);
+ bx(d,-.6,.95,.03,.02,.3,.03,M.blk);bx(d,-.6,.95,-.06,.02,.3,.03,M.blk)}
 spot(4.3,4.95,.9,5,3.8);
 /* svetainė su virtuve */
 /* integruotas šaldytuvas ir aukštos spintelės iki prieškambario spintos */
 bx(p,6.05,0,1.42,.65,2.25,.6,M.white);bx(p,6.08,.12,2.02,.59,.01,.01,M.blk);bx(p,6.08,1.0,2.02,.59,.01,.01,M.blk);bx(p,6.62,1.1,2.03,.025,.7,.025,M.blk);bx(p,6.62,.3,2.03,.025,.5,.025,M.blk);
 bx(p,4.66,0,1.42,1.39,2.25,.6,M.white);[5.35].forEach(x=>bx(p,x,.05,2.02,.01,2.15,.01,std('#D5D3CE')));[5.27,5.43].forEach(x=>bx(p,x,.85,2.03,.025,.6,.025,M.blk));
 bx(p,6.7,0,1.42,3.0,.86,.6,M.white);bx(p,6.68,.86,1.4,3.04,.04,.64,M.marble);
-bx(p,7.15,.885,1.55,.5,.005,.36,std('#cfd3d6',{metalness:1,roughness:.2}));cyl(p,7.4,.9,1.6,.015,.015,.3,M.blk,8);
+/* kriauklė su juodu maišytuvu */{const st=std('#C9CED2',{metalness:.9,roughness:.25}),bs=std('#8E959B',{metalness:.8,roughness:.35});bx(p,7.1,.9,1.6,.6,.006,.42,st);bx(p,7.15,.901,1.65,.5,.006,.32,bs);cyl(p,7.4,.905,1.81,.025,.025,.004,M.blk,12);cyl(p,7.4,.9,1.52,.022,.026,.36,M.blk,12);bx(p,7.388,1.24,1.52,.024,.024,.2,M.blk);bx(p,7.388,1.17,1.7,.024,.08,.024,M.blk);bx(p,7.43,1.0,1.51,.09,.018,.018,M.blk)}
 bx(p,8.85,.885,1.5,.55,.005,.5,M.oven);bx(p,8.87,.12,1.99,.52,.58,.02,M.oven);
 bx(p,6.7,1.5,1.42,3.0,.7,.35,M.oakL);
 /* virtuvės rankenėlės */[7.0,7.6,8.2,9.4].forEach(x=>bx(p,x-.12,.76,2.03,.24,.02,.02,M.blk));[7.3,7.9,8.5,9.1].forEach(x=>bx(p,x,1.56,1.78,.02,.16,.02,M.blk));
