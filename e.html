@@ -19,6 +19,13 @@ body.on{--bg:#F7F5F0;--ink:#16171A;--mut:#5D5E63;--line:#DEDBD2;--acc:#D98A1C}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
 h1,h2,h3,p{margin:0;text-wrap:balance}
+/* įjungus šviesą: šilta šviesa krenta iš viršaus per visą puslapį, kraštai ir apačia šiek tiek tamsesni */
+body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
+body::before{z-index:30;mix-blend-mode:soft-light;background:radial-gradient(ellipse 60% 70% at 50% -12%,rgba(255,206,140,.95) 0%,rgba(255,214,160,.55) 30%,rgba(255,226,190,.15) 60%,transparent 80%),radial-gradient(ellipse 30% 40% at 18% -5%,rgba(255,215,160,.5),transparent 70%),radial-gradient(ellipse 30% 40% at 82% -5%,rgba(255,215,160,.5),transparent 70%)}
+body::after{z-index:29;mix-blend-mode:multiply;background:radial-gradient(ellipse 95% 85% at 50% 15%,transparent 55%,rgba(120,95,60,.12) 85%,rgba(90,70,45,.2) 100%)}
+body.on::before{opacity:1;animation:lampOn 1.4s steps(1,end) 1}body.on::after{opacity:1}
+@keyframes lampOn{0%{opacity:0}6%{opacity:.7}10%{opacity:.15}18%{opacity:.9}24%{opacity:.55}32%{opacity:1}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){body.on::before{animation:none}}
 a{color:inherit}
 .c{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
