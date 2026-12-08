@@ -92,6 +92,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .call:hover{transform:scale(1.03)}
 .wa{display:inline-flex;align-items:center;padding:16px 22px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),border-color 1.2s,color 1.2s}
 .wa:hover{transform:scale(1.03)}
+.msg{display:inline-flex;align-items:center;gap:8px;padding:16px 22px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),filter .3s}
+.msg:hover{transform:scale(1.03);filter:brightness(1.08)}.msg:active{transform:scale(.98)}
+.vb{background:#7360F2}.wap{background:#1FA855}
+@media(max-width:600px){.msg,.call{padding:14px 16px;font-size:16px}}
 
 .stage{position:absolute;inset:0;z-index:0}
 .hero>div:first-child{position:relative;z-index:1;pointer-events:none}.hero>div:first-child a{pointer-events:auto}
@@ -106,7 +110,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
   <p>Elektros instaliacija, gedimai, apšvietimas ir apsaugos sistemos.</p>
   <div class="acts">
    <a class="call" href="tel:+37060826399">Skambinti</a>
-   <a class="wa" href="https://wa.me/37060826399" target="_blank" rel="noopener">Rašyti</a>
+   <a class="msg vb" href="viber://chat?number=%2B37060826399" aria-label="Rašyti per Viber"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3.5 5.6 3.5 10.2c0 2.6 1.1 4.5 3 5.7V20l3-2.3c.8.1 1.6.2 2.5.2 5 0 8.5-2.6 8.5-7.7S17 3 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Viber</a>
+   <a class="msg wap" href="https://wa.me/37060826399" target="_blank" rel="noopener" aria-label="Rašyti per WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8.5 8.5 0 1 1 8 19.1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>WhatsApp</a>
   </div>
  </div>
  <div class="stage"><canvas id="gl" aria-label="3D vizualizacija: butas su balkonu, kuriame įsijungia apšvietimas" role="img"></canvas></div>
