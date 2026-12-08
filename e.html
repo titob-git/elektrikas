@@ -20,7 +20,7 @@ html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
 h1,h2,h3,p{margin:0;text-wrap:balance}
 /* įjungus šviesą: šilta šviesa krenta iš viršaus per visą puslapį, kraštai ir apačia šiek tiek tamsesni */
-body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .9s ease}
+body::before,body::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
 body::before{z-index:30;mix-blend-mode:screen;background:radial-gradient(ellipse 55% 45% at 50% -6%,rgba(255,196,120,.55) 0%,rgba(255,200,130,.28) 35%,rgba(255,210,150,.08) 65%,transparent 85%)}
 body::after{z-index:29;mix-blend-mode:multiply;background:radial-gradient(ellipse 85% 110% at 50% -10%,rgba(255,240,215,0) 0%,rgba(255,236,205,0) 40%,rgba(205,180,140,.3) 75%,rgba(170,140,100,.45) 100%)}
 body.on::before{opacity:1;animation:lampOn 1.4s steps(1,end) 1}body.on::after{opacity:1}
@@ -111,7 +111,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 #gl:active{cursor:grabbing}
 .hint{position:absolute;left:62%;bottom:24px;font-size:11px;color:var(--mut)}
-#lhint{left:auto;right:auto;left:50%;transform:translateX(-50%);bottom:18px;z-index:2;margin:0;padding:7px 13px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#lhint{left:auto;right:auto;left:50%;transform:translateX(-50%);bottom:4px;font-size:12px;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+@media(min-width:901px){#lhint{left:70%;bottom:9%}}
+@media(max-width:900px){#lhint{top:calc(100% + 2px);bottom:auto}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
 </style>
 <section class="hero" id="hero">
@@ -172,7 +174,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=document.getElementById('gl'),sw=document.getElementById('sw'),swl=document.getElementById('swl');
 let on=false;
 let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.textContent=v?'Išjungti šviesą':'Įjungti šviesą';document.getElementById('lsw').classList.add('used');clearTimeout(pageT);
- const t=window.FLAT?FLAT.set(v):0;if(v)pageT=setTimeout(()=>document.body.classList.add('on'),(t||0)*1000+250);else document.body.classList.remove('on')}
+ const t=window.FLAT?FLAT.set(v):0;if(v)pageT=setTimeout(()=>document.body.classList.add('on'),Math.min((t||0)*1000+250,900));else document.body.classList.remove('on')}
 sw.addEventListener('click',()=>setLights(!on));
 {const h=document.getElementById('lhint');if(h)h.textContent=matchMedia('(hover:hover)').matches?'Spustelėkite kiekvieną lempą, kad ją įjungtumėte':'Palieskite kiekvieną lempą, kad ją įjungtumėte'}
 
@@ -409,7 +411,7 @@ canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('poin
 /* paspaudus ant lempos ji įsijungia arba išsijungia */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),fixMap=new Map();LIGHTS.forEach(l=>{l.on=false;l.fix.forEach(m=>fixMap.set(m,l))});
 function pickLight(cx,cy){const rc=canvas.getBoundingClientRect();mv.set((cx-rc.left)/rc.width*2-1,-(cy-rc.top)/rc.height*2+1);ray.setFromCamera(mv,camera);const hits=ray.intersectObject(Lg,true).filter(h=>h.object.visible&&[].concat(h.object.material)[0]!==M.glass);if(!hits.length)return null;for(const h of hits.slice(0,3)){for(const m of [].concat(h.object.material)){if(fixMap.has(m))return fixMap.get(m)}}const pt=Lg.worldToLocal(hits[0].point.clone());let best=null,bd=.6;LIGHTS.forEach(l=>{const d=l.L.position.distanceTo(pt);if(d<bd){bd=d;best=l}});return best}
-function toggleLight(l){l.on=!l.on;const v=l.on;if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in'});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
+function toggleLight(l){l.on=!l.on;const v=l.on;if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25,overwrite:true}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
 let tap=null;canvas.addEventListener('pointerdown',e=>{tap={x:e.clientX,y:e.clientY,t:performance.now()}});
 canvas.addEventListener('pointerup',e=>{if(!tap)return;const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=performance.now()-tap.t;tap=null;if(moved>8||dt>600)return;const l=pickLight(e.clientX,e.clientY);if(l){toggleLight(l);const h=document.getElementById('lhint');if(h)h.style.opacity=0}});
 let hovT=0;canvas.addEventListener('pointermove',e=>{if(drag||e.pointerType!=='mouse')return;const n=performance.now();if(n-hovT<90)return;hovT=n;canvas.style.cursor=pickLight(e.clientX,e.clientY)?'pointer':''});
@@ -419,9 +421,9 @@ resize();placeCam();
 if(G)G.ticker.add(()=>frame(performance.now()));else(function f(n){frame(n);requestAnimationFrame(f)})(performance.now());
 window.FLAT={set(on){const d=RM||!G?0:1;const total=on?(Math.max(...LIGHTS.map(l=>l.delay))*.4+1.1)*d:0;
  LIGHTS.forEach(l=>{l.on=on;const dl=on?l.delay*.4*d:0;
-  if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?1.1*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in'});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:(on?.9:.25)*d,delay:dl}))}
+  if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?1.1*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:(on?.9:.25)*d,delay:dl,overwrite:true}))}
   else{l.L.intensity=on?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=on?2.4:0)}});
- if(G){loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)G.to(m,{envMapIntensity:on?.45:.1,duration:1.2*d})});G.to(hemi,{intensity:on?.16:.06,duration:1.2*d});G.to(renderer,{toneMappingExposure:on?1.15:.95,duration:1.2*d})}return total}};
+ if(G){loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)G.to(m,{envMapIntensity:on?.45:.1,duration:1.2*d,overwrite:true})});G.to(hemi,{intensity:on?.16:.06,duration:1.2*d,overwrite:true});G.to(renderer,{toneMappingExposure:on?1.15:.95,duration:1.2*d,overwrite:true})}return total}};
 
 }catch(e){console.error(e);canvas.replaceWith(Object.assign(document.createElement('p'),{textContent:'3D vizualizacija šioje naršyklėje neįsijungė.'}))}
 }
