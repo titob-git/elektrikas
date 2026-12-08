@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elektrikas Vilnius–Kaunas · elektros darbai Vilniuje ir Kaune</title>
+<title>Elektrikas Vilniuje · E variantas</title>
 <meta name="description" content="Elektrikas Vilniuje ir Kaune. Instaliacija, gedimai, kabeliai, apšvietimas, elektros skydai. Skambinkite +370 608 26399.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
@@ -82,6 +82,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 <style>
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;align-items:center;gap:24px;padding:96px max(5vw,20px) 40px;max-width:1440px;margin:0 auto}
 .h1{font-size:clamp(44px,5.6vw,92px);line-height:.88;font-weight:850;letter-spacing:-.05em;overflow-wrap:break-word}
+.h1 .h1s{display:inline-block;font-size:.58em;letter-spacing:-.035em;margin-top:.18em}
 .hero p{font-size:19px;line-height:1.45;color:var(--mut);max-width:32ch;margin-top:24px;transition:color 1.2s}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .sw{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:18px;line-height:1;font-family:inherit;padding:16px 22px 16px 16px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--ink);cursor:pointer;transition:transform .5s var(--ease),background-color .6s var(--ease)}
@@ -103,11 +104,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #gl{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 #gl:active{cursor:grabbing}
 .hint{position:absolute;left:62%;bottom:24px;font-size:13px;color:var(--mut)}
+#lhint{left:auto;right:auto;left:50%;transform:translateX(-50%);bottom:18px;z-index:2;margin:0;padding:7px 13px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .6s;white-space:nowrap}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
 </style>
 <section class="hero" id="hero">
  <div>
-  <h1 class="h1">Elektrikas<br>Vilnius–Kaunas</h1>
+  <h1 class="h1">Elektrikas<br><span class="h1s">Vilnius, Kaunas</span></h1>
   <p>Elektros instaliacija, gedimai, apšvietimas ir elektros skydai Vilniuje ir Kaune.</p>
   <div class="acts">
    <a class="call" href="tel:+37060826399" style="gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/></svg>Skambinti</a>
@@ -115,12 +117,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
    <a class="msg wap" href="https://wa.me/37060826399" target="_blank" rel="noopener" aria-label="Rašyti per WhatsApp"><img src="data:image/png;base64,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" width="30" height="30" alt="" style="display:block;margin:-4px 0">WhatsApp</a>
   </div>
  </div>
- <div class="stage"><canvas id="gl" aria-label="3D vizualizacija: butas su balkonu, kuriame įsijungia apšvietimas" role="img"></canvas></div>
+ <div class="stage"><p class="hint" id="lhint" aria-hidden="true"></p><canvas id="gl" aria-label="3D vizualizacija: butas su balkonu, kuriame įsijungia apšvietimas" role="img"></canvas></div>
 </section>
 
 <style>
-.idx{padding:clamp(72px,10vw,140px) 0}
-.h2{font-size:clamp(40px,6vw,88px);line-height:.92;font-weight:800;letter-spacing:-.045em;margin-bottom:48px}
+.idx{padding:clamp(48px,6vw,88px) 0}
+.h2{font-size:clamp(40px,6vw,88px);line-height:.92;font-weight:800;letter-spacing:-.045em;margin-bottom:36px}
 .list{border-top:1px solid var(--ink)}
 .it{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .5s var(--ease)}
 .it:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
@@ -128,13 +130,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .it:hover h3{transform:translateX(12px)}
 .it p{color:var(--mut)}
 @media(max-width:760px){.it{grid-template-columns:minmax(0,1fr)}}
-.pr{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line)}
+.pr{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--line)}
 .pr .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
 .pr p{color:var(--mut);max-width:34ch}
 .pl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:18px}
 .pl b{font-size:clamp(22px,2.4vw,30px);font-weight:750;letter-spacing:-.02em;white-space:nowrap;color:var(--acc);transition:color 1.2s}
 @media(max-width:860px){.pr .g{grid-template-columns:minmax(0,1fr)}.pl div{font-size:16px}}
-.end{padding:clamp(80px,12vw,170px) 0 48px;border-top:1px solid var(--line)}
+.end{padding:clamp(52px,7vw,100px) 0 48px;border-top:1px solid var(--line)}
 .big{display:block;font-size:clamp(44px,9vw,150px);line-height:.88;font-weight:850;letter-spacing:-.055em;text-decoration:none;overflow-wrap:break-word;transition:color .4s}
 .big:hover{color:var(--acc)}
 .end .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:18px}
@@ -165,6 +167,7 @@ let on=false;
 let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.textContent=v?'Išjungti šviesą':'Įjungti šviesą';document.getElementById('lsw').classList.add('used');clearTimeout(pageT);
  const t=window.FLAT?FLAT.set(v):0;if(v)pageT=setTimeout(()=>document.body.classList.add('on'),(t||0)*1000+250);else document.body.classList.remove('on')}
 sw.addEventListener('click',()=>setLights(!on));
+{const h=document.getElementById('lhint');if(h)h.textContent=matchMedia('(hover:hover)').matches?'Spustelėkite lempą, kad ją įjungtumėte':'Palieskite lempą, kad ją įjungtumėte'}
 
 if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
@@ -396,12 +399,19 @@ new ResizeObserver(resize).observe(canvas);addEventListener('resize',resize);
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;base-=(e.clientX-drag.x)*.006;S.el=Math.max(.35,Math.min(1.25,S.el+(e.clientY-drag.y)*.003));drag.x=e.clientX;drag.y=e.clientY});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+/* paspaudus ant lempos ji įsijungia arba išsijungia */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),fixMap=new Map();LIGHTS.forEach(l=>{l.on=false;l.fix.forEach(m=>fixMap.set(m,l))});
+function pickLight(cx,cy){const rc=canvas.getBoundingClientRect();mv.set((cx-rc.left)/rc.width*2-1,-(cy-rc.top)/rc.height*2+1);ray.setFromCamera(mv,camera);const hits=ray.intersectObject(Lg,true).filter(h=>h.object.visible&&[].concat(h.object.material)[0]!==M.glass);if(!hits.length)return null;for(const h of hits.slice(0,3)){for(const m of [].concat(h.object.material)){if(fixMap.has(m))return fixMap.get(m)}}const pt=Lg.worldToLocal(hits[0].point.clone());let best=null,bd=.6;LIGHTS.forEach(l=>{const d=l.L.position.distanceTo(pt);if(d<bd){bd=d;best=l}});return best}
+function toggleLight(l){l.on=!l.on;const v=l.on;if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in'});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
+let tap=null;canvas.addEventListener('pointerdown',e=>{tap={x:e.clientX,y:e.clientY,t:performance.now()}});
+canvas.addEventListener('pointerup',e=>{if(!tap)return;const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=performance.now()-tap.t;tap=null;if(moved>8||dt>600)return;const l=pickLight(e.clientX,e.clientY);if(l){toggleLight(l);const h=document.getElementById('lhint');if(h)h.style.opacity=0}});
+let hovT=0;canvas.addEventListener('pointermove',e=>{if(drag||e.pointerType!=='mouse')return;const n=performance.now();if(n-hovT<90)return;hovT=n;canvas.style.cursor=pickLight(e.clientX,e.clientY)?'pointer':''});
 function placeCam(){const ce=Math.cos(S.el);camera.position.set(S.tx+S.R*ce*Math.sin(S.az),S.ty+S.R*Math.sin(S.el),S.tz+S.R*ce*Math.cos(S.az));camera.lookAt(S.tx,S.ty,S.tz)}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag&&!RM)t0+=dt;S.az=base+Math.sin(t0*.18)*.35;placeCam();renderer.render(scene,camera)}
 resize();placeCam();
 if(G)G.ticker.add(()=>frame(performance.now()));else(function f(n){frame(n);requestAnimationFrame(f)})(performance.now());
 window.FLAT={set(on){const d=RM||!G?0:1;const total=on?(Math.max(...LIGHTS.map(l=>l.delay))*.4+1.1)*d:0;
- LIGHTS.forEach(l=>{const dl=on?l.delay*.4*d:0;
+ LIGHTS.forEach(l=>{l.on=on;const dl=on?l.delay*.4*d:0;
   if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?1.1*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in'});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:(on?.9:.25)*d,delay:dl}))}
   else{l.L.intensity=on?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=on?2.4:0)}});
  if(G){loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)G.to(m,{envMapIntensity:on?.45:.1,duration:1.2*d})});G.to(hemi,{intensity:on?.16:.06,duration:1.2*d});G.to(renderer,{toneMappingExposure:on?1.15:.95,duration:1.2*d})}return total}};
