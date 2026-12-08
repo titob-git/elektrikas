@@ -370,7 +370,7 @@ bx(p,6.0,0,4.4,.42,.45,1.4,M.white);bx(p,5.99,.75,4.55,.03,.65,1.1,M.tv);
 {const g=glow();bx(p,5.98,.72,4.57,.02,.02,1.06,g,false);lamp(6.2,.9,5.1,.45,2,[g],2.6)}
 /* kampinė boucle sofa */
 /* apvalių formų boucle sofa */function rbx(par,x,y,z,w,h,d,m,r){const bv=Math.min(.07,h/3),W=w-2*bv,D=d-2*bv,R=Math.max(.01,Math.min(r,W/2-.005,D/2-.005));const s=new THREE.Shape();s.moveTo(-W/2+R,-D/2);s.lineTo(W/2-R,-D/2);s.quadraticCurveTo(W/2,-D/2,W/2,-D/2+R);s.lineTo(W/2,D/2-R);s.quadraticCurveTo(W/2,D/2,W/2-R,D/2);s.lineTo(-W/2+R,D/2);s.quadraticCurveTo(-W/2,D/2,-W/2,D/2-R);s.lineTo(-W/2,-D/2+R);s.quadraticCurveTo(-W/2,-D/2,-W/2+R,-D/2);const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*bv),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:5,curveSegments:12});g.rotateX(-Math.PI/2);g.translate(x+w/2,y+bv,z+d/2);const me=new THREE.Mesh(g,m);me.castShadow=me.receiveShadow=true;par.add(me);return me}
-rbx(p,8.95,0,4.25,.85,.4,2.0,M.boucle,.25);rbx(p,9.42,0,4.2,.38,.86,2.1,M.boucle,.19);rbx(p,8.95,0,4.08,.85,.6,.26,M.boucle,.13);
+rbx(p,8.95,0,4.25,.85,.4,2.0,M.boucle,.25);rbx(p,9.42,0,4.2,.38,.86,2.1,M.boucle,.19);
 rbx(p,8.05,0,5.55,1.0,.4,.72,M.boucle,.34);
 rbx(p,8.98,.36,4.36,.5,.12,.92,M.boucle2,.14);rbx(p,8.98,.36,5.3,.5,.12,.9,M.boucle2,.14);rbx(p,8.12,.36,5.6,.86,.1,.6,M.boucle2,.26);
 [[9.35,4.75],[9.35,5.55]].forEach(([x,z])=>{const c=rbx(p,-.09,-.21,-.26,.18,.42,.52,M.boucle2,.09);c.position.set(x,.68,z);c.rotation.z=.25});
