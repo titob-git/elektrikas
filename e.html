@@ -325,7 +325,7 @@ bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M
 bx(p,4.0,0,.05,.55,2.3,1.95,M.oakL);[.7,1.4].forEach(z=>bx(p,3.97,.95,z,.03,.28,.03,M.blk));
 bx(p,3.0,.001,.3,.95,.01,.7,M.rug,false);
 
-spot(3.4,1.0,.9,4,0);spot(4.3,2.4,.8,4,.6);
+spot(3.4,1.0,.9,4,0);/* lubų lempų eilė per vidurį tarp baltų spintelių ir stiklinės sienos (z 2,61): nuo įėjimo iki stalo */[3.4,5.0,6.6,8.2].forEach((x,i)=>spot(x,2.61,.8,4,.6+i*.3));
 /* miegamasis */
 bx(p,.05,0,1.7,2.6,2.3,.6,M.oakL);[.7,1.35,2.0].forEach(x=>bx(p,x,.95,2.31,.03,.28,.03,M.blk));
 bx(p,.06,0,2.35,.6,2.3,1.15,M.oakL);[2.84,3.0].forEach(z=>bx(p,.66,.95,z,.03,.28,.03,M.blk));
@@ -335,7 +335,7 @@ bx(p,.6,.48,4.29,1.4,.05,1.62,M.boucle);bx(p,1.5,.5,4.27,.4,.05,1.66,std('#C9B8A
 [[.1,3.75],[.1,5.95]].forEach(([x,z],i)=>{bx(p,x,0,z,.45,.48,.4,M.oak);const g=glow();cyl(p,x+.22,.48,z+.2,.09,.11,.04,M.blk,16);cyl(p,x+.22,.52,z+.2,.012,.012,.28,M.blk,6);cyl(p,x+.22,.78,z+.2,.13,.09,.18,g,18);lamp(x+.3,.95,z+.2,.6,2.3,[g],3.2+i*.1,i===0)});
 bx(p,2.45,.001,3.6,.1,.01,.1,M.rug,false);bx(p,2.6,.75,4.85,.03,.6,1.0,M.tv);
 bx(p,.7,.001,3.9,1.8,.01,2.4,M.rug,false);
-spot(1.35,3.9,.9,5,3);
+spot(1.25,3.05,.9,5,3);
 /* antras kambarys: spinta prie miegamojo sienos, rašomasis stalas tarp spintos ir lovos, lova kampe */
 bx(p,2.78,0,3.32,.6,2.3,1.3,M.oakL);[3.82,4.12].forEach(z=>bx(p,3.38,.95,z,.03,.28,.03,M.blk));
 bx(p,2.78,.72,4.72,.6,.04,.95,M.oak);[[2.8,4.74],[3.33,4.74],[2.8,5.62],[3.33,5.62]].forEach(([x,z])=>bx(p,x,0,z,.03,.72,.03,M.blk));
@@ -363,7 +363,7 @@ bx(p,8.85,.885,1.5,.55,.005,.5,M.oven);bx(p,8.87,.12,1.99,.52,.58,.02,M.oven);
 bx(p,6.7,1.5,1.42,3.0,.7,.35,M.oakL);
 /* virtuvės rankenėlės */[7.0,7.6,8.2,9.4].forEach(x=>bx(p,x-.12,.76,2.03,.24,.02,.02,M.blk));[7.3,7.9,8.5,9.1].forEach(x=>bx(p,x,1.56,1.78,.02,.16,.02,M.blk));
 /* LED juosta po kabančiomis spintelėmis: ryški linija, šviesa ant sienelės ir stalviršio */{const g=glow();bx(p,6.75,1.47,1.68,2.9,.025,.06,g,false);const bt=cvTex(16,256,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)});const ct=cvTex(16,256,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)});const bm=haloMat(bt,.95),cm=haloMat(ct,.7);mk(new THREE.PlaneGeometry(2.9,.58),bm,8.2,1.19,1.43,p,false,false);const cp=mk(new THREE.PlaneGeometry(2.9,.55),cm,8.2,.903,1.7,p,false,false);cp.rotation.x=-Math.PI/2;lamp(7.4,1.4,1.75,.7,2,[g,bm,cm],1);lamp(9.0,1.4,1.75,.7,2,[],1.05)}
-spot(7.6,2.3,.8,4.5,1.1);
+
 cyl(p,8.95,0,3.5,.2,.26,.05,M.blk,24);cyl(p,8.95,.05,3.5,.05,.05,.68,M.blk,12);cyl(p,8.95,.73,3.5,.5,.5,.035,M.oak,40);
 [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,c])=>chairBent(p,8.95+a*.5,3.5+c*.5,Math.atan2(a,c)+Math.PI));
 {const g=glow();mk(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI/2),M.blk,8.95,2.0,3.5,p);cyl(p,8.95,2.2,3.5,.004,.004,.4,M.blk,4);mk(new THREE.CircleGeometry(.2,24),g,8.95,1.999,3.5,p,false,false).rotation.x=Math.PI/2;lamp(8.95,1.85,3.5,1.5,4.5,[g],1.6,true)}
