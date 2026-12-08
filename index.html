@@ -375,7 +375,8 @@ cyl(p,7.6,0,5.0,.36,.36,.38,M.oak,40);cyl(p,7.6,.38,5.0,.55,.55,.06,M.oak,48);bx
  const sh=mk(new THREE.SphereGeometry(.24,24,12,0,Math.PI*2,0,Math.PI/2),M.oakL,8.8,2.15,6.35,p);sh.position.y=2.3;sh.position.x=8.8;
  mk(new THREE.CircleGeometry(.22,24),g,8.8,2.299,6.35,p,false,false).rotation.x=Math.PI/2;lamp(8.8,2.1,6.2,1.0,3.5,[g],2.4)}
 /* sieniniai šviestuvai (kaip nuotraukoje) */
-sconce(9.75,3.5,-1,0,2);sconce(9.75,6.42,-1,0,2.2);
+sconce(9.75,4.12,-1,0,2);sconce(9.75,6.42,-1,0,2.2);
+/* paveikslas ant sienos: saulėlydis prie jūros (originalus, nupieštas kode) */{const pt=cvTex(300,400,(c,w,h)=>{const sk=c.createLinearGradient(0,0,0,h*.52);sk.addColorStop(0,'#5fa3b4');sk.addColorStop(.55,'#d9a066');sk.addColorStop(1,'#e8792f');c.fillStyle=sk;c.fillRect(0,0,w,h*.52);c.fillStyle='rgba(255,226,170,.9)';c.beginPath();c.arc(w*.68,h*.47,w*.09,0,Math.PI*2);c.fill();c.fillStyle='rgba(120,60,40,.45)';for(let i=0;i<5;i++){c.beginPath();c.ellipse(w*(.15+i*.17),h*(.2+(i%2)*.08),w*.16,h*.018,-.05,0,Math.PI*2);c.fill()}const se=c.createLinearGradient(0,h*.52,0,h);se.addColorStop(0,'#2f8f8c');se.addColorStop(1,'#1d5a63');c.fillStyle=se;c.fillRect(0,h*.52,w,h*.48);for(let i=0;i<70;i++){const y=h*(.54+Math.pow(Math.random(),.8)*.44),x=Math.random()*w,l=w*(.04+Math.random()*.14);c.strokeStyle=Math.random()<.35?'rgba(245,170,95,.55)':'rgba(140,215,205,.5)';c.lineWidth=1+Math.random()*2.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+l,y);c.stroke()}c.fillStyle='#2a3a40';c.beginPath();c.moveTo(0,h*.52);c.lineTo(w*.12,h*.49);c.lineTo(w*.26,h*.52);c.fill()});bx(p,9.71,1.25,3.22,.04,.8,.6,M.oakL);const pp=mk(new THREE.PlaneGeometry(.56,.76),std('#ffffff',{map:pt,roughness:.85}),9.708,1.65,3.52,p,false,false);pp.rotation.y=-Math.PI/2}
 [6.9,8.4].forEach((x,i)=>sconce(x,1.21,0,1,2.25+i*.05));
 plant(p,6.55,6.35,1.3);
 Lg.traverse(o=>{if(o.isMesh&&o.material!==M.glass&&o.material!==M.water)o.castShadow=true});
