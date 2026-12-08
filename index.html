@@ -383,7 +383,7 @@ sconce(9.75,4.18,-1,0,2);sconce(9.75,6.42,-1,0,2.2);
 [6.9,8.4].forEach((x,i)=>sconce(x,1.21,0,1,2.25+i*.05));
 plant(p,6.55,6.35,1.3);
 Lg.traverse(o=>{if(o.isMesh&&o.material!==M.glass&&o.material!==M.water)o.castShadow=true});
-const loftMats=Object.values(M);loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)m.envMapIntensity=.1});
+const loftMats=[...new Set([...Object.values(M),...(()=>{const a=[];Lg.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m&&m.isMeshStandardMaterial)a.push(m)})});return a})()])];loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)m.envMapIntensity=.1});
 /* kamera: modelis visada telpa į savo zoną (sfera r) ir nepalenda po tekstu */
 const S={R:24,az:-.62,el:.7,tx:0,ty:.3,tz:0};let base=-.62,drag=null,last=performance.now(),t0=0;const RAD=6.9;
 const host=canvas.parentElement;
