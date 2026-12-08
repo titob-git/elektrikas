@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </style>
 <section class="idx" id="darbai"><div class="c"><h2 class="h2">Paslaugos</h2><div class="list" id="list"></div></div></section>
-<section class="pr" id="kainos"><div class="c g"><div><h2 class="h2">Kainos nuo</h2><p>Atsiųskite nuotrauką per Viber ar WhatsApp, ir pasakysiu tikslią kainą prieš atvykstant.</p></div><div class="pl" id="pl"></div></div></section>
+<section class="pr" id="kainos"><div class="c g"><div><h2 class="h2">Kaina</h2><p>Atsiųskite nuotrauką per Viber ar WhatsApp, ir pasakysiu tikslią kainą prieš atvykstant.</p></div><div class="pl" id="pl"></div></div></section>
 <section class="end" id="kontaktai"><div class="c">
  <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis, ir sutariame laiką.</p>
  <a class="big" href="tel:+37060826399">+370 608 26399</a>
@@ -155,8 +155,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 {
 const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Elektros skydų įrengimas ir modernizacija','Naujų skydų surinkimas, senų atnaujinimas, automatiniai jungikliai ir nuotėkio relės.']];
 document.getElementById('list').innerHTML=it.map(i=>`<a class="it" href="tel:+37060826399"><h3>${i[0]}</h3><p>${i[1]}</p></a>`).join('');
-const pr=[['Lizdo gręžimas rozetei ar jungikliui','nuo 3 €/vnt.'],['Griovelio pjovimas','nuo 3 €/m'],['Dėžutės montavimas','nuo 2 €/vnt.'],['Laido klojimas','nuo 1 €/m'],['Virštinkinis skydelis','nuo 20 €/vnt.'],['Šviestuvo montavimas','nuo 15 €/vnt.']];
-document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
+const pr=[['Iškvietimo kaina','30 €']];
+document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')+'<p style="margin-top:18px">Pirma valanda jau įskaičiuota.</p>';
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv=document.getElementById('gl'),sw=document.getElementById('sw'),swl=document.getElementById('swl');
@@ -290,8 +290,8 @@ wall(p,2.7,0,2.7,.76,hi);wall(p,0,1.6,2.7,1.6,hi);
 wall(p,2.7,1.6,2.7,2.35,hi);wall(p,2.7,3.05,2.7,6.74,hi);
 wall(p,5.9,3.2,5.9,6.74,hi,.12,M.grey);
 /* juodų rėmų stiklo pertvara tarp koridoriaus ir kambario */
-{const z=3.2,x1=2.7,x2=5.9,dx=5.2;bx(p,x1,0,z-.03,dx-x1,.05,.06,M.blk);bx(p,x1,2.3,z-.03,x2-x1,.05,.06,M.blk);bx(p,x1,1.15,z-.02,dx-x1,.03,.04,M.blk);
- [2.7,3.5,4.35,5.2,5.88].forEach(x=>bx(p,x-.02,0,z-.03,.04,2.35,.06,M.blk));
+{const z=3.2,x1=2.7,x2=5.9,dx=5.03;bx(p,x1,0,z-.03,dx-x1,.05,.06,M.blk);bx(p,x1,2.3,z-.03,x2-x1,.05,.06,M.blk);bx(p,x1,1.15,z-.02,dx-x1,.03,.04,M.blk);
+ [2.7,3.5,4.3,5.03,5.88].forEach(x=>bx(p,x-.02,0,z-.03,.04,2.35,.06,M.blk));
  {const gl=mk(new THREE.PlaneGeometry(dx-x1,2.3),M.glass,(x1+dx)/2,1.15,z,p,false,false)}}
 /* balkonas */
 const b=new THREE.Group();p.add(b);bx(b,6.3,-.12,6.89,3.65,.12,1.7,M.tiles);
@@ -334,11 +334,14 @@ chairBent(p,3.72,5.2,-Math.PI/2);
 bx(p,2.78,0,5.76,.08,.8,.92,M.boucle2);bx(p,2.86,0,5.76,1.95,.3,.92,M.oakL);bx(p,2.88,.3,5.78,1.92,.18,.88,M.linen);
 bx(p,3.4,.46,5.75,1.42,.05,.94,M.boucle);{const pl=mk(new THREE.BoxGeometry(.3,.13,.55),M.linen,3.08,.54,6.22,p);pl.rotation.z=-.35}
 plant(p,5.68,6.5,1.0);
-/* stiklinės durys su juodu rėmu, atidarytos į kambarį link sienos */
-{const d=new THREE.Group();d.position.set(5.81,0,3.2);d.rotation.y=1.53;p.add(d);
- const gl=mk(new THREE.PlaneGeometry(.6,2.25),M.glass,-.33,1.15,0,d,false,false);
- bx(d,-.65,0,-.025,.04,2.3,.05,M.blk);bx(d,-.03,0,-.025,.03,2.3,.05,M.blk);bx(d,-.65,2.26,-.025,.65,.04,.05,M.blk);bx(d,-.65,0,-.025,.65,.04,.05,M.blk);bx(d,-.65,1.13,-.02,.65,.03,.04,M.blk);
- bx(d,-.6,.95,.03,.02,.3,.03,M.blk);bx(d,-.6,.95,-.06,.02,.3,.03,M.blk)}
+/* stiklinės durys su juodu rėmu: į kambarį (prie sienos), į vonią ir į miegamąjį (pravertos) */
+function glassDoor(hx,hz,ang,w){const d=new THREE.Group();d.position.set(hx,0,hz);d.rotation.y=ang;p.add(d);
+ mk(new THREE.PlaneGeometry(w-.07,2.25),M.glass,w/2,1.15,0,d,false,false);
+ bx(d,0,0,-.025,.035,2.3,.05,M.blk);bx(d,w-.035,0,-.025,.035,2.3,.05,M.blk);bx(d,0,2.26,-.025,w,.04,.05,M.blk);bx(d,0,0,-.025,w,.04,.05,M.blk);bx(d,0,1.13,-.02,w,.03,.04,M.blk);
+ bx(d,w-.08,.95,.03,.02,.3,.03,M.blk);bx(d,w-.08,.95,-.06,.02,.3,.03,M.blk)}
+glassDoor(5.84,3.2,-1.53,.8);
+glassDoor(2.7,.79,-Math.PI/4,.78);
+glassDoor(2.7,3.03,Math.PI*.75,.66);
 spot(4.3,4.95,.9,5,3.8);
 /* svetainė su virtuve */
 /* integruotas šaldytuvas ir aukštos spintelės iki prieškambario spintos */
