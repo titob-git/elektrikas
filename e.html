@@ -14,14 +14,16 @@
    Colour/Type: naktis #0B0E14, šilta šviesa #FFC978, diena #F7F5F0; Schibsted Grotesk
    Visas puslapis pereina iš tamsos į šviesą kartu su butu */
 :root{--bg:#0B0E14;--ink:#EDEBE6;--mut:#8C8F98;--line:#232733;--acc:#FFC978;--ease:cubic-bezier(.16,1,.3,1)}
-body.on{--bg:#F7F5F0;--ink:#16171A;--mut:#5D5E63;--line:#DEDBD2;--acc:#D98A1C}
+body.on{--bg:#120D07;--ink:#F4EAD7;--mut:#C2AF8F;--line:#3A2E1F;--acc:#E8B860}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;transition:background-color 1.2s var(--ease),color 1.2s var(--ease)}
 h1,h2,h3,p{margin:0;text-wrap:balance}
 /* šviesa nuo lempos virš puslapio: įsijungia jungikliu arba įjungus visas lempas */
-#rl{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 9% 3.5% at 50% 0%,#fffdf6 0%,rgba(255,248,230,.9) 40%,rgba(255,240,210,0) 100%),radial-gradient(ellipse 34% 30% at 50% 0%,rgba(255,250,238,1) 0%,rgba(255,244,224,.7) 45%,rgba(255,240,215,0) 100%),radial-gradient(ellipse 70% 125% at 50% -18%,#fbf3e4 0%,#f3e5cc 24%,#e7d3b2 46%,#d8bf98 66%,#cbb08a 82%,#c2a67f 100%)}
-#rl::before{content:'';position:absolute;inset:0;background:conic-gradient(from 0deg at 50% -4%,transparent 0deg 148deg,rgba(255,247,228,.38) 166deg,rgba(255,249,235,.55) 180deg,rgba(255,247,228,.38) 194deg,transparent 212deg 360deg);filter:blur(28px)}
+#rl{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;overflow:hidden;background:radial-gradient(ellipse 20% 14% at 50% -2%,rgba(255,232,170,1) 0%,rgba(255,206,120,.55) 45%,rgba(255,190,90,0) 100%),radial-gradient(ellipse 55% 22% at 50% 104%,rgba(214,160,72,.32) 0%,rgba(150,105,40,.12) 55%,transparent 100%),radial-gradient(ellipse 58% 85% at 50% -8%,#7a5622 0%,#4a3214 30%,#24180a 58%,#100b05 80%,#070503 100%)}
+#rl::before{content:'';position:absolute;inset:-5% -10% 0;mix-blend-mode:screen;filter:blur(5px);background:repeating-conic-gradient(from 148deg at 50% -6%,rgba(255,210,120,0) 0deg,rgba(255,214,130,.34) 1.6deg,rgba(255,210,120,0) 3.4deg,rgba(255,210,120,0) 5.1deg),repeating-conic-gradient(from 151deg at 50% -6%,rgba(255,220,150,0) 0deg,rgba(255,222,150,.22) 2.6deg,rgba(255,220,150,0) 6.3deg,rgba(255,220,150,0) 9.7deg);-webkit-mask-image:radial-gradient(ellipse 34% 95% at 50% 0%,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%);mask-image:radial-gradient(ellipse 34% 95% at 50% 0%,#000 0%,rgba(0,0,0,.55) 45%,transparent 85%)}
+#rl::after{content:'';position:absolute;inset:0;opacity:.55;background:radial-gradient(circle,rgba(255,224,160,.9) 0 1px,transparent 1.6px) 0 0/137px 101px,radial-gradient(circle,rgba(255,214,140,.7) 0 .8px,transparent 1.3px) 41px 63px/89px 71px;-webkit-mask-image:radial-gradient(ellipse 40% 80% at 50% 10%,#000,transparent 80%);mask-image:radial-gradient(ellipse 40% 80% at 50% 10%,#000,transparent 80%)}
+body.on .top{background:color-mix(in srgb,var(--bg) 30%,transparent)}
 body.on #rl{opacity:1;animation:rlOn 1.2s linear 1}
 @keyframes rlOn{0%{opacity:0}7%{opacity:.75}12%{opacity:.2}20%{opacity:.95}27%{opacity:.6}36%{opacity:1}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){body.on #rl{animation:none}}
@@ -114,6 +116,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #lhint{left:auto;right:auto;left:50%;transform:translateX(-50%);bottom:4px;font-size:12px;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none;transition:opacity .6s;white-space:nowrap}
 @media(min-width:901px){#lhint{left:70%;bottom:9%}}
 @media(max-width:900px){#lhint{top:calc(100% + 2px);bottom:auto}}
+@media(max-width:600px){#lhint{white-space:normal;text-align:center;width:max-content;max-width:92vw}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
 </style>
 <section class="hero" id="hero">
@@ -178,7 +181,7 @@ let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.tex
 sw.addEventListener('click',()=>setLights(!on));
 /* kai visos lempos įjungtos po vieną: puslapis apšviečiamas, jungiklis rodo „įjungta“; išjungus bent vieną: atgal */
 addEventListener('flat-all',e=>{const all=e.detail;if(all===on)return;on=all;sw.setAttribute('aria-pressed',all);swl.textContent=all?'Išjungti šviesą':'Įjungti šviesą';clearTimeout(pageT);if(all)pageT=setTimeout(()=>document.body.classList.add('on'),500);else document.body.classList.remove('on')});
-{const h=document.getElementById('lhint');if(h)h.textContent=matchMedia('(hover:hover)').matches?'Spustelėkite kiekvieną lempą, kad ją įjungtumėte':'Palieskite kiekvieną lempą, kad ją įjungtumėte'}
+{const h=document.getElementById('lhint');if(h)h.textContent=matchMedia('(hover:hover)').matches?'Raskite ir spustelėkite visas bute esančias lempas – nušvis visas puslapis':'Raskite ir palieskite visas lempas bute – nušvis visas puslapis'}
 
 if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
