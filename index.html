@@ -223,6 +223,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Elektros skydų įrengimas ir modernizacija','Naujų skydų surinkimas, senų atnaujinimas, automatiniai jungikliai ir nuotėkio relės.']];
 document.getElementById('list').innerHTML=it.map(i=>`<div class="it" role="button" tabindex="0" aria-pressed="false"><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join('');
 {const L=document.getElementById('list');const tg=el=>{const v=el.classList.toggle('sel');el.setAttribute('aria-pressed',v)};L.addEventListener('click',e=>{const el=e.target.closest('.it');if(el)tg(el)});L.addEventListener('keydown',e=>{const el=e.target.closest('.it');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg(el)}});}
+{const h=document.getElementById('lhint'),st=document.querySelector('.stage');if(h&&st){h.style.pointerEvents='auto';h.style.cursor='pointer';h.addEventListener('click',e=>{e.stopPropagation();const r=st.getBoundingClientRect(),y=scrollY+r.top+r.height/2-innerHeight/2;scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 const pr=[['Iškvietimas ir pirma valanda','30 €'],['Sekančios valandos','20 €/h']];
 document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
 
