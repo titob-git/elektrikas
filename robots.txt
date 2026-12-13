@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /e.html
+
+Sitemap: https://elektrikopagalba.lt/sitemap.xml
