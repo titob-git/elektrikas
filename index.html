@@ -13,6 +13,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Electrician", "name": "Elektriko pagalba – Artūras", "url": "https://elektrikopagalba.lt/", "telephone": "+37060826399", "email": "sarutrak@proton.me", "areaServed": [{"@type": "City", "name": "Vilnius"}, {"@type": "City", "name": "Kaunas"}], "address": {"@type": "PostalAddress", "addressLocality": "Vilnius", "addressCountry": "LT"}, "description": "Elektros instaliacija, gedimai, apšvietimas ir elektros skydai Vilniuje ir Kaune."}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elektriko pagalba Vilniuje ir Kaune</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Elektrikas Vilniuje ir Kaune: elektros instaliacija, gedimų šalinimas, apšvietimas, elektros skydai. Skambinkite +370 608 26399.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Unbounded:wght@500;600&display=swap">
@@ -95,6 +98,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* nuolaidos langas: atsiranda, kai įjungtos visos lempos */
 .promo{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,#0B0E14 45%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .promo[hidden]{display:none}
+#lhint .ht{display:block}
+#lhint .cnt{display:block;margin-top:4px;font-weight:600;font-size:.92em;color:var(--mut)}
+#lhint .cnt b{color:var(--acc);font-weight:800}
+#lhint.done{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 30%,transparent)}
+#lhint.done .ht{display:none}
+#lhint.done .cnt{margin:0;color:var(--ink);font-weight:700}
+#lhint.done .cnt u{color:var(--acc);text-underline-offset:3px}
+#lhint.hm{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;transform:none!important;margin:10px auto 0!important;order:2;justify-self:center;max-width:min(92vw,440px)!important}
 .promo .card{position:relative;width:min(440px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:30px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .promo .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
 .promo .x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
@@ -244,7 +255,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
    c={k:'SV15-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
    /* įrašoma į registrą Hostinger serveryje (tik kodas, laikas ir įrenginio tipas) */try{if(location.hostname==='elektrikopagalba.lt')fetch('/api/kodas.php',{method:'POST',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
   return c}
- function open(){if(shown)return;shown=true;const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
+ let openedAt=0;function open(){if(!el.hidden)return;shown=true;openedAt=performance.now();const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
   document.getElementById('promoCode').textContent=c.k;
   document.getElementById('promoTerms').textContent='Nuolaida taikoma tik pirmam apsilankymui, vieną kartą vienam telefono numeriui ar adresui. Kodas galioja iki '+u+'.';
   const msg='Sveiki, radau visas šviesas svetainėje elektrikopagalba.lt. Mano nuolaidos kodas: '+c.k+' (15 % pirmam apsilankymui). ';
@@ -254,12 +265,22 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
   if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.fromTo(el,{opacity:0},{opacity:1,duration:.4});gsap.fromTo(el.querySelector('.card'),{y:30,scale:.94,opacity:0},{y:0,scale:1,opacity:1,duration:.7,ease:'back.out(1.6)'})}}
  function close(){el.hidden=true;if(last&&last.focus)last.focus()}
  document.getElementById('promoX').addEventListener('click',close);
- el.addEventListener('click',e=>{if(e.target===el)close()});
+ el.addEventListener('click',e=>{if(e.target===el&&performance.now()-openedAt>1200)close()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden)close()});
  document.getElementById('promoCopy').addEventListener('click',e=>{const t=document.getElementById('promoCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Nukopijuota'}).catch(()=>{e.target.textContent=t})});
  return{open}})();
-addEventListener('flat-all',e=>{if(e.detail)setTimeout(PROMO.open,1400)});
-{const h=document.getElementById('lhint');if(h)h.innerHTML='Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>15 % nuolaidą</b> pirmam elektriko apsilankymui'}
+let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,900)});
+{const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht">Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>15 % nuolaidą</b> pirmam elektriko apsilankymui</span><span class="cnt" aria-live="polite"></span>';
+ const cnt=h.querySelector('.cnt');let all=false;
+ addEventListener('flat-n',e=>{const {on,n}=e.detail;all=on===n;cnt.innerHTML=all?'Visos šviesos įjungtos. <u>Rodyti nuolaidos kodą</u>':'Įjungta <b>'+on+'</b> iš '+n+' šviesų';h.classList.toggle('done',all)});
+ h.addEventListener('click',e=>{if(all){e.stopImmediatePropagation();PROMO.open()}},true);
+ /* telefone: užuomina po modeliu, modelis išdidinamas taip, kad užuomina būtų ekrano apačioje */
+ const st=document.querySelector('.stage');let lw=0;
+ function fit(){if(innerWidth===lw)return;lw=innerWidth;if(!matchMedia('(max-width:600px)').matches){if(h.parentElement!==st){st.prepend(h);h.classList.remove('hm');st.style.removeProperty('height')}return}
+  if(h.parentElement===st){st.after(h);h.classList.add('hm')}
+  st.style.removeProperty('height');const top=st.getBoundingClientRect().top+scrollY,hh=h.offsetHeight;
+  const v=Math.round(Math.min(480,Math.max(220,innerHeight-16-hh-10-top)));st.style.setProperty('height',v+'px','important')}
+ fit();addEventListener('resize',fit);addEventListener('load',()=>{lw=0;fit()})}}
 
 if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
@@ -415,7 +436,7 @@ bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M
 bx(p,4.0,0,.05,.55,2.3,1.95,M.oakL);[.7,1.4].forEach(z=>bx(p,3.97,.95,z,.03,.28,.03,M.blk));
 bx(p,3.0,.001,.3,.95,.01,.7,M.rug,false);
 
-spot(3.4,1.0,.9,4,0);/* lubų lempų eilė per vidurį tarp baltų spintelių ir stiklinės sienos (z 2,61): nuo įėjimo iki stalo */[3.4,5.0,6.6,8.2].forEach((x,i)=>spot(x,2.61,.8,4,.6+i*.3));
+spot(3.4,1.0,.9,4,0);/* lubų lempų eilė per vidurį tarp baltų spintelių ir stiklinės sienos (z 2,61): nuo įėjimo iki stalo */[3.4,5.0,8.2].forEach((x,i)=>spot(x,2.61,.8,4,[.6,.9,1.5][i]));/* kabanti lempa virš virtuvės */{const g=glow(),x=7.2,z=2.45;cyl(p,x,2.53,z,.05,.05,.03,M.blk,16);cyl(p,x,1.95,z,.004,.004,.58,M.blk,4);mk(new THREE.SphereGeometry(.17,24,12,0,Math.PI*2,0,Math.PI/2),M.blk,x,1.8,z,p);mk(new THREE.CircleGeometry(.155,24),g,x,1.799,z,p,false,false).rotation.x=Math.PI/2;lamp(x,1.68,z,1.1,4,[g],1.2)}
 /* miegamasis */
 bx(p,.05,0,1.7,2.6,2.3,.6,M.oakL);[.7,1.35,2.0].forEach(x=>bx(p,x,.95,2.31,.03,.28,.03,M.blk));
 bx(p,.06,0,2.35,.6,2.3,1.15,M.oakL);[2.84,3.0].forEach(z=>bx(p,.66,.95,z,.03,.28,.03,M.blk));
@@ -459,7 +480,7 @@ cyl(p,8.95,0,3.5,.2,.26,.05,M.blk,24);cyl(p,8.95,.05,3.5,.05,.05,.68,M.blk,12);c
 {const g=glow();mk(new THREE.SphereGeometry(.22,24,12,0,Math.PI*2,0,Math.PI/2),M.blk,8.95,2.0,3.5,p);cyl(p,8.95,2.2,3.5,.004,.004,.4,M.blk,4);mk(new THREE.CircleGeometry(.2,24),g,8.95,1.999,3.5,p,false,false).rotation.x=Math.PI/2;lamp(8.95,1.85,3.5,1.5,4.5,[g],1.6,true)}
 bx(p,6.95,.001,4.4,2.5,.012,2.2,M.rug,false);
 bx(p,6.0,0,4.4,.42,.45,1.4,M.white);bx(p,5.99,.75,4.55,.03,.65,1.1,M.tv);
-{const g=glow();bx(p,5.98,.72,4.57,.02,.02,1.06,g,false);lamp(6.2,.9,5.1,.45,2,[g],2.6)}
+
 /* kampinė boucle sofa */
 /* apvalių formų boucle sofa */function rbx(par,x,y,z,w,h,d,m,r){const bv=Math.min(.07,h/3),W=w-2*bv,D=d-2*bv,R=Math.max(.01,Math.min(r,W/2-.005,D/2-.005));const s=new THREE.Shape();s.moveTo(-W/2+R,-D/2);s.lineTo(W/2-R,-D/2);s.quadraticCurveTo(W/2,-D/2,W/2,-D/2+R);s.lineTo(W/2,D/2-R);s.quadraticCurveTo(W/2,D/2,W/2-R,D/2);s.lineTo(-W/2+R,D/2);s.quadraticCurveTo(-W/2,D/2,-W/2,D/2-R);s.lineTo(-W/2,-D/2+R);s.quadraticCurveTo(-W/2,-D/2,-W/2+R,-D/2);const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*bv),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:5,curveSegments:12});g.rotateX(-Math.PI/2);g.translate(x+w/2,y+bv,z+d/2);const me=new THREE.Mesh(g,m);me.castShadow=me.receiveShadow=true;par.add(me);return me}
 rbx(p,8.95,0,4.25,.85,.4,2.0,M.boucle,.25);rbx(p,9.42,0,4.2,.38,.86,2.1,M.boucle,.19);
@@ -475,7 +496,7 @@ cyl(p,7.6,0,5.0,.36,.36,.38,M.oak,40);cyl(p,7.6,.38,5.0,.55,.55,.06,M.oak,48);bx
 /* sieniniai šviestuvai (kaip nuotraukoje) */
 sconce(9.75,4.18,-1,0,2);sconce(9.75,6.42,-1,0,2.2);
 /* paveikslas ant sienos: akvarelė, rūke skendintys eglynais apaugę kalnai (originalus, nupieštas kode) */{const pt=cvTex(420,294,(c,w,h)=>{let sd=11;const R=()=>(sd=(sd*9301+49297)%233280)/233280;const sk=c.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#e4ecef');sk.addColorStop(1,'#cfdfe2');c.fillStyle=sk;c.fillRect(0,0,w,h);const L=[['#93aeb8',.36,.55,-.25],['#6f959d',.49,.4,.2],['#3f7276',.6,.5,-.1],['#24555a',.74,.45,.3],['#123436',.9,.55,0]];L.forEach(([col,base,amp,tilt],k)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,h);const pts=[];for(let x=0;x<=w;x+=3){const u=x/w,y=h*(base-amp*.25*Math.sin(u*3.2+k*1.7)-tilt*.12*(u-.5)-amp*.08*Math.sin(u*9+k));pts.push([x,y])}pts.forEach(([x,y])=>c.lineTo(x,y));c.lineTo(w,h);c.closePath();c.fill();pts.forEach(([x,y],i)=>{if(i%2)return;const th=(6+R()*9)*(1+k*.25),tw=th*.32;c.beginPath();c.moveTo(x-tw,y+2);c.lineTo(x,y-th);c.lineTo(x+tw,y+2);c.fill()});if(k<4){const mg=c.createLinearGradient(0,h*(base+.02),0,h*(base+.2));mg.addColorStop(0,'rgba(235,242,244,0)');mg.addColorStop(1,'rgba(232,240,242,.72)');c.fillStyle=mg;c.fillRect(0,h*(base-.05),w,h*.3)}});c.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<30;i++){c.beginPath();c.arc(R()*w,R()*h,5+R()*20,0,Math.PI*2);c.fill()}});bx(p,9.71,1.35,3.17,.04,.6,.84,M.oakL);const pp=mk(new THREE.PlaneGeometry(.8,.56),std('#ffffff',{map:pt,roughness:.85}),9.708,1.65,3.59,p,false,false);pp.rotation.y=-Math.PI/2;/* juodas paveikslo šviestuvas virš rėmo */{const g=glow(),zc=3.59;bx(p,9.72,2.0,zc-.04,.03,.09,.08,M.blk);[-.03,.03].forEach(o=>{const a=cyl(p,9.66,1.98,zc+o,.006,.006,.14,M.blk,6);a.rotation.z=Math.PI/2-.5});const bar=cyl(p,9.6,2.12,zc-.26,.014,.014,.52,M.blk,12);bar.rotation.x=Math.PI/2;bar.position.set(9.6,2.06,zc);bx(p,9.585,2.04,zc-.25,.03,.006,.5,g,false);const wt=cvTex(16,256,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.6,'rgba(255,255,255,.35)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,w,h)});const wm=haloMat(wt,.16);const wp=mk(new THREE.PlaneGeometry(.86,.62),wm,9.705,1.65,zc,p,false,false);wp.rotation.y=-Math.PI/2;lamp(9.55,1.95,zc,.5,1.8,[g,wm],2.05)}}
-[6.9,8.4].forEach((x,i)=>sconce(x,1.21,0,1,2.25+i*.05));
+
 plant(p,6.55,6.35,1.3);
 Lg.traverse(o=>{if(o.isMesh&&o.material!==M.glass&&o.material!==M.water)o.castShadow=true});
 const loftMats=[...new Set([...Object.values(M),...(()=>{const a=[];Lg.traverse(o=>{if(o.isMesh)[].concat(o.material).forEach(m=>{if(m&&m.isMeshStandardMaterial)a.push(m)})});return a})()])];loftMats.forEach(m=>{if(m.envMapIntensity!==undefined)m.envMapIntensity=.1});
@@ -500,7 +521,7 @@ canvas.addEventListener('pointerup',ptEnd);canvas.addEventListener('pointercance
 /* paspaudus ant lempos ji įsijungia arba išsijungia */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),fixMap=new Map();LIGHTS.forEach(l=>{l.on=false;l.fix.forEach(m=>fixMap.set(m,l))});
 const PV=new THREE.Vector3();function pickLight(cx,cy){const rc=canvas.getBoundingClientRect();mv.set((cx-rc.left)/rc.width*2-1,-(cy-rc.top)/rc.height*2+1);ray.setFromCamera(mv,camera);const hits=ray.intersectObject(Lg,true).filter(h=>h.object.visible&&[].concat(h.object.material)[0]!==M.glass&&[].concat(h.object.material)[0].blending!==THREE.AdditiveBlending&&!h.object.isSprite);for(const h of hits.slice(0,3)){for(const m of [].concat(h.object.material)){if(fixMap.has(m))return fixMap.get(m)}}/* platesnis paspaudimo laukas: artimiausia lempa ekrane per ~34 px (telefone ~46 px) */let sb=null,sd=matchMedia('(pointer:coarse)').matches?46:34;LIGHTS.forEach(l=>{l.L.getWorldPosition(PV);PV.project(camera);if(PV.z>1)return;const sx=rc.left+(PV.x+1)/2*rc.width,sy=rc.top+(1-PV.y)/2*rc.height,dd=Math.hypot(sx-cx,sy-cy);if(dd<sd){sd=dd;sb=l}});if(sb)return sb;if(!hits.length)return null;const pt=Lg.worldToLocal(hits[0].point.clone());let best=null,bd=.6;LIGHTS.forEach(l=>{const d=l.L.position.distanceTo(pt);if(d<bd){bd=d;best=l}});return best}
-function toggleLight(l){l.on=!l.on;const v=l.on;setTimeout(()=>dispatchEvent(new CustomEvent('flat-all',{detail:LIGHTS.every(x=>x.on)})),0);if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25,overwrite:true}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
+function toggleLight(l){l.on=!l.on;const v=l.on;setTimeout(()=>{dispatchEvent(new CustomEvent('flat-n',{detail:{on:LIGHTS.filter(x=>x.on).length,n:LIGHTS.length}}));dispatchEvent(new CustomEvent('flat-all',{detail:LIGHTS.every(x=>x.on)}))},0);if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25,overwrite:true}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
 let tap=null;canvas.addEventListener('pointerdown',e=>{tap={x:e.clientX,y:e.clientY,t:performance.now()}});
 canvas.addEventListener('pointerup',e=>{if(!tap)return;if(pinchUsed){tap=null;return}const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=performance.now()-tap.t;tap=null;if(moved>8||dt>600)return;const l=pickLight(e.clientX,e.clientY);if(l){toggleLight(l)}});
 let hovT=0;canvas.addEventListener('pointermove',e=>{if(drag||e.pointerType!=='mouse')return;const n=performance.now();if(n-hovT<90)return;hovT=n;canvas.style.cursor=pickLight(e.clientX,e.clientY)?'pointer':''});
@@ -509,7 +530,7 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;S.az=base+Ma
 resize();placeCam();
 if(G)G.ticker.add(()=>frame(performance.now()));else(function f(n){frame(n);requestAnimationFrame(f)})(performance.now());
 /* jungikliu: visos lempos užsidega po vieną per ~2,6 s, tolygiai */const ORDER=[...LIGHTS].sort((a,b)=>a.delay-b.delay);ORDER.forEach((l,i)=>l.seq=ORDER.length>1?i/(ORDER.length-1):0);
-window.FLAT={set(on){const d=RM||!G?0:1;const SPAN=2.6,DUR=.7;const total=on?(SPAN+DUR)*d:0;
+dispatchEvent(new CustomEvent('flat-n',{detail:{on:0,n:LIGHTS.length}}));window.FLAT={set(on){const d=RM||!G?0:1;const SPAN=2.6,DUR=.7;const total=on?(SPAN+DUR)*d:0;
  LIGHTS.forEach(l=>{l.on=on;const dl=on?l.seq*SPAN*d:0;
   if(G){G.to(l.L,{intensity:on?l.max:0,duration:on?DUR*d:.35*d,delay:dl,ease:on?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:on?2.4:0,duration:(on?.35:.25)*d,delay:dl,overwrite:true}))}
   else{l.L.intensity=on?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=on?2.4:0)}});
