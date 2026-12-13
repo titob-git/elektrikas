@@ -128,8 +128,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
   <button class="x" type="button" id="promoX" aria-label="Uždaryti">×</button>
   <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.5 13.4h6.1L9.4 22l9.1-12.1h-6.3z" fill="currentColor"/></svg>
   <h2 id="promoT">Sveikiname!</h2>
-  <p class="lead">Jūs radote visas šviesas bute ir gaunate <b>15 % nuolaidą</b> pirmam elektriko apsilankymui.</p>
-  <div class="code"><span id="promoCode">SV15</span><button type="button" id="promoCopy">Kopijuoti</button></div>
+  <p class="lead">Jūs radote visas šviesas bute ir gaunate <b>20 % nuolaidą</b> pirmam elektriko apsilankymui.</p>
+  <div class="code"><span id="promoCode">SV20</span><button type="button" id="promoCopy">Kopijuoti</button></div>
   <div class="go">
    <a class="pv" id="promoVb" href="#">Rašyti Viber</a>
    <a class="pw" id="promoWa" href="#" target="_blank" rel="noopener">Rašyti WhatsApp</a>
@@ -248,17 +248,17 @@ let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.tex
 sw.addEventListener('click',()=>setLights(!on));
 /* kai visos lempos įjungtos po vieną: puslapis apšviečiamas, jungiklis rodo „įjungta“; išjungus bent vieną: atgal */
 addEventListener('flat-all',e=>{const all=e.detail;if(all===on)return;on=all;sw.setAttribute('aria-pressed',all);swl.textContent=all?'Išjungti šviesą':'Įjungti šviesą';clearTimeout(pageT);if(all)pageT=setTimeout(()=>document.body.classList.add('on'),500);else document.body.classList.remove('on')});
-/* nuolaidos kodas: SV15-MMDD-XXX (MMDD – išdavimo data), saugomas naršyklėje 30 d. */
+/* nuolaidos kodas: SV20-MMDD-XXX (MMDD – išdavimo data), saugomas naršyklėje 30 d. */
 const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=false;
- function code(){let c=null;try{const o=JSON.parse(localStorage.getItem('ep_promo')||'null');if(o&&Date.now()-o.t<30*864e5)c=o}catch(e){}
+ function code(){let c=null;try{const o=JSON.parse(localStorage.getItem('ep_promo')||'null');if(o&&Date.now()-o.t<30*864e5&&/^SV20-/.test(o.k))c=o}catch(e){}
   if(!c){const d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<3;i++)r+=a[Math.floor(Math.random()*a.length)];
-   c={k:'SV15-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
+   c={k:'SV20-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
    /* įrašoma į registrą Hostinger serveryje (tik kodas, laikas ir įrenginio tipas) */try{if(location.hostname==='elektrikopagalba.lt')fetch('/api/kodas.php',{method:'POST',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
   return c}
  let openedAt=0;function open(){if(!el.hidden)return;shown=true;openedAt=performance.now();const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
   document.getElementById('promoCode').textContent=c.k;
   document.getElementById('promoTerms').textContent='Nuolaida taikoma tik pirmam apsilankymui, vieną kartą vienam telefono numeriui ar adresui. Kodas galioja iki '+u+'.';
-  const msg='Sveiki, radau visas šviesas svetainėje elektrikopagalba.lt. Mano nuolaidos kodas: '+c.k+' (15 % pirmam apsilankymui). ';
+  const msg='Sveiki, radau visas šviesas svetainėje elektrikopagalba.lt. Mano nuolaidos kodas: '+c.k+' (20 % pirmam apsilankymui). ';
   document.getElementById('promoWa').href='https://wa.me/37060826399?text='+encodeURIComponent(msg);
   document.getElementById('promoVb').href='viber://chat?number=%2B37060826399&draft='+encodeURIComponent(msg);
   last=document.activeElement;el.hidden=false;document.getElementById('promoX').focus();
@@ -270,7 +270,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  document.getElementById('promoCopy').addEventListener('click',e=>{const t=document.getElementById('promoCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Nukopijuota'}).catch(()=>{e.target.textContent=t})});
  return{open}})();
 let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,500)});
-{const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht">Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>15 % nuolaidą</b> pirmam elektriko apsilankymui</span><span class="cnt" aria-live="polite"></span>';
+{const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht">Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>20 % nuolaidą</b> pirmam elektriko apsilankymui</span><span class="cnt" aria-live="polite"></span>';
  const cnt=h.querySelector('.cnt');let all=false;
  addEventListener('flat-n',e=>{const {on,n}=e.detail;all=on===n;cnt.innerHTML=all?'Visos šviesos įjungtos. <u>Rodyti nuolaidos kodą</u>':'Įjungta <b>'+on+'</b> iš '+n+' šviesų';h.classList.toggle('done',all)});
  h.addEventListener('click',e=>{if(all){e.stopImmediatePropagation();PROMO.open()}},true);
@@ -517,6 +517,13 @@ canvas.addEventListener('pointerdown',e=>{PT.set(e.pointerId,{x:e.clientX,y:e.cl
 canvas.addEventListener('pointermove',e=>{if(!PT.has(e.pointerId))return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&PT.size===2){const q=pinchInfo(),rc=canvas.getBoundingClientRect();Z.k=Math.max(1,Math.min(4,pinch.k0*q.d/pinch.d0));if(Z.k<1.02){Z.k=1;Z.px=Z.py=0}else{Z.px=q.mx-rc.left-(rc.width/2-VO)-Z.k*pinch.ux;Z.py=q.my-rc.top-rc.height/2-Z.k*pinch.uy}applyView();return}if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Z.k>1.02){Z.px+=dx;Z.py+=dy;applyView()}else{base-=dx*.006;S.el=Math.max(.35,Math.min(1.25,S.el+dy*.003))}drag.x=e.clientX;drag.y=e.clientY});
 function ptEnd(e){PT.delete(e.pointerId);if(PT.size<2)pinch=null;drag=null;if(!PT.size)setTimeout(()=>pinchUsed=false,0)}
 canvas.addEventListener('pointerup',ptEnd);canvas.addEventListener('pointercancel',ptEnd);
+/* pelės ratukas (kompiuteryje): priartinti prie žymeklio ir atitraukti ne toliau nei pradinis vaizdas; kai vaizdas pradinis, ratukas žemyn slenka puslapį */
+canvas.addEventListener('wheel',e=>{if(e.ctrlKey)return;const rc=canvas.getBoundingClientRect(),w=rc.width,h=rc.height;
+ if(desk()&&e.clientX-rc.left<w*.4)return;if(e.deltaY>0&&Z.k<=1.001)return;e.preventDefault();
+ const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;const ux=(e.clientX-rc.left-(w/2-VO)-Z.px)/Z.k,uy=(e.clientY-rc.top-h/2-Z.py)/Z.k;
+ Z.k=Math.max(1,Math.min(4,Z.k*Math.exp(-dy*.0015)));
+ if(Z.k<1.02){Z.k=1;Z.px=Z.py=0}else{Z.px=e.clientX-rc.left-(w/2-VO)-Z.k*ux;Z.py=e.clientY-rc.top-h/2-Z.k*uy;const mx=(Z.k-1)*w*.6,my=(Z.k-1)*h*.6;Z.px=Math.max(-mx,Math.min(mx,Z.px));Z.py=Math.max(-my,Math.min(my,Z.py))}
+ applyView()},{passive:false});
 /* dukart bakstelėjus grąžinamas pradinis vaizdas */let lastTap=0;canvas.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||pinchUsed)return;const n=performance.now();if(n-lastTap<300&&Z.k>1.02){Z.k=1;Z.px=Z.py=0;applyView()}lastTap=n});
 /* paspaudus ant lempos ji įsijungia arba išsijungia */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),fixMap=new Map();LIGHTS.forEach(l=>{l.on=false;l.fix.forEach(m=>fixMap.set(m,l))});

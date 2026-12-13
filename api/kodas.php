@@ -8,7 +8,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); ex
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($origin !== '' && $origin !== 'https://elektrikopagalba.lt') { http_response_code(403); exit('no'); }
 $k = (string)($_POST['k'] ?? '');
-if (!preg_match('/^SV15-\d{4}-[A-Z2-9]{3}$/', $k)) { http_response_code(400); exit('bad'); }
+if (!preg_match('/^SV(15|20)-\d{4}-[A-Z2-9]{3}$/', $k)) { http_response_code(400); exit('bad'); }
 $d = (($_POST['d'] ?? '') === 'telefonas') ? 'telefonas' : 'kompiuteris';
 
 date_default_timezone_set('Europe/Vilnius');
