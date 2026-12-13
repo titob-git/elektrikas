@@ -217,6 +217,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #kontaktai .c{container-type:inline-size}
 .big{white-space:nowrap;overflow-wrap:normal;font-size:min(150px,11.6cqi)}
 .end .row{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:18px}
+.mailw{position:relative;display:inline-block}
+.mailm{position:absolute;left:0;bottom:calc(100% + 10px);z-index:20;display:flex;flex-direction:column;min-width:210px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.mailm[hidden]{display:none}
+.mailm a,.mailm button{display:block;text-align:left;padding:11px 14px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
+.mailm a:hover,.mailm button:hover,.mailm a:focus-visible,.mailm button:focus-visible{background:color-mix(in srgb,var(--acc) 16%,transparent);outline:none}
 .end footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 </style>
 <section class="idx" id="darbai"><div class="c"><h2 class="h2">Paslaugos</h2><div class="list" id="list"></div></div></section>
@@ -224,7 +229,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 <section class="end" id="kontaktai"><div class="c">
  <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis ir įvertinsime kainą, sutarsime apžiūros ir darbų laiką.</p>
  <a class="big" href="tel:+37060826399">+370 608 26399</a>
- <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><a href="mailto:sarutrak@proton.me">El. paštas</a><span>Vilnius ir Kaunas</span></div>
+ <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><span class="mailw"><a href="mailto:sarutrak@proton.me?subject=U%C5%BEklausa%20elektrikui" id="mailBtn" aria-haspopup="true" aria-expanded="false">El. paštas</a><span class="mailm" id="mailMenu" role="menu" hidden><a role="menuitem" href="https://mail.google.com/mail/?view=cm&fs=1&to=sarutrak@proton.me&su=U%C5%BEklausa%20elektrikui" target="_blank" rel="noopener">Rašyti per Gmail</a><a role="menuitem" href="mailto:sarutrak@proton.me?subject=U%C5%BEklausa%20elektrikui">Pašto programa</a><button role="menuitem" type="button" id="mailCopy">Kopijuoti adresą</button></span></span><span>Vilnius ir Kaunas</span></div>
 </div></section>
 </main>
 
@@ -269,6 +274,15 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden)close()});
  document.getElementById('promoCopy').addEventListener('click',e=>{const t=document.getElementById('promoCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Nukopijuota'}).catch(()=>{e.target.textContent=t})});
  return{open}})();
+
+/* el. pašto meniu: Gmail, numatyta pašto programa arba adreso kopijavimas */
+{const b=document.getElementById('mailBtn'),m=document.getElementById('mailMenu'),cp=document.getElementById('mailCopy');if(b&&m){
+ const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.preventDefault();set(m.hidden);if(!m.hidden){m.style.left='0';m.style.right='auto';const r=m.getBoundingClientRect();if(r.right>innerWidth-8){m.style.left='auto';m.style.right='0'}m.querySelector('a').focus()}});
+ m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>set(false),50)});
+ cp.addEventListener('click',()=>{const t='sarutrak@proton.me';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent='Nukopijuota';setTimeout(()=>{cp.textContent='Kopijuoti adresą';set(false)},1200)}).catch(()=>{cp.textContent=t})});
+ addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mailw'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}})}}
 let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,500)});
 {const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht">Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>20 % nuolaidą</b> pirmam elektriko apsilankymui</span><span class="cnt" aria-live="polite"></span>';
  const cnt=h.querySelector('.cnt');let all=false;
