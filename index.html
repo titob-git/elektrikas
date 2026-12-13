@@ -185,6 +185,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .list{border-top:1px solid var(--ink)}
 .it{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .5s var(--ease)}
 .it:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.it{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.it.sel{background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.it.sel h3{transform:translateX(12px)}
+.it:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+@media(hover:none){.it:hover{background:transparent}.it:hover h3{transform:none}.it.sel{background:color-mix(in srgb,var(--acc) 22%,transparent)}.it.sel h3{transform:translateX(12px)}}
 .it h3{font-size:clamp(26px,3.2vw,44px);line-height:1;font-weight:750;letter-spacing:-.03em;transition:transform .55s var(--ease)}
 .it:hover h3{transform:translateX(12px)}
 .it p{color:var(--mut)}
@@ -216,7 +221,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 <script>
 {
 const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Elektros skydų įrengimas ir modernizacija','Naujų skydų surinkimas, senų atnaujinimas, automatiniai jungikliai ir nuotėkio relės.']];
-document.getElementById('list').innerHTML=it.map(i=>`<a class="it" href="tel:+37060826399"><h3>${i[0]}</h3><p>${i[1]}</p></a>`).join('');
+document.getElementById('list').innerHTML=it.map(i=>`<div class="it" role="button" tabindex="0" aria-pressed="false"><h3>${i[0]}</h3><p>${i[1]}</p></div>`).join('');
+{const L=document.getElementById('list');const tg=el=>{const v=el.classList.toggle('sel');el.setAttribute('aria-pressed',v)};L.addEventListener('click',e=>{const el=e.target.closest('.it');if(el)tg(el)});L.addEventListener('keydown',e=>{const el=e.target.closest('.it');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tg(el)}});}
 const pr=[['Iškvietimas ir pirma valanda','30 €'],['Sekančios valandos','20 €/h']];
 document.getElementById('pl').innerHTML=pr.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('');
 
