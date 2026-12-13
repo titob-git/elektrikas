@@ -2,6 +2,8 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://elektrikopagalba.lt/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://elektrikopagalba.lt/">
@@ -208,9 +210,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 </div></section>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
 {
 const it=[['Instaliacija ir gedimai','Nauja instaliacija, rozetės, jungikliai, trumpojo jungimo paieška.'],['Kabelių tiesimas','Laidai sienose, lubose ir grindyse, grioveliai, dėžutės.'],['Apšvietimas','Šviestuvai, LED juostos, lauko apšvietimas.'],['Elektros skydų įrengimas ir modernizacija','Naujų skydų surinkimas, senų atnaujinimas, automatiniai jungikliai ir nuotėkio relės.']];
@@ -522,6 +524,8 @@ window.FLAT={set(on){const d=RM||!G?0:1;const SPAN=2.6,DUR=.7;const total=on?(SP
  .lsw .tip{font-size:14px!important;padding:8px 12px!important}
  .acts{padding-right:0!important}
 }
+@media(max-width:600px){.acts{flex-wrap:nowrap;gap:8px}.acts a{flex:1 1 0;min-width:0;justify-content:center;padding:12px 8px!important;font-size:15px!important;gap:6px!important;white-space:nowrap}.acts a img,.acts a svg{width:22px!important;height:22px!important;flex:none}}
+@media(max-width:380px){.acts{gap:6px}.acts a{padding:11px 5px!important;font-size:13.5px!important;gap:4px!important}.acts a img,.acts a svg{width:18px!important;height:18px!important}}
 </style>
 
 </body>
