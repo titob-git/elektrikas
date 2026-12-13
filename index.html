@@ -269,7 +269,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden)close()});
  document.getElementById('promoCopy').addEventListener('click',e=>{const t=document.getElementById('promoCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Nukopijuota'}).catch(()=>{e.target.textContent=t})});
  return{open}})();
-let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,900)});
+let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,500)});
 {const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht">Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>15 % nuolaidą</b> pirmam elektriko apsilankymui</span><span class="cnt" aria-live="polite"></span>';
  const cnt=h.querySelector('.cnt');let all=false;
  addEventListener('flat-n',e=>{const {on,n}=e.detail;all=on===n;cnt.innerHTML=all?'Visos šviesos įjungtos. <u>Rodyti nuolaidos kodą</u>':'Įjungta <b>'+on+'</b> iš '+n+' šviesų';h.classList.toggle('done',all)});
