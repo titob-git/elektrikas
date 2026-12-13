@@ -436,7 +436,7 @@ bx(p,2.05,0,.06,.6,.85,.6,M.white);{const d=mk(new THREE.CircleGeometry(.2,24),M
 bx(p,4.0,0,.05,.55,2.3,1.95,M.oakL);[.7,1.4].forEach(z=>bx(p,3.97,.95,z,.03,.28,.03,M.blk));
 bx(p,3.0,.001,.3,.95,.01,.7,M.rug,false);
 
-spot(3.4,1.0,.9,4,0);/* lubų lempų eilė per vidurį tarp baltų spintelių ir stiklinės sienos (z 2,61): nuo įėjimo iki stalo */[3.4,5.0,8.2].forEach((x,i)=>spot(x,2.61,.8,4,[.6,.9,1.5][i]));/* lempa virš kriauklės: tokia pat kaip kitos */spot(7.2,2.45,.8,4,1.2);
+spot(3.4,1.0,.9,4,0);/* lubų lempų eilė per vidurį tarp baltų spintelių ir stiklinės sienos (z 2,61): nuo įėjimo iki stalo */spot(3.4,2.61,.8,4,.6);/* palei šaldytuvą ir virtuvę: 3 lempos vienoje linijoje, vienodi tarpai tarp jų ir iki sienų (x 4,6–9,9) */[0,1,2].forEach(i=>spot(4.6+5.3/4*(i+1),2.61,.8,4,.9+i*.3));
 /* miegamasis */
 bx(p,.05,0,1.7,2.6,2.3,.6,M.oakL);[.7,1.35,2.0].forEach(x=>bx(p,x,.95,2.31,.03,.28,.03,M.blk));
 bx(p,.06,0,2.35,.6,2.3,1.15,M.oakL);[2.84,3.0].forEach(z=>bx(p,.66,.95,z,.03,.28,.03,M.blk));
