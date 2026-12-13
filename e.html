@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://elektrikopagalba.lt/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elektrikopagalba.lt/">
+<meta property="og:title" content="Elektriko pagalba Vilniuje ir Kaune">
+<meta property="og:description" content="Elektrikas Vilniuje ir Kaune: elektros instaliacija, gedimų šalinimas, apšvietimas, elektros skydai. Skambinkite +370 608 26399.">
+<meta property="og:locale" content="lt_LT">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Electrician", "name": "Elektriko pagalba – Artūras", "url": "https://elektrikopagalba.lt/", "telephone": "+37060826399", "email": "sarutrak@proton.me", "areaServed": [{"@type": "City", "name": "Vilnius"}, {"@type": "City", "name": "Kaunas"}], "address": {"@type": "PostalAddress", "addressLocality": "Vilnius", "addressCountry": "LT"}, "description": "Elektros instaliacija, gedimai, apšvietimas ir elektros skydai Vilniuje ir Kaune."}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Elektriko pagalba Vilniuje ir Kaune</title>
-<meta name="description" content="Elektrikas Vilniuje ir Kaune. Instaliacija, gedimai, kabeliai, apšvietimas, elektros skydai. Skambinkite +370 608 26399.">
+<meta name="description" content="Elektrikas Vilniuje ir Kaune: elektros instaliacija, gedimų šalinimas, apšvietimas, elektros skydai. Skambinkite +370 608 26399.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Unbounded:wght@500;600&display=swap">
 <style>
@@ -151,6 +158,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 @media(max-width:900px){#lhint{top:calc(100% + 2px);bottom:auto}}
 @media(max-width:900px){#lhint{white-space:normal;text-align:center;width:max-content;max-width:min(92vw,440px);font-size:13px;line-height:1.35}.hero{padding-bottom:88px}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
+/* pasiūlymas po modeliu: ryškus, pulsuojantis */
+#lhint{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--acc) 16%,transparent);border:1.5px solid var(--acc);padding:9px 16px;border-radius:16px;animation:hintPulse 2.2s ease-in-out infinite;opacity:1!important}
+#lhint b{color:var(--acc);font-weight:800;white-space:nowrap}
+@keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 0%,transparent),0 0 26px color-mix(in srgb,var(--acc) 40%,transparent)}}
+@media(prefers-reduced-motion:reduce){#lhint{animation:none}}
 </style>
 <section class="hero" id="hero">
  <div>
@@ -219,7 +231,8 @@ addEventListener('flat-all',e=>{const all=e.detail;if(all===on)return;on=all;sw.
 const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=false;
  function code(){let c=null;try{const o=JSON.parse(localStorage.getItem('ep_promo')||'null');if(o&&Date.now()-o.t<30*864e5)c=o}catch(e){}
   if(!c){const d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<3;i++)r+=a[Math.floor(Math.random()*a.length)];
-   c={k:'SV15-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}}
+   c={k:'SV15-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
+   /* įrašoma į Google Sheets registrą (tik kodas, laikas ir įrenginio tipas) */try{fetch('https://script.google.com/macros/s/AKfycbwZW8oi2yqjJfNMiIIRmF85AjQcT7bffutwOYbe0BkfJ6xdMwjDWYubYc8ADB7bDo6p/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
   return c}
  function open(){if(shown)return;shown=true;const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
   document.getElementById('promoCode').textContent=c.k;
@@ -236,7 +249,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  document.getElementById('promoCopy').addEventListener('click',e=>{const t=document.getElementById('promoCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Nukopijuota'}).catch(()=>{e.target.textContent=t})});
  return{open}})();
 addEventListener('flat-all',e=>{if(e.detail)setTimeout(PROMO.open,1400)});
-{const h=document.getElementById('lhint');if(h)h.textContent='Raskite ir įjunkite visas bute esančias šviesas ir gaukite 15 proc. nuolaidą pirmam elektriko apsilankymui'}
+{const h=document.getElementById('lhint');if(h)h.innerHTML='Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>15 % nuolaidą</b> pirmam elektriko apsilankymui'}
 
 if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
@@ -479,7 +492,7 @@ const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),fixMap=new Map();LIGHTS.f
 const PV=new THREE.Vector3();function pickLight(cx,cy){const rc=canvas.getBoundingClientRect();mv.set((cx-rc.left)/rc.width*2-1,-(cy-rc.top)/rc.height*2+1);ray.setFromCamera(mv,camera);const hits=ray.intersectObject(Lg,true).filter(h=>h.object.visible&&[].concat(h.object.material)[0]!==M.glass&&[].concat(h.object.material)[0].blending!==THREE.AdditiveBlending&&!h.object.isSprite);for(const h of hits.slice(0,3)){for(const m of [].concat(h.object.material)){if(fixMap.has(m))return fixMap.get(m)}}/* platesnis paspaudimo laukas: artimiausia lempa ekrane per ~34 px (telefone ~46 px) */let sb=null,sd=matchMedia('(pointer:coarse)').matches?46:34;LIGHTS.forEach(l=>{l.L.getWorldPosition(PV);PV.project(camera);if(PV.z>1)return;const sx=rc.left+(PV.x+1)/2*rc.width,sy=rc.top+(1-PV.y)/2*rc.height,dd=Math.hypot(sx-cx,sy-cy);if(dd<sd){sd=dd;sb=l}});if(sb)return sb;if(!hits.length)return null;const pt=Lg.worldToLocal(hits[0].point.clone());let best=null,bd=.6;LIGHTS.forEach(l=>{const d=l.L.position.distanceTo(pt);if(d<bd){bd=d;best=l}});return best}
 function toggleLight(l){l.on=!l.on;const v=l.on;setTimeout(()=>dispatchEvent(new CustomEvent('flat-all',{detail:LIGHTS.every(x=>x.on)})),0);if(G){G.to(l.L,{intensity:v?l.max:0,duration:v?.8:.3,ease:v?'power2.out':'power2.in',overwrite:true});l.fix.forEach(m=>G.to(m,{emissiveIntensity:v?2.4:0,duration:v?.6:.25,overwrite:true}))}else{l.L.intensity=v?l.max:0;l.fix.forEach(m=>m.emissiveIntensity=v?2.4:0)}}
 let tap=null;canvas.addEventListener('pointerdown',e=>{tap={x:e.clientX,y:e.clientY,t:performance.now()}});
-canvas.addEventListener('pointerup',e=>{if(!tap)return;if(pinchUsed){tap=null;return}const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=performance.now()-tap.t;tap=null;if(moved>8||dt>600)return;const l=pickLight(e.clientX,e.clientY);if(l){toggleLight(l);const h=document.getElementById('lhint');if(h)h.style.opacity=0}});
+canvas.addEventListener('pointerup',e=>{if(!tap)return;if(pinchUsed){tap=null;return}const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y),dt=performance.now()-tap.t;tap=null;if(moved>8||dt>600)return;const l=pickLight(e.clientX,e.clientY);if(l){toggleLight(l)}});
 let hovT=0;canvas.addEventListener('pointermove',e=>{if(drag||e.pointerType!=='mouse')return;const n=performance.now();if(n-hovT<90)return;hovT=n;canvas.style.cursor=pickLight(e.clientX,e.clientY)?'pointer':''});
 function placeCam(){const ce=Math.cos(S.el);camera.position.set(S.tx+S.R*ce*Math.sin(S.az),S.ty+S.R*Math.sin(S.el),S.tz+S.R*ce*Math.cos(S.az));camera.lookAt(S.tx,S.ty,S.tz)}
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;S.az=base+Math.sin(t0*.18)*.35;placeCam();renderer.render(scene,camera)}
