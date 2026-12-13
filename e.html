@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elektrikas Vilniuje · E variantas</title>
+<title>Elektriko pagalba Vilniuje ir Kaune</title>
 <meta name="description" content="Elektrikas Vilniuje ir Kaune. Instaliacija, gedimai, kabeliai, apšvietimas, elektros skydai. Skambinkite +370 608 26399.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&family=Unbounded:wght@500;600&display=swap">
 <style>
 /* Idea: tamsus butas naktį; vienas jungiklis, ir šviesa užsidega kambarys po kambario
    Picture: 3D buto maketas (Three.js), vienas aukštas, balkonas, nupjautos sienos
@@ -35,9 +35,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .top nav a{text-decoration:none;color:var(--mut);transition:color .3s}.top nav a:hover{color:var(--ink)}
 @media(max-width:700px){.top nav a:not(:last-child){display:none}}
 .top .wm,.top nav a{white-space:nowrap}@media(max-width:420px){.top .wm{font-size:15px}.top nav{font-size:13px}}
+/* logotipas: žaibas + „Elektriko pagalba“ (Unbounded) + „Vilniuje ir Kaune“ */
+.top .wm{display:flex;align-items:center;gap:10px}.top .wm svg{width:26px;height:26px;flex:none;color:var(--acc);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 45%,transparent));transition:transform .4s var(--ease)}
+.top .wm:hover svg{transform:rotate(-8deg) scale(1.08)}
+.top .wm b{display:block;font:600 17px/1.05 "Unbounded",system-ui,sans-serif;letter-spacing:-.01em}
+.top .wm small{display:block;margin-top:3px;font:500 12px/1.1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--mut);letter-spacing:.02em}
+@media(max-width:420px){.top .wm b{font-size:14px}.top .wm small{font-size:11px}.top .wm svg{width:22px;height:22px}}
 </style>
 <header class="top"><div class="c">
- <a class="wm" href="#hero">Elektrikas Vilnius–Kaunas</a>
+ <a class="wm" href="#hero" aria-label="Elektriko pagalba Vilniuje ir Kaune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.5 13.4h6.1L9.4 22l9.1-12.1h-6.3z" fill="currentColor"/></svg><span class="wt"><b>Elektriko pagalba</b><small>Vilniuje ir Kaune</small></span></a>
  <nav aria-label="Pagrindinė"><a href="#darbai">Darbai</a><a href="#kainos">Kainos</a><a href="tel:+37060826399">+370 608 26399</a></nav>
 </div></header>
 
@@ -107,7 +113,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #lhint{left:auto;right:auto;left:50%;transform:translateX(-50%);bottom:4px;font-size:14px;font-weight:600;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:transparent;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 @media(min-width:901px){#lhint{left:70%;bottom:9%}}
 @media(max-width:900px){#lhint{top:calc(100% + 2px);bottom:auto}}
-@media(max-width:600px){#lhint{white-space:normal;text-align:center;width:max-content;max-width:92vw}}
+@media(max-width:900px){#lhint{white-space:normal;text-align:center;width:max-content;max-width:92vw}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
 </style>
 <section class="hero" id="hero">
@@ -172,7 +178,7 @@ let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.tex
 sw.addEventListener('click',()=>setLights(!on));
 /* kai visos lempos įjungtos po vieną: puslapis apšviečiamas, jungiklis rodo „įjungta“; išjungus bent vieną: atgal */
 addEventListener('flat-all',e=>{const all=e.detail;if(all===on)return;on=all;sw.setAttribute('aria-pressed',all);swl.textContent=all?'Išjungti šviesą':'Įjungti šviesą';clearTimeout(pageT);if(all)pageT=setTimeout(()=>document.body.classList.add('on'),500);else document.body.classList.remove('on')});
-{const h=document.getElementById('lhint');if(h)h.textContent=matchMedia('(hover:hover)').matches?'Raskite ir įjunkite visas bute esančias lempas':'Raskite ir įjunkite visas bute esančias lempas'}
+{const h=document.getElementById('lhint');if(h)h.textContent='Raskite ir įjunkite visas bute esančias šviesas ir gaukite 15 proc. nuolaidą pirmam elektriko apsilankymui'}
 
 if(window.gsap&&!reduce){
  gsap.registerPlugin(ScrollTrigger);
