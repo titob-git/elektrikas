@@ -2,7 +2,7 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://elektrikopagalba.lt/">
 <meta property="og:type" content="website">
@@ -242,7 +242,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  function code(){let c=null;try{const o=JSON.parse(localStorage.getItem('ep_promo')||'null');if(o&&Date.now()-o.t<30*864e5)c=o}catch(e){}
   if(!c){const d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<3;i++)r+=a[Math.floor(Math.random()*a.length)];
    c={k:'SV15-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
-   /* įrašoma į Google Sheets registrą (tik kodas, laikas ir įrenginio tipas) */try{fetch('https://script.google.com/macros/s/AKfycbwZW8oi2yqjJfNMiIIRmF85AjQcT7bffutwOYbe0BkfJ6xdMwjDWYubYc8ADB7bDo6p/exec',{method:'POST',mode:'no-cors',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
+   /* įrašoma į registrą Hostinger serveryje (tik kodas, laikas ir įrenginio tipas) */try{if(location.hostname==='elektrikopagalba.lt')fetch('/api/kodas.php',{method:'POST',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
   return c}
  function open(){if(shown)return;shown=true;const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
   document.getElementById('promoCode').textContent=c.k;
