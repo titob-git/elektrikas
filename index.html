@@ -79,11 +79,46 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
  .lsw .tip{font-size:13px;padding:7px 11px}
  #sw{width:62px;height:90px;border-radius:13px}#sw .rk{left:12px;top:11px;width:38px;height:68px;border-radius:8px}
  #sw .led{width:6px;height:6px;margin-left:-3px;top:10px}#sw .mk{width:14px;margin-left:-7px;bottom:11px}
- .acts{padding-right:76px}
-}
+ }
 </style>
-<div class="lsw" id="lsw"><span class="tip" aria-hidden="true">Įjunk šviesą</span><button id="sw" type="button" aria-pressed="false"><span class="rk" aria-hidden="true"><span class="led"></span><span class="mk"></span></span><span class="sr" id="swl">Įjungti šviesą</span></button></div>
+<div class="lsw" id="lsw" hidden style="display:none"><span class="tip" aria-hidden="true">Įjunk šviesą</span><button id="sw" type="button" aria-pressed="false"><span class="rk" aria-hidden="true"><span class="led"></span><span class="mk"></span></span><span class="sr" id="swl">Įjungti šviesą</span></button></div>
 
+<style>
+/* nuolaidos langas: atsiranda, kai įjungtos visos lempos */
+.promo{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,#0B0E14 45%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.promo[hidden]{display:none}
+.promo .card{position:relative;width:min(440px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:30px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.promo .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer}
+.promo .x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.promo .bolt{width:46px;height:46px;color:var(--acc);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 60%,transparent))}
+.promo h2{font:600 24px/1.15 "Unbounded",system-ui,sans-serif;letter-spacing:-.01em;margin:12px 0 8px}
+.promo .lead{color:var(--mut);font-size:16px;margin-bottom:18px}
+.promo .lead b{color:var(--ink)}
+.promo .code{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px dashed var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.promo .code span{font:600 20px/1 "Unbounded",system-ui,sans-serif;letter-spacing:.06em}
+.promo .code button{border:0;border-radius:999px;padding:9px 14px;font:600 14px "Schibsted Grotesk",sans-serif;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);cursor:pointer}
+.promo .go{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.promo .go a{flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;color:#fff}
+.promo .go .pv{background:#7360F2}.promo .go .pw{background:#25D366}.promo .go .pt{background:var(--ink);color:var(--bg);flex-basis:100%}
+.promo .terms{font-size:13px;line-height:1.45;color:var(--mut);margin:0}
+.promo .code span,.promo .go a{white-space:nowrap}
+@media(max-width:420px){.promo .card{padding:26px 18px 20px}.promo .code span{font-size:16px;letter-spacing:.03em}.promo .go a{flex-basis:110px;font-size:15px}.promo h2{font-size:21px}}
+</style>
+<div class="promo" id="promo" role="dialog" aria-modal="true" aria-labelledby="promoT" hidden>
+ <div class="card">
+  <button class="x" type="button" id="promoX" aria-label="Uždaryti">×</button>
+  <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2 4.5 13.4h6.1L9.4 22l9.1-12.1h-6.3z" fill="currentColor"/></svg>
+  <h2 id="promoT">Šviesa visame bute!</h2>
+  <p class="lead">Radote visas lempas. Dovanojame <b>15 % nuolaidą</b> pirmam elektriko apsilankymui.</p>
+  <div class="code"><span id="promoCode">SV15</span><button type="button" id="promoCopy">Kopijuoti</button></div>
+  <div class="go">
+   <a class="pv" id="promoVb" href="#">Rašyti Viber</a>
+   <a class="pw" id="promoWa" href="#" target="_blank" rel="noopener">Rašyti WhatsApp</a>
+   <a class="pt" href="tel:+37060826399">Skambinti ir pasakyti kodą</a>
+  </div>
+  <p class="terms" id="promoTerms">Nuolaida taikoma tik pirmam apsilankymui, vieną kartą vienam telefono numeriui ar adresui. Kodas galioja 30 dienų.</p>
+ </div>
+</div>
 <main>
 <style>
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);overflow:hidden;align-items:center;gap:24px;padding:96px max(5vw,20px) 40px;max-width:1440px;margin:0 auto}
@@ -102,6 +137,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 .wa:hover{transform:scale(1.03)}
 .msg{display:inline-flex;align-items:center;gap:8px;padding:16px 22px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:18px;transition:transform .5s var(--ease),filter .3s}
 .msg:hover{transform:scale(1.03);filter:brightness(1.08)}.msg:active{transform:scale(.98)}
+.hero p.acts-note{font-size:15px;max-width:44ch;margin-top:16px}
 .vb{background:#7360F2}.wap{background:#25D366}
 @media(max-width:600px){.msg,.call{padding:14px 16px;font-size:16px}}
 
@@ -111,9 +147,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #gl:active{cursor:grabbing}
 .hint{position:absolute;left:62%;bottom:24px;font-size:11px;color:var(--mut)}
 #lhint{left:auto;right:auto;left:50%;transform:translateX(-50%);bottom:4px;font-size:14px;font-weight:600;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:transparent;pointer-events:none;transition:opacity .6s;white-space:nowrap}
-@media(min-width:901px){#lhint{left:70%;bottom:9%}}
+@media(min-width:901px){#lhint{left:70%;bottom:24px;white-space:normal;text-align:center;width:max-content;max-width:min(440px,30vw);line-height:1.35}}
 @media(max-width:900px){#lhint{top:calc(100% + 2px);bottom:auto}}
-@media(max-width:900px){#lhint{white-space:normal;text-align:center;width:max-content;max-width:92vw}}
+@media(max-width:900px){#lhint{white-space:normal;text-align:center;width:max-content;max-width:min(92vw,440px);font-size:13px;line-height:1.35}.hero{padding-bottom:88px}}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-top:72px}.stage{position:relative;inset:auto;height:56vh;order:-1}.hint{left:auto;right:0;bottom:0}}
 </style>
 <section class="hero" id="hero">
@@ -125,6 +161,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
    <a class="msg vb" href="viber://chat?number=%2B37060826399" aria-label="Rašyti per Viber"><img src="data:image/png;base64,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" width="34" height="34" alt="" style="display:block;margin:-6px 0">Viber</a>
    <a class="msg wap" href="https://wa.me/37060826399" target="_blank" rel="noopener" aria-label="Rašyti per WhatsApp"><img src="data:image/png;base64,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" width="30" height="30" alt="" style="display:block;margin:-4px 0">WhatsApp</a>
   </div>
+  <p class="acts-note">Atsiųskite problemos aprašymą ir nuotraukas žinute ir įvertinsime darbų kainą ir pasiūlysime atvykimo laiką.</p>
  </div>
  <div class="stage"><p class="hint" id="lhint" aria-hidden="true"></p><canvas id="gl" aria-label="3D vizualizacija: butas su balkonu, kuriame įsijungia apšvietimas" role="img"></canvas></div>
 </section>
@@ -178,6 +215,27 @@ let pageT=0;function setLights(v){on=v;sw.setAttribute('aria-pressed',v);swl.tex
 sw.addEventListener('click',()=>setLights(!on));
 /* kai visos lempos įjungtos po vieną: puslapis apšviečiamas, jungiklis rodo „įjungta“; išjungus bent vieną: atgal */
 addEventListener('flat-all',e=>{const all=e.detail;if(all===on)return;on=all;sw.setAttribute('aria-pressed',all);swl.textContent=all?'Išjungti šviesą':'Įjungti šviesą';clearTimeout(pageT);if(all)pageT=setTimeout(()=>document.body.classList.add('on'),500);else document.body.classList.remove('on')});
+/* nuolaidos kodas: SV15-MMDD-XXX (MMDD – išdavimo data), saugomas naršyklėje 30 d. */
+const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=false;
+ function code(){let c=null;try{const o=JSON.parse(localStorage.getItem('ep_promo')||'null');if(o&&Date.now()-o.t<30*864e5)c=o}catch(e){}
+  if(!c){const d=new Date(),a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let r='';for(let i=0;i<3;i++)r+=a[Math.floor(Math.random()*a.length)];
+   c={k:'SV15-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}}
+  return c}
+ function open(){if(shown)return;shown=true;const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
+  document.getElementById('promoCode').textContent=c.k;
+  document.getElementById('promoTerms').textContent='Nuolaida taikoma tik pirmam apsilankymui, vieną kartą vienam telefono numeriui ar adresui. Kodas galioja iki '+u+'.';
+  const msg='Sveiki, radau visas šviesas svetainėje elektrikopagalba.lt. Mano nuolaidos kodas: '+c.k+' (15 % pirmam apsilankymui). ';
+  document.getElementById('promoWa').href='https://wa.me/37060826399?text='+encodeURIComponent(msg);
+  document.getElementById('promoVb').href='viber://chat?number=%2B37060826399&draft='+encodeURIComponent(msg);
+  last=document.activeElement;el.hidden=false;document.getElementById('promoX').focus();
+  if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.fromTo(el,{opacity:0},{opacity:1,duration:.4});gsap.fromTo(el.querySelector('.card'),{y:30,scale:.94,opacity:0},{y:0,scale:1,opacity:1,duration:.7,ease:'back.out(1.6)'})}}
+ function close(){el.hidden=true;if(last&&last.focus)last.focus()}
+ document.getElementById('promoX').addEventListener('click',close);
+ el.addEventListener('click',e=>{if(e.target===el)close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!el.hidden)close()});
+ document.getElementById('promoCopy').addEventListener('click',e=>{const t=document.getElementById('promoCode').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='Nukopijuota'}).catch(()=>{e.target.textContent=t})});
+ return{open}})();
+addEventListener('flat-all',e=>{if(e.detail)setTimeout(PROMO.open,1400)});
 {const h=document.getElementById('lhint');if(h)h.textContent='Raskite ir įjunkite visas bute esančias šviesas ir gaukite 15 proc. nuolaidą pirmam elektriko apsilankymui'}
 
 if(window.gsap&&!reduce){
