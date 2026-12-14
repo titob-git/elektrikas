@@ -2,7 +2,7 @@
 <html lang="lt">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://elektrikopagalba.lt/">
 <meta property="og:type" content="website">
@@ -98,6 +98,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 /* nuolaidos langas: atsiranda, kai įjungtos visos lempos */
 .promo{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,#0B0E14 45%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .promo[hidden]{display:none}
+.ckbar{position:fixed;left:50%;bottom:14px;translate:-50% 0;z-index:60;width:min(640px,calc(100vw - 24px));display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.4);font-size:14px;line-height:1.45}
+.ckbar[hidden]{display:none}
+.ckbar p{margin:0;flex:1}
+.ckb{display:flex;gap:8px;flex:none}
+.ckb button{font:inherit;font-weight:700;padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.ckb #ckYes{background:var(--acc);border-color:var(--acc);color:#16171A}
+.ckb button:focus-visible,#ckOpen:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ckl{margin-top:28px}
+#ckOpen{font:inherit;font-size:14px;color:var(--mut);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:600px){.ckbar{top:8px;bottom:auto;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px;font-size:12.5px;line-height:1.35}.ckb button{flex:1;padding:8px 12px}}
 #lhint .ht{display:block}
 #lhint .cnt{display:block;margin-top:4px;font-weight:600;font-size:.92em;color:var(--mut)}
 #lhint .cnt b{color:var(--acc);font-weight:800}
@@ -236,8 +246,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
  <p style="font-size:20px;color:var(--mut);margin-bottom:20px">Vienas skambutis ir įvertinsime kainą, sutarsime apžiūros ir darbų laiką.</p>
  <a class="big" href="tel:+37060826399">+370 608 26399</a>
  <div class="row"><a href="https://wa.me/37060826399">WhatsApp</a><a href="viber://chat?number=%2B37060826399">Viber</a><span class="mailw"><a href="mailto:sarutrak@proton.me?subject=U%C5%BEklausa%20elektrikui" id="mailBtn" aria-haspopup="true" aria-expanded="false">El. paštas</a><span class="mailm" id="mailMenu" role="menu" hidden><a role="menuitem" href="https://mail.google.com/mail/?view=cm&fs=1&to=sarutrak@proton.me&su=U%C5%BEklausa%20elektrikui" target="_blank" rel="noopener">Rašyti per Gmail</a><a role="menuitem" href="mailto:sarutrak@proton.me?subject=U%C5%BEklausa%20elektrikui">Pašto programa</a><button role="menuitem" type="button" id="mailCopy">Kopijuoti adresą</button></span></span><span>Vilnius ir Kaunas</span></div>
+ <p class="ckl"><button type="button" id="ckOpen">Slapukų nustatymai</button></p>
 </div></section>
 </main>
+<div class="ckbar" id="ckBar" role="dialog" aria-live="polite" aria-label="Slapukų sutikimas" hidden>
+ <p>Naudojame <b>Google Analytics</b> slapukus lankomumui matuoti. Be sutikimo jie neįjungiami, pakeisti galite apačioje „Slapukų nustatymai“.</p>
+ <div class="ckb"><button type="button" id="ckNo">Nesutinku</button><button type="button" id="ckYes">Sutinku</button></div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
@@ -266,7 +281,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
    c={k:'SV20-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
    /* įrašoma į registrą Hostinger serveryje (tik kodas, laikas ir įrenginio tipas) */try{if(location.hostname==='elektrikopagalba.lt')fetch('/api/kodas.php',{method:'POST',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
   return c}
- let openedAt=0;function open(){if(!el.hidden)return;shown=true;openedAt=performance.now();const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
+ let openedAt=0;function open(){if(!el.hidden)return;shown=true;openedAt=performance.now();window.epTrack&&epTrack('promo_shown');const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
   document.getElementById('promoCode').textContent=c.k;
   document.getElementById('promoTerms').textContent='Nuolaida taikoma tik pirmam apsilankymui, vieną kartą vienam telefono numeriui ar adresui. Kodas galioja iki '+u+'.';
   const msg='Sveiki, radau visas šviesas svetainėje elektrikopagalba.lt. Mano nuolaidos kodas: '+c.k+' (20 % pirmam apsilankymui). ';
@@ -289,6 +304,22 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  cp.addEventListener('click',()=>{const t='sarutrak@proton.me';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent='Nukopijuota';setTimeout(()=>{cp.textContent='Kopijuoti adresą';set(false)},1200)}).catch(()=>{cp.textContent=t})});
  addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mailw'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}})}}
+
+/* Google Analytics tik gavus sutikimą (tik viešoje svetainėje) */
+{const GA='G-YHFEQLXK10',K='ep_consent',bar=document.getElementById('ckBar');let loaded=false;
+ const live=location.hostname==='elektrikopagalba.lt';
+ window.gtag=window.gtag||function(){(window.dataLayer=window.dataLayer||[]).push(arguments)};
+ function load(){if(loaded||!live)return;loaded=true;gtag('js',new Date());gtag('config',GA,{anonymize_ip:true});const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(sc)}
+ const get=()=>{try{const o=JSON.parse(localStorage.getItem(K)||'null');return o&&Date.now()-o.t<365*864e5?o.v:null}catch(e){return null}};
+ const set=v=>{try{localStorage.setItem(K,JSON.stringify({v,t:Date.now()}))}catch(e){}};
+ const v=get();if(v==='y')load();else if(v===null&&bar)setTimeout(()=>bar.hidden=false,1200);
+ document.getElementById('ckYes').onclick=()=>{set('y');bar.hidden=true;load()};
+ document.getElementById('ckNo').onclick=()=>{set('n');bar.hidden=true;if(loaded){document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n))['',location.hostname,'.'+location.hostname].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:''))});location.reload()}};
+ document.getElementById('ckOpen').onclick=()=>{bar.hidden=false;document.getElementById('ckYes').focus()};
+ window.epTrack=(n,p)=>{if(loaded)gtag('event',n,p||{})};
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h.startsWith('tel:'))epTrack('click_call');else if(h.startsWith('viber:'))epTrack('click_viber');else if(h.includes('wa.me'))epTrack('click_whatsapp');else if(h.startsWith('mailto:')||h.includes('mail.google.com'))epTrack('click_email')},true);
+}
 let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,500)});
 {const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht"><span class="hd"><b>20 % nuolaida</b> pirmam elektriko apsilankymui</span>Raskite ir įjunkite visas bute esančias šviesas</span><span class="cnt" aria-live="polite"></span>';
  const cnt=h.querySelector('.cnt');let all=false;
