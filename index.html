@@ -174,6 +174,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset
 #lhint{font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--acc) 16%,transparent);border:1.5px solid var(--acc);padding:9px 16px;border-radius:16px;animation:hintPulse 2.2s ease-in-out infinite;opacity:1!important}
 #lhint b{color:var(--acc);font-weight:800;white-space:nowrap}
 @keyframes hintPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 55%,transparent)}50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--acc) 0%,transparent),0 0 26px color-mix(in srgb,var(--acc) 40%,transparent)}}
+/* užuomina: didesnis šriftas ir stipresnis pulsavimas */
+#lhint{font-size:16px!important;line-height:1.35!important;padding:11px 20px!important;animation:hintPulse2 1.6s ease-in-out infinite}
+#lhint .hd{display:block;font-size:1.22em;font-weight:800;margin-bottom:2px}
+#lhint .hd b{white-space:nowrap}
+@keyframes hintPulse2{0%,100%{scale:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 70%,transparent)}50%{scale:1.045;box-shadow:0 0 0 12px color-mix(in srgb,var(--acc) 0%,transparent),0 0 38px color-mix(in srgb,var(--acc) 55%,transparent)}}
+@media(max-width:600px){#lhint{font-size:14.5px!important;padding:10px 14px!important}}
 @media(prefers-reduced-motion:reduce){#lhint{animation:none}}
 </style>
 <section class="hero" id="hero">
@@ -284,7 +290,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
  addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mailw'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}})}}
 let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,500)});
-{const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht">Raskite ir įjunkite visas bute esančias šviesas ir gaukite <b>20 % nuolaidą</b> pirmam elektriko apsilankymui</span><span class="cnt" aria-live="polite"></span>';
+{const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht"><span class="hd"><b>20 % nuolaida</b> pirmam elektriko apsilankymui</span>Raskite ir įjunkite visas bute esančias šviesas</span><span class="cnt" aria-live="polite"></span>';
  const cnt=h.querySelector('.cnt');let all=false;
  addEventListener('flat-n',e=>{const {on,n}=e.detail;all=on===n;cnt.innerHTML=all?'Visos šviesos įjungtos. <u>Rodyti nuolaidos kodą</u>':'Įjungta <b>'+on+'</b> iš '+n+' šviesų';h.classList.toggle('done',all)});
  h.addEventListener('click',e=>{if(all){e.stopImmediatePropagation();PROMO.open()}},true);
