@@ -282,7 +282,7 @@ const PROMO=(()=>{const el=document.getElementById('promo');let last=null,shown=
    c={k:'SV20-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+r,t:Date.now()};try{localStorage.setItem('ep_promo',JSON.stringify(c))}catch(e){}
    /* įrašoma į registrą Hostinger serveryje (tik kodas, laikas ir įrenginio tipas) */try{if(location.hostname==='elektrikopagalba.lt')fetch('/api/kodas.php',{method:'POST',body:new URLSearchParams({k:c.k,d:matchMedia('(pointer:coarse)').matches?'telefonas':'kompiuteris'})})}catch(e){}}
   return c}
- let openedAt=0;function open(){if(!el.hidden)return;shown=true;openedAt=performance.now();window.epTrack&&epTrack('promo_shown');const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
+ let openedAt=0;function open(){if(!el.hidden)return;shown=true;openedAt=performance.now();window.epTrack&&epTrack('promo_shown');window.epHit&&epHit('promo');const c=code(),until=new Date(c.t+30*864e5),u=until.getFullYear()+'-'+String(until.getMonth()+1).padStart(2,'0')+'-'+String(until.getDate()).padStart(2,'0');
   document.getElementById('promoCode').textContent=c.k;
   document.getElementById('promoTerms').textContent='Nuolaida taikoma tik pirmam apsilankymui, vieną kartą vienam telefono numeriui ar adresui. Kodas galioja iki '+u+'.';
   const msg='Sveiki, radau visas šviesas svetainėje elektrikopagalba.lt. Mano nuolaidos kodas: '+c.k+' (20 % pirmam apsilankymui). ';
@@ -303,7 +303,7 @@ document.querySelectorAll('img[data-ic]').forEach(i=>{const s=document.querySele
  const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
  b.addEventListener('click',e=>{e.preventDefault();set(m.hidden);if(!m.hidden){m.style.left='0';m.style.right='auto';const r=m.getBoundingClientRect();if(r.right>innerWidth-8){m.style.left='auto';m.style.right='0'}m.querySelector('a').focus()}});
  m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>set(false),50)});
- cp.addEventListener('click',()=>{const t='sarutrak@proton.me';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent='Nukopijuota';setTimeout(()=>{cp.textContent='Kopijuoti adresą';set(false)},1200)}).catch(()=>{cp.textContent=t})});
+ cp.addEventListener('click',()=>{window.epTrack&&epTrack('click_email');window.epHit&&epHit('email');const t='sarutrak@proton.me';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{cp.textContent='Nukopijuota';setTimeout(()=>{cp.textContent='Kopijuoti adresą';set(false)},1200)}).catch(()=>{cp.textContent=t})});
  addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.mailw'))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}})}}
 
@@ -319,8 +319,20 @@ document.querySelectorAll('img[data-ic]').forEach(i=>{const s=document.querySele
  document.getElementById('ckNo').onclick=()=>{set('n');bar.hidden=true;document.body.classList.remove('ck');window.epFit&&epFit();if(loaded){document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(/^_ga/.test(n))['',location.hostname,'.'+location.hostname].forEach(d=>document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+(d?';domain='+d:''))});location.reload()}};
  document.getElementById('ckOpen').onclick=()=>{bar.hidden=false;document.body.classList.add('ck');document.getElementById('ckYes').focus()};
  window.epTrack=(n,p)=>{if(loaded)gtag('event',n,p||{})};
- document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.id==='mailBtn')return;const h=a.getAttribute('href');
   if(h.startsWith('tel:'))epTrack('click_call');else if(h.startsWith('viber:'))epTrack('click_viber');else if(h.includes('wa.me'))epTrack('click_whatsapp');else if(h.startsWith('mailto:')||h.includes('mail.google.com'))epTrack('click_email')},true);
+}
+/* savas skaitiklis be slapukų: siunčia tik įvykį, šaltinį ir įrenginio tipą (telefonas/kompiuteris) */
+{const live=location.hostname==='elektrikopagalba.lt';let own=false;try{own=localStorage.getItem('ep_owner')==='1'}catch(e){}
+ const q=new URLSearchParams(location.search),r=(()=>{try{return new URL(document.referrer).hostname}catch(e){return ''}})();
+ const KN=['google','bing','apple','alio','skelbiu','paslaugos','facebook'];let src=(q.get('utm_source')||'').toLowerCase();
+ if(q.has('gclid')||q.get('utm_medium')==='cpc')src='google_ads';else if(!KN.includes(src)){src=
+  /(^|\.)google\./.test(r)?'google':/bing\.com$/.test(r)?'bing':/apple\.com$/.test(r)?'apple':/alio\.lt$/.test(r)?'alio':/skelbiu\.lt$/.test(r)?'skelbiu':/paslaugos\.lt$/.test(r)?'paslaugos':/(facebook|fb)\.com$|^l\.facebook|^m\.facebook/.test(r)?'facebook':(!r||r===location.hostname)?'tiesiogiai':'kita'}
+ const dev=matchMedia('(pointer:coarse)').matches?'m':'d';
+ window.epHit=e=>{if(!live||own)return;const f=new FormData();f.append('e',e);f.append('s',src);f.append('d',dev);try{navigator.sendBeacon('/api/hit.php',f)}catch(x){}};
+ epHit('view');
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.id==='mailBtn')return;const h=a.getAttribute('href');
+  if(h.startsWith('tel:'))epHit('call');else if(h.startsWith('viber:'))epHit('viber');else if(h.includes('wa.me'))epHit('whatsapp');else if(h.startsWith('mailto:')||h.includes('mail.google.com'))epHit('email')},true);
 }
 let promoT=0;addEventListener('flat-all',e=>{clearTimeout(promoT);if(e.detail)promoT=setTimeout(PROMO.open,500)});
 {const h=document.getElementById('lhint');if(h){h.innerHTML='<span class="ht"><span class="hd"><b>20 % nuolaida</b> pirmam elektriko apsilankymui</span>Raskite ir įjunkite visas bute esančias šviesas</span><span class="cnt" aria-live="polite"></span>';

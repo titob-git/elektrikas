@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /analitika
+Disallow: /api/
 
 Sitemap: https://elektrikopagalba.lt/sitemap.xml
