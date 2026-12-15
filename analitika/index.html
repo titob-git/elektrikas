@@ -203,7 +203,7 @@ function render(D){
  const W=D.weeks,cur=W[W.length-1],last=W[W.length-2],prev=W[W.length-3];
  document.getElementById('upd').innerHTML='Google duomenys: '+(D.google_updated?new Date(D.google_updated).toLocaleDateString('lt-LT'):'dar neprijungta')+'<br>Kiti – realiu laiku';
  document.getElementById('kpiTitle').textContent='Praėjusi savaitė · '+wkNo(last.start)+' sav.';
- document.getElementById('kpiSub').textContent=wkLabel(last)+', palyginta su '+wkLabel(prev);
+ document.getElementById('kpiSub').textContent=fmtD(last.start)+' – '+fmtD(last.end)+', palyginta su '+wkLabel(prev);
  const pos=w=>G(w,'gsc.position');
  const K=[
   ['Nauji klientai',clients(last),clients(prev),0,1],
