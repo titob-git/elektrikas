@@ -3,6 +3,8 @@ RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://elektrikopagalba.lt%{REQUEST_URI} [L,R=301]
+# trumpos nuorodos skelbimams: /alio, /skelbiu -> GA šaltinis
+RewriteRule ^(alio|skelbiu)/?$ /?utm_source=$1&utm_medium=skelbimas [L,R=302,NC]
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 Header always set X-Content-Type-Options "nosniff"
