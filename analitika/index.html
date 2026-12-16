@@ -36,7 +36,7 @@ a{color:inherit}
 
 .h1{font-size:clamp(40px,6.4vw,84px);line-height:.92;font-weight:850;letter-spacing:-.05em;margin:28px 0 28px}
 .lead{color:var(--mut);max-width:60ch;margin-bottom:28px}
-.sec{padding:40px 0;border-top:1px solid var(--line)}
+.sec{padding:40px 0;border-top:1px solid var(--line)}.add+.addnote+.sec{border-top:0;padding-top:16px}
 .h2{font-size:clamp(26px,3.4vw,42px);line-height:1;font-weight:800;letter-spacing:-.035em;margin-bottom:6px}
 .sub{color:var(--mut);font-size:14px;margin-bottom:22px}
 
@@ -107,7 +107,6 @@ tbody tr:last-child td{border-bottom:0}
  <button class="add" id="addBtn" type="button"><i aria-hidden="true">+</i>Klientas</button>
  <p class="addnote" id="addNote">Paspauskite po kiekvieno naujo kliento ir pasirinkite, iš kur jis sužinojo.</p>
 
- <h1 class="h1">Savaitės<br>skaičiai</h1>
  
  <section class="sec">
   <h2 class="h2" id="kpiTitle">Praėjusi savaitė</h2>
@@ -135,7 +134,7 @@ tbody tr:last-child td{border-bottom:0}
 
  <footer class="note">
   <p><b>Apsilankymai ir kontakto paspaudimai</b> – mūsų skaitiklis svetainėje: skaičiuoja visus apsilankymus ir kontakto paspaudimus, be slapukų ir be asmens duomenų. Jūsų pačių apsilankymai iš įrenginių, kuriuose atidarytas šis puslapis, neskaičiuojami.</p>
-  <p><b>Google</b> – Google Analytics: tik lankytojai, sutikę su slapukais. Google paieškos skaičiai vėluoja 2–3 dienas. Google duomenys atnaujinami kartą per savaitę, pirmadienį ryte.</p>
+  <p><b>Google paieška</b> – skaičiai vėluoja 2–3 dienas, atnaujinami kartą per savaitę, pirmadienį ryte.</p>
   <p><b>Klientai</b> – pažymėti mygtuku „+ Klientas“.</p>
  </footer>
 </div>
@@ -209,7 +208,6 @@ function render(D){
   ['Nauji klientai',clients(last),clients(prev),0,1],
   ['Apsilankymai svetainėje',own(last,'view'),own(prev,'view')],
   ['Kontakto paspaudimai',contacts(last),contacts(prev)],
-  ['Google: lankytojai (sutikę su slapukais)',G(last,'ga.users'),G(prev,'ga.users')],
   ['Google paieška: parodymai',G(last,'gsc.impressions'),G(prev,'gsc.impressions')],
   ['Google paieška: paspaudimai',G(last,'gsc.clicks'),G(prev,'gsc.clicks')],
   ['Google paieška: vidutinė pozicija',pos(last),pos(prev),1],
@@ -225,13 +223,12 @@ function render(D){
  const row=(name,fn,fix)=>`<tr><td>${name}</td>${S.map(w=>{const v=fn(w);return `<td class="${w.current?'cur ':''}${!v?'z':''}">${v==null?'–':fix&&v?(+v).toFixed(fix):v}</td>`}).join('')}</tr>`;
  const grp=n=>`<tr class="g"><td>${n}</td>${S.map(()=>'<td></td>').join('')}</tr>`;
  const usedC=SRC.map(s=>s[0]).filter(k=>W.some(w=>clients(w,k)));
- const usedV=VISIT_SRC.filter(k=>W.some(w=>own(w,'view',k)||contactsSrc(w,k)));
+ const usedV=VISIT_SRC.filter(k=>k!=='tiesiogiai').filter(k=>W.some(w=>own(w,'view',k)||contactsSrc(w,k)));
  let body=grp('KLIENTAI')+row('Iš viso',w=>clients(w))+usedC.map(k=>row(NAME[k],w=>clients(w,k))).join('');
- body+=grp('APSILANKYMAI')+row('Iš viso',w=>own(w,'view'))+usedV.map(k=>row(NAME[k],w=>own(w,'view',k))).join('')
+ body+=grp('APSILANKYMAI')+row('Iš viso',w=>own(w,'view'))+usedV.map(k=>row('Iš '+(k==='google'?'Google':NAME[k]),w=>own(w,'view',k))).join('')
   +row('iš jų telefonu',w=>(w.own&&w.own.view&&w.own.view.dev&&w.own.view.dev.m)||0);
  body+=grp('KONTAKTO PASPAUDIMAI')+row('Iš viso',contacts)+CONTACT.map(([e,n])=>row(n,w=>own(w,e))).join('')
-  +usedV.map(k=>row('iš '+NAME[k],w=>contactsSrc(w,k))).join('')+row('Nuolaidos langas parodytas',w=>own(w,'promo'));
- body+=grp('GOOGLE (SUTIKĘ SU SLAPUKAIS)')+row('Lankytojai',w=>G(w,'ga.users'))+row('Kontakto paspaudimai',gContacts);
+  +usedV.map(k=>row('Iš '+(k==='google'?'Google':NAME[k]),w=>contactsSrc(w,k))).join('')+row('Nuolaidos langas parodytas',w=>own(w,'promo'));
  body+=grp('GOOGLE PAIEŠKA')+row('Parodymai',w=>G(w,'gsc.impressions'))+row('Paspaudimai',w=>G(w,'gsc.clicks'))+row('Vidutinė pozicija',w=>G(w,'gsc.position'),1);
  if(W.some(w=>G(w,'ads')))body+=grp('GOOGLE REKLAMA')+row('Išleista €',w=>G(w,'ads.cost'),2)+row('Paspaudimai',w=>G(w,'ads.clicks'));
  document.getElementById('tbl').innerHTML=head+'<tbody>'+body+'</tbody>';
@@ -261,7 +258,7 @@ async function load(){let D=null;
  if(!D&&window.SNAP)D=window.SNAP;
  if(!D){document.getElementById('kpiSub').textContent='Nepavyko gauti duomenų. Pabandykite atnaujinti puslapį.';return}
  render(D);
- if(first){first=false;gsap.from('.h1,.sec',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out'})}}
+ if(first){first=false;gsap.from('.sec',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out'})}}
 load();
 </script>
 </body>
