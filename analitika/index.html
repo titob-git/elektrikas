@@ -105,6 +105,28 @@ tbody tr:last-child td{border-bottom:0}
 .toast[hidden]{display:none}
 .toast button{border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;font-weight:700;padding:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--card)}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;color:var(--mut);transition:background-color .3s,color .3s}
+.seg button[aria-pressed="true"]{background:var(--acc);color:#16171A}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.live b{color:var(--ink);font-size:18px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(124,211,154,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 10px rgba(124,211,154,0)}100%{box-shadow:0 0 0 0 rgba(124,211,154,0)}}
+.secH{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 10px;margin-top:12px;position:relative}
+.chart .lg{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:6px;flex-wrap:wrap}
+.chart .lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.chart svg{display:block;width:100%;height:180px;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .15s}
+.lists{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:12px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.list h3{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.li{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin:0 -10px;border-radius:8px;font-size:14px;overflow:hidden}
+.li::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px}
+.li span,.li b{position:relative}.li b{font-variant-numeric:tabular-nums}
+.none{font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -115,13 +137,31 @@ tbody tr:last-child td{border-bottom:0}
  </header>
 
  <button class="add" id="addBtn" type="button"><i aria-hidden="true">+</i>Klientas</button>
- <p class="addnote" id="addNote">Paspauskite po kiekvieno naujo kliento ir pasirinkite, iš kur jis sužinojo.</p>
+ <p class="addnote">Paspauskite po kiekvieno naujo kliento ir pasirinkite, iš kur jis sužinojo.</p>
 
- 
+ <div class="bar">
+  <div class="seg" role="group" aria-label="Laikotarpis"><button type="button" data-d="7">7 d.</button><button type="button" data-d="28" aria-pressed="true">28 d.</button><button type="button" data-d="90">90 d.</button></div>
+  <div class="live" id="live"><i aria-hidden="true"></i><span>Dabar svetainėje: <b id="liveN">–</b></span></div>
+ </div>
+
  <section class="sec">
-  <h2 class="h2" id="kpiTitle">Praėjusi savaitė</h2>
-  <p class="sub" id="kpiSub"></p>
-  <div class="kpis" id="kpis"></div>
+  <div class="secH"><h2 class="h2">Visi lankytojai</h2><p class="sub" id="ownSub"></p></div>
+  <div class="kpis" id="ownK"></div>
+  <div class="chart" id="ownC"></div>
+  <div class="lists" id="ownL"></div>
+ </section>
+
+ <section class="sec">
+  <div class="secH"><h2 class="h2">Google paieška</h2><p class="sub" id="scSub"></p></div>
+  <div class="kpis" id="scK"></div>
+  <div class="chart" id="scC"></div>
+  <div class="lists"><div class="list" style="grid-column:1/-1"><h3>Paieškos žodžiai</h3><div id="queries"></div></div></div>
+ </section>
+
+ <section class="sec">
+  <div class="secH"><h2 class="h2">Google Analytics</h2><p class="sub">Tik sutikę su slapukais – palyginimui.</p></div>
+  <div class="kpis" id="gaK"></div>
+  <div class="lists" id="gaL"></div>
  </section>
 
  <section class="sec">
@@ -131,21 +171,9 @@ tbody tr:last-child td{border-bottom:0}
   </details>
  </section>
 
- <section class="sec">
-  <h2 class="h2">Tendencijos</h2>
-  <p class="sub">12 savaičių.</p>
-  <div class="charts" id="charts"></div>
- </section>
-
- <section class="sec">
-  <h2 class="h2">Ko ieško Google</h2>
-  <p class="sub" id="qSub">Paieškos žodžiai, kuriais svetainė buvo parodyta praėjusią savaitę.</p>
-  <div id="queries"></div>
- </section>
-
  <footer class="note">
-  <p><b>Apsilankymai ir kontakto paspaudimai</b> – mūsų skaitiklis svetainėje: skaičiuoja visus apsilankymus ir kontakto paspaudimus, be slapukų ir be asmens duomenų. Jūsų pačių apsilankymai iš įrenginių, kuriuose atidarytas šis puslapis, neskaičiuojami.</p>
-  <p><b>Google</b> – atnaujinama kas 30 min. Google paieškos skaičiai vėluoja 2–3 dienas.</p>
+  <p><b>Visi lankytojai</b> – mūsų skaitiklis svetainėje: skaičiuoja kiekvieną lankytoją, nesvarbu, ar jis sutiko su slapukais. Lankytojai atskiriami kaip Plausible: iš IP ir naršyklės sukuriamas vienkryptis kodas su kasdien keičiama atsitiktine „druska“, kitą dieną ji ištrinama. Slapukų nėra, IP nesaugomas. Jūsų pačių apsilankymai iš įrenginių, kuriuose atidarytas šis puslapis, neskaičiuojami.</p>
+  <p><b>Google</b> – atnaujinama kas 30 min. Google duomenys rodomi iki vakar; paieškos skaičiai vėluoja 2–3 dienas, Analytics – iki paros.</p>
   <p><b>Klientai</b> – pažymėti mygtuku „+ Klientas“.</p>
  </footer>
 </div>
@@ -162,72 +190,111 @@ tbody tr:last-child td{border-bottom:0}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
 <script>
-/* šio įrenginio apsilankymai svetainėje nebeskaičiuojami */
 try{localStorage.setItem('ep_owner','1')}catch(e){}
-
-/* kanalai: raktas, pavadinimas, logotipo failas (jei įkeltas) */
-const SRC=[
- ['google','Google paieška'],['google_maps','Google žemėlapiai'],['google_ads','Google reklama'],
- ['bing','Bing'],['apple','Apple žemėlapiai'],['alio','alio.lt'],['skelbiu','skelbiu.lt'],
- ['facebook','Facebook'],['rekomendacija','Rekomendacija'],['nezinoma','Nežinoma']];
-const NAME=Object.fromEntries([...SRC,['paslaugos','paslaugos.lt'],['svetaine','Svetainė'],['tiesiogiai','Tiesiogiai'],['kita','Kita']]);
+const SRC=[['google','Google paieška'],['google_maps','Google žemėlapiai'],['google_ads','Google reklama'],['bing','Bing'],['apple','Apple žemėlapiai'],['alio','alio.lt'],['skelbiu','skelbiu.lt'],['facebook','Facebook'],['rekomendacija','Rekomendacija'],['nezinoma','Nežinoma']];
+const NAME=Object.fromEntries([...SRC,['paslaugos','paslaugos.lt'],['svetaine','Svetainė'],['tiesiogiai','Tiesiogiai'],['kita','Kita'],['google','Google']]);
 const VISIT_SRC=['google','google_ads','bing','apple','alio','skelbiu','paslaugos','facebook','tiesiogiai','kita'];
 const CONTACT=[['call','Skambinti'],['viber','Viber'],['whatsapp','WhatsApp'],['email','El. paštas']];
+const CN=Object.fromEntries(CONTACT);
+const DEV={m:'Telefonas',d:'Kompiuteris',mobile:'Telefonas',desktop:'Kompiuteris',tablet:'Planšetė'};
 const live=location.hostname==='elektrikopagalba.lt';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON=['saus.','vas.','kov.','bal.','geg.','birž.','liep.','rugp.','rugs.','spal.','lapkr.','gruod.'];
+const fmtD=s=>{const d=new Date(s+'T12:00:00');return d.getDate()+' '+MON[d.getMonth()]};
+const wkNo=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+3-(d.getDay()+6)%7);const y=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-y)/864e5-3+(y.getDay()+6)%7)/7)};
+const wkLabel=w=>wkNo(w.start)+' sav. ('+fmtD(w.start)+' – '+fmtD(w.end)+')';
+const dur=s=>s==null?null:(Math.floor(s/60)+' min '+String(Math.round(s%60)).padStart(2,'0')+' s');
 
 /* ---------- + Klientas ---------- */
-const sheet=document.getElementById('sheet'),srcs=document.getElementById('srcs'),toast=document.getElementById('toast');
+const sheet=$('sheet'),srcs=$('srcs'),toast=$('toast');
 srcs.innerHTML=SRC.map(([k,n])=>`<button class="src${k==='nezinoma'?' unk':''}" data-k="${k}" type="button">${k==='nezinoma'?'<span class="ic" aria-hidden="true">?</span>':k==='rekomendacija'?'<span class="ic" aria-hidden="true">👍</span>':`<img src="/analitika/logo/${k}.png" alt="" onerror="this.remove()">`}<span>${n}</span></button>`).join('');
 const openSheet=()=>{sheet.hidden=false;gsap.fromTo('.panel',{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:'power3.out'});gsap.fromTo('.src',{y:14,opacity:0},{y:0,opacity:1,duration:.35,stagger:.025,ease:'power2.out',delay:.05})};
 const closeSheet=()=>{sheet.hidden=true};
-document.getElementById('addBtn').onclick=openSheet;
-document.getElementById('shClose').onclick=closeSheet;
+$('addBtn').onclick=openSheet;$('shClose').onclick=closeSheet;
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
 let lastId=null,tT=0;
 const post=async(body)=>{const f=new FormData();Object.entries(body).forEach(([k,v])=>f.append(k,v));const r=await fetch('/api/klientas.php',{method:'POST',body:f});return r.json()};
-const showToast=(t,undo)=>{document.getElementById('toastT').textContent=t;document.getElementById('undo').hidden=!undo;toast.hidden=false;gsap.fromTo(toast,{y:20,opacity:0},{y:0,opacity:1,duration:.3});clearTimeout(tT);tT=setTimeout(()=>toast.hidden=true,undo?15000:3500)};
+const showToast=(t,undo)=>{$('toastT').textContent=t;$('undo').hidden=!undo;toast.hidden=false;gsap.fromTo(toast,{y:20,opacity:0},{y:0,opacity:1,duration:.3});clearTimeout(tT);tT=setTimeout(()=>toast.hidden=true,undo?15000:3500)};
 srcs.addEventListener('click',async e=>{const b=e.target.closest('.src');if(!b)return;closeSheet();
  if(!live){showToast('Peržiūra: klientas neįrašytas',false);return}
  try{const r=await post({a:'add',s:b.dataset.k});if(r.ok){lastId=r.id;showToast('Užskaityta: '+NAME[b.dataset.k],true);load()}else showToast('Nepavyko įrašyti, bandykite dar kartą',false)}catch(x){showToast('Nėra ryšio, bandykite dar kartą',false)}});
-document.getElementById('undo').onclick=async()=>{if(!lastId)return;try{const r=await post({a:'undo',id:lastId});lastId=null;showToast(r.ok?'Atšaukta':'Nebegalima atšaukti',false);load()}catch(x){}};
+$('undo').onclick=async()=>{if(!lastId)return;try{const r=await post({a:'undo',id:lastId});lastId=null;showToast(r.ok?'Atšaukta':'Nebegalima atšaukti',false);load()}catch(x){}};
 
-/* ---------- duomenys ---------- */
-const fmtD=s=>{const d=new Date(s+'T12:00:00');return d.getDate()+' '+['saus.','vas.','kov.','bal.','geg.','birž.','liep.','rugp.','rugs.','spal.','lapkr.','gruod.'][d.getMonth()]};
-const wkNo=s=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+3-(d.getDay()+6)%7);const y=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-y)/864e5-3+(y.getDay()+6)%7)/7)};
-const wkLabel=w=>wkNo(w.start)+' sav. ('+fmtD(w.start)+' – '+fmtD(w.end)+')';
+/* ---------- pagalbinės ---------- */
 const sum=o=>o?Object.values(o).reduce((a,b)=>a+b,0):0;
 const own=(w,e,s)=>{const x=w.own&&w.own[e];if(!x)return 0;return s?(x.src&&x.src[s])||0:x.total||0};
 const contacts=w=>CONTACT.reduce((a,[e])=>a+own(w,e),0);
 const contactsSrc=(w,s)=>CONTACT.reduce((a,[e])=>a+own(w,e,s),0);
 const clients=(w,s)=>s?(w.clients&&w.clients[s])||0:sum(w.clients);
 const G=(w,path)=>{let v=w.google;for(const p of path.split('.')){if(v==null)return null;v=v[p]}return v==null?null:v};
-const gContacts=w=>{const ev=G(w,'ga.events');if(!ev)return null;return ['click_call','click_viber','click_whatsapp','click_email'].reduce((a,k)=>a+(ev[k]||0),0)};
+function delta(cur,prev,lowerBetter,pp){if(cur==null||prev==null)return['',''];const d=cur-prev;if(Math.abs(d)<1e-9)return['be pokyčio',''];
+ const good=lowerBetter?d<0:d>0;const pct=!pp&&prev?' ('+(d>0?'+':'−')+Math.round(Math.abs(d)/prev*100)+' %)':'';
+ const v=Math.abs(d);return[(d>0?'+':'−')+(Number.isInteger(v)?v:v.toFixed(1))+(pp?' p. p.':'')+pct+' vs ankstesnis',good?'up':'down']}
+function kpis(el,K){el.innerHTML=K.map(([l,c,p,o={}])=>{const na=c==null;const[t,cl]=delta(c,p,o.lower,o.pp);
+ return `<div class="k${o.main?' main':''}${na?' na':''}"><div class="l">${l}</div><div class="v" ${!na&&o.fmt==null?`data-v="${c}"`:''}>${na?'Dar nėra duomenų':o.fmt?o.fmt(c):c}</div><div class="d ${cl}">${na?'':t}</div></div>`}).join('');
+ el.querySelectorAll('.v[data-v]').forEach(e=>{const v=parseFloat(e.dataset.v);if(isNaN(v)||!Number.isInteger(v))return;const o={n:0};gsap.to(o,{n:v,duration:.9,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(o.n)})})}
+function list(title,obj,nameFn,limit=8){const e=Object.entries(obj||{}).filter(([,v])=>v>0).slice(0,limit);const mx=Math.max(1,...e.map(x=>x[1]));
+ return `<div class="list"><h3>${title}</h3>${e.length?e.map(([k,v])=>`<div class="li" style="--w:${(v/mx*100).toFixed(1)}%"><span>${esc(nameFn?nameFn(k):k)}</span><b>${v}</b></div>`).join(''):'<p class="none">Dar nėra duomenų</p>'}</div>`}
+const rows2obj=r=>Object.fromEntries((r||[]).map(x=>[x[0],x[1]]));
+function chart(el,days,series){ /* series: [label,color,idx,fn] */
+ const W=1000,H=180,P=8,n=days.length;const vals=series.map(s=>days.map(s[2]));const mx=Math.max(1,...vals.flat().filter(v=>v!=null));
+ const X=i=>P+i*(W-2*P)/Math.max(1,n-1),Y=v=>H-P-(v/mx)*(H-2*P-10);
+ const paths=series.map((s,k)=>{const pts=vals[k].map((v,i)=>v==null?null:[X(i),Y(v)]);let d='',on=false;pts.forEach(p=>{if(!p){on=false;return}d+=(on?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);on=true});
+  return `<path class="ln" d="${d}" fill="none" stroke="${s[1]}" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>`}).join('');
+ const ticks=days.map((d,i)=>(n<=14||i%Math.ceil(n/8)===0)?`<text x="${X(i)}" y="${H+14}" fill="#8C8F98" font-size="11" text-anchor="middle">${fmtD(d[0])}</text>`:'').join('');
+ el.innerHTML=`<div class="lg">${series.map(s=>`<span style="--c:${s[1]}">${s[0]}</span>`).join('')}</div><svg viewBox="0 0 ${W} ${H+18}" preserveAspectRatio="none"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#232733"/>${paths}<line class="hv" x1="0" x2="0" y1="0" y2="${H-P}" stroke="#8C8F98" stroke-dasharray="3 3" opacity="0"/>${ticks}</svg><div class="tip"></div>`;
+ const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),hv=el.querySelector('.hv');
+ const mv=e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(n-1,Math.round((x-P)/((W-2*P)/Math.max(1,n-1)))));
+  hv.setAttribute('x1',X(i));hv.setAttribute('x2',X(i));hv.setAttribute('opacity',1);
+  tip.innerHTML=fmtD(days[i][0])+'<br>'+series.map((s,k)=>s[0]+': '+(vals[k][i]==null?'–':vals[k][i])).join('<br>');
+  tip.style.left=(X(i)/W*r.width+16)+'px';tip.style.top=(Y(Math.max(...vals.map(v=>v[i]||0)))/(H+18)*r.height+30)+'px';tip.style.opacity=1};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;hv.setAttribute('opacity',0)});
+ el.querySelectorAll('path.ln').forEach(p=>{const L=p.getTotalLength();if(!L)return;gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.1,ease:'power2.out'})})}
 
-function delta(cur,prev,lowerBetter){if(cur==null||prev==null)return['',''];if(prev===0&&cur===0)return['be pokyčio',''];
- const d=cur-prev;if(d===0)return['be pokyčio',''];const good=lowerBetter?d<0:d>0;
- const pct=prev?Math.round(Math.abs(d)/prev*100)+' %':'';const sign=d>0?'+':'−';
- return[`${sign}${lowerBetter?Math.abs(d).toFixed(1):Math.abs(d)}${pct?' ('+(d>0?'+':'−')+pct+')':''} nuo ankstesnės`,good?'up':'down']}
-
+/* ---------- piešimas ---------- */
 function render(D){
- const W=D.weeks,cur=W[W.length-1],last=W[W.length-2],prev=W[W.length-3];
- document.getElementById('upd').innerHTML='Google atnaujinta: '+(D.google_updated?new Date(D.google_updated).toLocaleString('lt-LT',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'dar neprijungta')+'<br>Kiti – realiu laiku';
- document.getElementById('kpiTitle').textContent='Praėjusi savaitė · '+wkNo(last.start)+' sav.';
- document.getElementById('kpiSub').textContent=fmtD(last.start)+' – '+fmtD(last.end)+', palyginta su '+wkLabel(prev);
- const pos=w=>G(w,'gsc.position');
- const K=[
-  ['Nauji klientai',clients(last),clients(prev),0,1],
-  ['Apsilankymai svetainėje',own(last,'view'),own(prev,'view')],
-  ['Kontakto paspaudimai',contacts(last),contacts(prev)],
-  ['Google paieška: parodymai',G(last,'gsc.impressions'),G(prev,'gsc.impressions')],
-  ['Google paieška: paspaudimai',G(last,'gsc.clicks'),G(prev,'gsc.clicks')],
-  ['Google paieška: vidutinė pozicija',pos(last),pos(prev),1],
- ];
- if(G(last,'ads')||G(prev,'ads'))K.push(['Google reklama: išleista €',G(last,'ads.cost'),G(prev,'ads.cost'),1]);
- document.getElementById('kpis').innerHTML=K.map(([l,c,p,lower,main])=>{const na=c==null;const[t,cl]=delta(c,p,lower);
-  return `<div class="k${main?' main':''}${na?' na':''}"><div class="l">${l}</div><div class="v" data-v="${na?'':c}">${na?'Dar nėra duomenų':(lower&&l.includes('pozicija')?(+c).toFixed(1):c)}</div><div class="d ${cl}">${na?'Atsiras po pirmo savaitinio atnaujinimo':t}</div></div>`}).join('');
- document.querySelectorAll('.k .v[data-v]').forEach(el=>{const v=parseFloat(el.dataset.v);if(isNaN(v)||el.textContent.includes('.'))return;const o={n:0};gsap.to(o,{n:v,duration:1,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.n)})});
+ const P=D.period,O=P.own.cur,Op=P.own.prev,g=P.google;
+ $('upd').innerHTML='Google atnaujinta: '+(D.google_updated?new Date(D.google_updated).toLocaleString('lt-LT',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'dar neprijungta')+'<br>Mūsų skaitiklis – realiu laiku';
+ $('liveN').textContent=D.live;
+ $('ownSub').textContent=fmtD(P.from)+' – '+fmtD(P.to)+', palyginta su '+fmtD(P.prevFrom)+' – '+fmtD(P.prevTo);
+ const cons=o=>{const t=o.consent_y+o.consent_n;return t?Math.round(o.consent_y/t*100):null};
+ kpis($('ownK'),[
+  ['Nauji klientai',O.clients,Op.clients,{main:1}],
+  ['Lankytojai',O.visitors,Op.visitors],
+  ['Peržiūros',O.views,Op.views],
+  ['Kontakto paspaudimai',O.contacts,Op.contacts],
+  ['Sutiko su Google slapukais',cons(O),cons(Op),{fmt:v=>v+' %',pp:1}],
+ ]);
+ chart($('ownC'),P.daily,[['Lankytojai','#FFC978',d=>d[1]],['Peržiūros','#5B6273',d=>d[2]],['Kontaktai','#7CD39A',d=>d[3]]]);
+ $('ownL').innerHTML=list('Iš kur ateina',O.visitorSource,k=>NAME[k]||k)+list('Ką spaudžia',O.contact,k=>CN[k]||k)+list('Kontaktai pagal šaltinį',O.contactSource,k=>NAME[k]||k)+list('Klientai – iš kur sužinojo',O.clientSource,k=>NAME[k]||k)+list('Įrenginiai',O.device,k=>DEV[k]||k);
 
+ const sc=g&&g.gsc,gr=g&&g.range;
+ $('scSub').textContent=gr?fmtD(gr.startDate)+' – '+fmtD(gr.endDate):'';
+ kpis($('scK'),[
+  ['Parodymai paieškoje',sc&&sc.cur?sc.cur.impressions:null,sc&&sc.prev?sc.prev.impressions:null],
+  ['Paspaudimai',sc&&sc.cur?sc.cur.clicks:null,sc&&sc.prev?sc.prev.clicks:null],
+  ['Paspaudimų dalis (CTR)',sc&&sc.cur?sc.cur.ctr:null,sc&&sc.prev?sc.prev.ctr:null,{fmt:v=>v+' %',pp:1}],
+  ['Vidutinė pozicija',sc&&sc.cur?sc.cur.position:null,sc&&sc.prev?sc.prev.position:null,{fmt:v=>(+v).toFixed(1),lower:1}],
+ ]);
+ const gd=P.daily.filter(d=>d[0]<=P.to);
+ chart($('scC'),gd,[['Parodymai','#FFC978',d=>d[5]?d[5][0]:null],['Paspaudimai','#7CD39A',d=>d[5]?d[5][1]:null]]);
+ const q=sc&&sc.queries;
+ $('queries').innerHTML=q&&q.length?`<div class="q" style="border:0;padding:0;background:none"><span class="h">Žodžiai</span><span class="h r">Parodymai</span><span class="h r">Paspaud.</span><span class="h r">Pozicija</span>${q.slice(0,20).map(r=>`<span>${esc(r[0])}</span><span class="r">${r[2]}</span><span class="r">${r[1]}</span><span class="r">${(+r[3]).toFixed(1)}</span>`).join('')}</div>`:'<p class="none">Kol kas Google nerodo paieškos žodžių – jų atsiras, kai svetainė bus parodyta daugiau kartų.</p>';
+
+ const ga=g&&g.ga;const c=ga&&ga.cur,p=ga&&ga.prev;
+ kpis($('gaK'),[
+  ['Lankytojai',c?c.users:null,p?p.users:null],
+  ['Apsilankymai',c?c.sessions:null,p?p.sessions:null],
+  ['Peržiūros',c?c.views:null,p?p.views:null],
+  ['Vidutinė apsilankymo trukmė',c?c.duration:null,p?p.duration:null,{fmt:dur}],
+  ['Įsitraukę apsilankymai',c?c.engagement:null,p?p.engagement:null,{fmt:v=>v+' %',pp:1}],
+ ]);
+ const NV={new:'Nauji',returning:'Grįžtantys','(not set)':'Nežinoma'};
+ $('gaL').innerHTML=ga?list('Miestai',rows2obj(ga.city))+list('Įrenginiai',rows2obj(ga.device),k=>DEV[k]||k)+list('Nauji ir grįžtantys',rows2obj(ga.nvr),k=>NV[k]||k)+list('Šaltiniai',rows2obj(ga.source),k=>k==='(direct)'?'Tiesiogiai':k):'';
+
+ const W=D.weeks;
  /* lentelė: rodomos paskutinės 8 savaitės */
  const S=W.slice(-8);
  const head=`<thead><tr><th></th>${S.map(w=>`<th class="${w.current?'cur':''}">${wkNo(w.start)} sav.<br><span style="font-weight:400">${w.current?'ši savaitė':fmtD(w.start)}</span></th>`).join('')}</tr></thead>`;
@@ -243,34 +310,18 @@ function render(D){
  body+=grp('GOOGLE PAIEŠKA')+row('Parodymai',w=>G(w,'gsc.impressions'))+row('Paspaudimai',w=>G(w,'gsc.clicks'))+row('Vidutinė pozicija',w=>G(w,'gsc.position'),1);
  if(W.some(w=>G(w,'ads')))body+=grp('GOOGLE REKLAMA')+row('Išleista €',w=>G(w,'ads.cost'),2)+row('Paspaudimai',w=>G(w,'ads.clicks'));
  document.getElementById('tbl').innerHTML=head+'<tbody>'+body+'</tbody>';
-
- /* grafikai */
- const C=[['Nauji klientai',w=>clients(w)],['Apsilankymai',w=>own(w,'view')],['Kontakto paspaudimai',contacts],['Google paieška: parodymai',w=>G(w,'gsc.impressions')],['Google paieška: vid. pozicija',w=>G(w,'gsc.position'),1]];
- document.getElementById('charts').innerHTML=C.map(([l,fn,inv],i)=>{const vals=W.map(fn);const done=vals.slice(0,-1);const has=done.some(v=>v!=null);
-  const last=[...done].reverse().find(v=>v!=null);
-  return `<div class="ch"><div class="l">${l}</div><div class="v">${last==null?'–':inv?(+last).toFixed(1):last}</div>${has?spark(vals,inv,i):'<p class="sub" style="margin:12px 0 0">Dar nėra duomenų</p>'}</div>`}).join('');
- gsap.utils.toArray('.ch path.ln').forEach(p=>{const L=p.getTotalLength();gsap.fromTo(p,{strokeDasharray:L,strokeDashoffset:L},{strokeDashoffset:0,duration:1.2,ease:'power2.out'})});
-
- /* paieškos žodžiai */
- const q=G(last,'gsc.queries');
- document.getElementById('queries').innerHTML=q&&q.length?`<div class="q"><span class="h">Žodžiai</span><span class="h r">Parodymai</span><span class="h r">Paspaud.</span><span class="h r">Pozicija</span>${q.slice(0,15).map(r=>`<span>${esc(r[0])}</span><span class="r">${r[2]}</span><span class="r">${r[1]}</span><span class="r">${(+r[3]).toFixed(1)}</span>`).join('')}</div>`:'<p class="empty">Dar nėra duomenų. Google paieškos žodžiai atsiras po pirmo savaitinio atnaujinimo, kai svetainė bus parodyta paieškoje.</p>';
 }
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function spark(vals,inv,i){const W=300,H=90,P=6;const pts=vals.map((v,j)=>[j,v]).filter(p=>p[1]!=null);
- const ys=pts.map(p=>p[1]);let mn=Math.min(...ys),mx=Math.max(...ys);if(mn===mx){mn-=1;mx+=1}if(!inv)mn=Math.min(0,mn);
- const X=j=>P+j*(W-2*P)/(vals.length-1),Y=v=>{const t=(v-mn)/(mx-mn);return inv?P+t*(H-2*P):H-P-t*(H-2*P)};
- const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
- const lp=pts[pts.length-1];
- return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="${P}" x2="${W-P}" y1="${H-P}" y2="${H-P}" stroke="#232733"/><path class="ln" d="${d}" fill="none" stroke="#FFC978" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${X(lp[0])}" cy="${Y(lp[1])}" r="3.5" fill="#FFC978"/></svg>`}
 
-let first=true;
+let first=true,DAYS=28;
 async function load(){let D=null;
- try{const r=await fetch('/api/stats.php',{cache:'no-store'});if(r.ok)D=await r.json()}catch(e){}
- if(!D&&window.SNAP)D=window.SNAP;
- if(!D){document.getElementById('kpiSub').textContent='Nepavyko gauti duomenų. Pabandykite atnaujinti puslapį.';return}
+ try{if(!live&&window.SNAP)throw 0;const r=await fetch('/api/stats.php?d='+DAYS,{cache:'no-store'});if(r.ok)D=await r.json()}catch(e){}
+ if(!D&&window.SNAP)D=window.SNAP[DAYS]||window.SNAP;
+ if(!D){$('ownSub').textContent='Nepavyko gauti duomenų. Pabandykite atnaujinti puslapį.';return}
  render(D);
- if(first){first=false;gsap.from('.sec',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out'})}}
+ if(first){first=false;gsap.from('.bar,.sec',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out'})}}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{DAYS=+b.dataset.d;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));load()});
 load();
+setInterval(async()=>{if(!live)return;try{const r=await fetch('/api/hit.php?live=1',{cache:'no-store'});const j=await r.json();$('liveN').textContent=j.live}catch(e){}},30000);
 </script>
 </body>
 </html>
