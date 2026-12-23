@@ -10,7 +10,7 @@ const GSC_SITE    = 'sc-domain:elektrikopagalba.lt';
 const WEEKS_BACK  = 4; // trūkstamas paskutines savaites papildo automatiškai
 
 $dir = dirname(__DIR__, 2) . '/analitika-duomenys';
-$keyFile = "$dir/google-key.json";
+$keyFile = is_file("$dir/google-key.json") ? "$dir/google-key.json" : dirname(__DIR__, 2) . '/google-key.json';
 $outFile = "$dir/google.json";
 $log = function ($m) { echo date('Y-m-d H:i:s') . " $m\n"; };
 
