@@ -331,6 +331,12 @@ document.querySelectorAll('img[data-ic]').forEach(i=>{const s=document.querySele
  const dev=matchMedia('(pointer:coarse)').matches?'m':'d';
  window.epHit=e=>{if(!live||own)return;const f=new FormData();f.append('e',e);f.append('s',src);f.append('d',dev);try{navigator.sendBeacon('/api/hit.php',f)}catch(x){}};
  epHit('view');
+ /* matomo laiko matavimas: tik kol puslapis atidarytas ekrane */
+ let vis=0,since=document.visibilityState==='visible'?Date.now():0,first=true;
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){since=Date.now();return}
+  if(since){vis+=Date.now()-since;since=0}const t=Math.min(3600,Math.round(vis/1000));if(t<1||!live||own)return;
+  const f=new FormData();f.append('e','dur');f.append('s',src);f.append('d',dev);f.append('t',t);f.append('f',first?'1':'0');first=false;vis=0;
+  try{navigator.sendBeacon('/api/hit.php',f)}catch(x){}});
  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.id==='mailBtn')return;const h=a.getAttribute('href');
   if(h.startsWith('tel:'))epHit('call');else if(h.startsWith('viber:'))epHit('viber');else if(h.includes('wa.me'))epHit('whatsapp');else if(h.startsWith('mailto:')||h.includes('mail.google.com'))epHit('email')},true);
 }

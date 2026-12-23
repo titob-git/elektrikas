@@ -44,7 +44,7 @@ foreach ($clients as $c) {
 // ---- pasirinktas laikotarpis (7 / 28 / 90 d.) su tokiu pat ankstesniu palyginimui ----
 $N = (int)($_GET['d'] ?? 28); if (!in_array($N, [7, 28, 90], true)) $N = 28;
 $agg = function ($from, $to) use ($hits, $clients) {
-  $o = ['visitors' => 0, 'views' => 0, 'contacts' => 0, 'clients' => 0, 'consent_y' => 0, 'consent_n' => 0,
+  $o = ['visitors' => 0, 'views' => 0, 'contacts' => 0, 'clients' => 0, 'consent_y' => 0, 'consent_n' => 0, 'durSum' => 0, 'durN' => 0,
         'contact' => [], 'source' => [], 'visitorSource' => [], 'contactSource' => [], 'device' => [], 'clientSource' => []];
   foreach ($hits as $day => $events) {
     if ($day < $from || $day > $to) continue;
@@ -53,9 +53,11 @@ $agg = function ($from, $to) use ($hits, $clients) {
       elseif ($e === 'view') { $o['views'] += $n; $o['source'][$src] = ($o['source'][$src] ?? 0) + $n; }
       elseif (in_array($e, ['call', 'viber', 'whatsapp', 'email'], true)) { $o['contacts'] += $n; $o['contact'][$e] = ($o['contact'][$e] ?? 0) + $n; $o['contactSource'][$src] = ($o['contactSource'][$src] ?? 0) + $n; }
       elseif ($e === 'consent_y' || $e === 'consent_n') $o[$e] += $n;
+      elseif ($e === '_dur') { if ($src === 'sum') $o['durSum'] += $n; elseif ($src === 'n') $o['durN'] += $n; }
     }
   }
   foreach ($clients as $c) { $d = date('Y-m-d', $c['t']); if ($d < $from || $d > $to) continue; $o['clients']++; $o['clientSource'][$c['s']] = ($o['clientSource'][$c['s']] ?? 0) + 1; }
+  $o['duration'] = $o['durN'] ? round($o['durSum'] / $o['durN']) : null;
   foreach (['contact', 'source', 'visitorSource', 'contactSource', 'device', 'clientSource'] as $k) { arsort($o[$k]); $o[$k] = (object)$o[$k]; }
   return $o;
 };

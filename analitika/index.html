@@ -141,7 +141,7 @@ tbody tr:last-child td{border-bottom:0}
 
  <div class="bar">
   <div class="seg" role="group" aria-label="Laikotarpis"><button type="button" data-d="7">7 d.</button><button type="button" data-d="28" aria-pressed="true">28 d.</button><button type="button" data-d="90">90 d.</button></div>
-  <div class="live" id="live"><i aria-hidden="true"></i><span>Dabar svetainėje: <b id="liveN">–</b></span></div>
+  <div class="live" id="live"><i aria-hidden="true"></i><span>Dabar svetainėje: <b id="liveN">–</b></span><span id="gaRt" title="Google Analytics: aktyvūs per 30 min., tik sutikę su slapukais"></span></div>
  </div>
 
  <section class="sec">
@@ -173,6 +173,7 @@ tbody tr:last-child td{border-bottom:0}
 
  <footer class="note">
   <p><b>Visi lankytojai</b> – mūsų skaitiklis svetainėje: skaičiuoja kiekvieną lankytoją, nesvarbu, ar jis sutiko su slapukais. Lankytojai atskiriami kaip Plausible: iš IP ir naršyklės sukuriamas vienkryptis kodas su kasdien keičiama atsitiktine „druska“, kitą dieną ji ištrinama. Slapukų nėra, IP nesaugomas. Jūsų pačių apsilankymai iš įrenginių, kuriuose atidarytas šis puslapis, neskaičiuojami.</p>
+  <p><b>Dabar svetainėje</b> – mūsų skaitiklis, per paskutines 5 min.; <b>Google realiu laiku</b> – tik sutikę su slapukais, per 30 min. <b>Vidutinė apsilankymo trukmė</b> skaičiuojama tik tol, kol puslapis atidarytas ekrane.</p>
   <p><b>Google</b> – atnaujinama kas 30 min. Google duomenys rodomi iki vakar; paieškos skaičiai vėluoja 2–3 dienas, Analytics – iki paros.</p>
   <p><b>Klientai</b> – pažymėti mygtuku „+ Klientas“.</p>
  </footer>
@@ -265,6 +266,7 @@ function render(D){
   ['Lankytojai',O.visitors,Op.visitors],
   ['Peržiūros',O.views,Op.views],
   ['Kontakto paspaudimai',O.contacts,Op.contacts],
+  ['Vidutinė apsilankymo trukmė',O.duration,Op.duration,{fmt:dur}],
   ['Sutiko su Google slapukais',cons(O),cons(Op),{fmt:v=>v+' %',pp:1}],
  ]);
  chart($('ownC'),P.daily,[['Lankytojai','#FFC978',d=>d[1]],['Peržiūros','#5B6273',d=>d[2]],['Kontaktai','#7CD39A',d=>d[3]]]);
@@ -292,7 +294,7 @@ function render(D){
   ['Įsitraukę apsilankymai',c?c.engagement:null,p?p.engagement:null,{fmt:v=>v+' %',pp:1}],
  ]);
  const NV={new:'Nauji',returning:'Grįžtantys','(not set)':'Nežinoma'};
- $('gaL').innerHTML=ga?list('Miestai',rows2obj(ga.city))+list('Įrenginiai',rows2obj(ga.device),k=>DEV[k]||k)+list('Nauji ir grįžtantys',rows2obj(ga.nvr),k=>NV[k]||k)+list('Šaltiniai',rows2obj(ga.source),k=>k==='(direct)'?'Tiesiogiai':k):'';
+ $('gaL').innerHTML=ga?list('Šalys',rows2obj(ga.country))+list('Miestai',rows2obj(ga.city))+list('Naršyklės kalba',rows2obj(ga.language))+list('Įrenginiai',rows2obj(ga.device),k=>DEV[k]||k)+list('Nauji ir grįžtantys',rows2obj(ga.nvr),k=>NV[k]||k)+list('Šaltiniai',rows2obj(ga.source),k=>k==='(direct)'?'Tiesiogiai':k):'';
 
  const W=D.weeks;
  /* lentelė: rodomos paskutinės 8 savaitės */
@@ -321,7 +323,10 @@ async function load(){let D=null;
  if(first){first=false;gsap.from('.bar,.sec',{y:24,opacity:0,duration:.7,stagger:.08,ease:'power3.out'})}}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{DAYS=+b.dataset.d;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));load()});
 load();
-setInterval(async()=>{if(!live)return;try{const r=await fetch('/api/hit.php?live=1',{cache:'no-store'});const j=await r.json();$('liveN').textContent=j.live}catch(e){}},30000);
+async function rt(){if(!live)return;
+ try{const r=await fetch('/api/hit.php?live=1',{cache:'no-store'});const j=await r.json();$('liveN').textContent=j.live}catch(e){}
+ try{const r=await fetch('/api/realtime.php',{cache:'no-store'});const j=await r.json();$('gaRt').innerHTML=j.ga==null?'':' · Google realiu laiku: <b>'+j.ga+'</b>'}catch(e){}}
+rt();setInterval(rt,30000);
 </script>
 </body>
 </html>

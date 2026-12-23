@@ -102,7 +102,7 @@ foreach ([7, 28, 90] as $n) {
       $tot[$k] = ['users' => (int)$m[0]['value'], 'sessions' => (int)$m[1]['value'], 'views' => (int)$m[2]['value'], 'duration' => round((float)$m[3]['value']), 'engagement' => round((float)$m[4]['value'] * 100, 1), 'new' => (int)$m[5]['value']];
     }
     $p['ga'] = $tot;
-    foreach (['city' => 'city', 'device' => 'deviceCategory', 'nvr' => 'newVsReturning', 'source' => 'sessionSource'] as $key => $dim) {
+    foreach (['city' => 'city', 'country' => 'country', 'language' => 'language', 'device' => 'deviceCategory', 'nvr' => 'newVsReturning', 'source' => 'sessionSource'] as $key => $dim) {
       [$c2, $r2] = http_json($GA, ['dateRanges' => [$cur], 'dimensions' => [['name' => $dim]], 'metrics' => [['name' => 'activeUsers']], 'limit' => 10, 'orderBys' => [['metric' => ['metricName' => 'activeUsers'], 'desc' => true]]], $T);
       if ($c2 === 200) $p['ga'][$key] = $gaRows($r2);
     }

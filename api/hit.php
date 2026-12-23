@@ -41,6 +41,15 @@ $EVENTS  = ['view', 'call', 'viber', 'whatsapp', 'email', 'promo', 'consent_y', 
 $SOURCES = ['google', 'google_ads', 'bing', 'apple', 'alio', 'skelbiu', 'paslaugos', 'facebook', 'kita', 'tiesiogiai'];
 $e = (string)($_POST['e'] ?? '');
 $s = (string)($_POST['s'] ?? '');
+if ($e === 'dur') { // matomas laikas sekundėmis: suma ir apsilankymų skaičius per dieną
+  $t = max(0, min(3600, (int)($_POST['t'] ?? 0))); $first = ($_POST['f'] ?? '') === '1';
+  if ($t > 0) $withLock("$dir/hits.json", function ($data) use ($today, $t, $first) {
+    $data[$today]['_dur']['sum']['x'] = ($data[$today]['_dur']['sum']['x'] ?? 0) + $t;
+    if ($first) $data[$today]['_dur']['n']['x'] = ($data[$today]['_dur']['n']['x'] ?? 0) + 1;
+    return [$data, null];
+  });
+  exit('ok');
+}
 if (!in_array($e, $EVENTS, true)) { http_response_code(400); exit('bad'); }
 if (!in_array($s, $SOURCES, true)) $s = 'kita';
 $d = (($_POST['d'] ?? '') === 'm') ? 'm' : 'd';
@@ -69,7 +78,7 @@ if ($e === 'view') {
 
 $withLock("$dir/hits.json", function ($data) use ($today, $e, $s, $d, $isNew) {
   $total = 0;
-  foreach (($data[$today] ?? []) as $ev) foreach ($ev as $src) foreach ($src as $n) $total += $n;
+  foreach (($data[$today] ?? []) as $k => $ev) if ($k !== '_dur') foreach ($ev as $src) foreach ($src as $n) $total += $n;
   if ($total < 20000) {
     $data[$today][$e][$s][$d] = ($data[$today][$e][$s][$d] ?? 0) + 1;
     if ($isNew) $data[$today]['visitor'][$s][$d] = ($data[$today]['visitor'][$s][$d] ?? 0) + 1;
