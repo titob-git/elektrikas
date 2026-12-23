@@ -1,5 +1,5 @@
 <?php
-// Savaitinis Google duomenų atnaujinimas /analitika puslapiui (paleidžia Hostinger cron pirmadienį ryte).
+// Google duomenų atnaujinimas /analitika puslapiui (Hostinger cron kas 30 min.): einamoji ir 4 ankstesnės savaitės.
 // Naudoja servisinę paskyrą su teise TIK skaityti: Google Analytics (Viewer) ir Search Console (Restricted).
 // Raktas laikomas už public_html ribų: ../../analitika-duomenys/google-key.json
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
@@ -45,11 +45,11 @@ if ($c !== 200 || empty($tok['access_token'])) { $log("Nepavyko gauti prieigos: 
 $T = $tok['access_token'];
 
 $data = json_decode((string)@file_get_contents($outFile), true) ?: ['weeks' => []];
-$lastMon = strtotime('monday last week');
+$thisMon = strtotime('monday this week');
 
-for ($i = WEEKS_BACK - 1; $i >= 0; $i--) {
-  $s = strtotime("-$i week", $lastMon);
-  $start = date('Y-m-d', $s); $end = date('Y-m-d', strtotime('+6 day', $s));
+for ($i = WEEKS_BACK; $i >= 0; $i--) {
+  $s = strtotime("-$i week", $thisMon);
+  $start = date('Y-m-d', $s); $end = $i === 0 ? date('Y-m-d') : date('Y-m-d', strtotime('+6 day', $s));
   $w = [];
   $ga = 'https://analyticsdata.googleapis.com/v1beta/properties/' . GA_PROPERTY . ':runReport';
   $range = [['startDate' => $start, 'endDate' => $end]];

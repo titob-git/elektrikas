@@ -145,7 +145,7 @@ tbody tr:last-child td{border-bottom:0}
 
  <footer class="note">
   <p><b>Apsilankymai ir kontakto paspaudimai</b> – mūsų skaitiklis svetainėje: skaičiuoja visus apsilankymus ir kontakto paspaudimus, be slapukų ir be asmens duomenų. Jūsų pačių apsilankymai iš įrenginių, kuriuose atidarytas šis puslapis, neskaičiuojami.</p>
-  <p><b>Google paieška</b> – skaičiai vėluoja 2–3 dienas, atnaujinami kartą per savaitę, pirmadienį ryte.</p>
+  <p><b>Google</b> – atnaujinama kas 30 min. Google paieškos skaičiai vėluoja 2–3 dienas.</p>
   <p><b>Klientai</b> – pažymėti mygtuku „+ Klientas“.</p>
  </footer>
 </div>
@@ -211,7 +211,7 @@ function delta(cur,prev,lowerBetter){if(cur==null||prev==null)return['',''];if(p
 
 function render(D){
  const W=D.weeks,cur=W[W.length-1],last=W[W.length-2],prev=W[W.length-3];
- document.getElementById('upd').innerHTML='Google duomenys: '+(D.google_updated?new Date(D.google_updated).toLocaleDateString('lt-LT'):'dar neprijungta')+'<br>Kiti – realiu laiku';
+ document.getElementById('upd').innerHTML='Google atnaujinta: '+(D.google_updated?new Date(D.google_updated).toLocaleString('lt-LT',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'dar neprijungta')+'<br>Kiti – realiu laiku';
  document.getElementById('kpiTitle').textContent='Praėjusi savaitė · '+wkNo(last.start)+' sav.';
  document.getElementById('kpiSub').textContent=fmtD(last.start)+' – '+fmtD(last.end)+', palyginta su '+wkLabel(prev);
  const pos=w=>G(w,'gsc.position');
