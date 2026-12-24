@@ -1,5 +1,6 @@
 Options -Indexes
-AddCharset UTF-8 .txt .xml
+AddDefaultCharset UTF-8
+AddType 'text/plain; charset=UTF-8' .txt
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
