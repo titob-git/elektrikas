@@ -31,5 +31,12 @@ Elektriko pagalba teikia elektriko paslaugas Vilniuje ir Kaune. Kainą galima su
 ## Puslapiai
 
 - [Pagrindinis puslapis](https://elektrikopagalba.lt/): paslaugos, kainos ir kontaktai.
+- [Elektros instaliacija](https://elektrikopagalba.lt/elektros-instaliacija/): nauja instaliacija ir atnaujinimas iki 1000 V.
+- [Remontas ir gedimų šalinimas](https://elektrikopagalba.lt/elektros-gedimu-salinimas/): dingusi elektra, trumpasis jungimas, kaistančios rozetės, išsijungiantys automatai.
+- [Elektrinių įrenginių prijungimas](https://elektrikopagalba.lt/elektriniu-irenginiu-prijungimas/): kaitlentės, orkaitės, vandens šildytuvai, šviestuvai, LED juostos.
+- [Elektros skydelių įrengimas ir taisymas](https://elektrikopagalba.lt/elektros-skydeliai/): nauji skydeliai, senų atnaujinimas, automatai ir nuotėkio relės.
+- [Elektrikas Vilniuje](https://elektrikopagalba.lt/elektrikas-vilniuje/): paslaugos ir kainos Vilniuje.
+- [Elektrikas Kaune](https://elektrikopagalba.lt/elektrikas-kaune/): paslaugos ir kainos Kaune.
+- [Dažni klausimai](https://elektrikopagalba.lt/duk/): kaina, miestai, darbai, nuolaida ir kontaktai.
 
 Atnaujinta 2026-12-24.
