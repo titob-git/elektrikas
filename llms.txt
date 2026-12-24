@@ -28,6 +28,44 @@ Elektriko pagalba teikia elektriko paslaugas Vilniuje ir Kaune. Kainą galima su
 - El. paštas: sarutrak@proton.me
 - Svetainė: https://elektrikopagalba.lt/
 
+## Dažni klausimai
+
+### Kiek kainuoja elektriko iškvietimas?
+
+Iškvietimas ir pirma darbo valanda kainuoja 30 €. Kiekviena kita valanda kainuoja 20 €/val.
+
+### Kaip sužinoti kainą prieš atvykstant?
+
+Atsiųskite problemos aprašymą ir nuotraukas per Viber arba WhatsApp. Pagal jas įvertinsime darbų kainą ir pasiūlysime atvykimo laiką.
+
+### Kuriuose miestuose dirbate?
+
+Dirbame Vilniuje ir Kaune. Kainos abiejuose miestuose vienodos.
+
+### Kokius elektros darbus atliekate?
+
+Atliekame keturių tipų darbus: elektros instaliaciją iki 1000 V, remontą ir gedimų šalinimą, elektrinių įrenginių prijungimą ir elektros skydelių įrengimą ir taisymą.
+
+### Ar prijungiate kaitlentes, orkaites ir vandens šildytuvus?
+
+Taip. Prijungiame kaitlentes, orkaites, vandens šildytuvus, šviestuvus ir LED juostas. Prieš prijungdami patikriname, ar esamas kabelis ir automatinis jungiklis tinka prietaiso galiai.
+
+### Ką daryti, jei dingo elektra ar kaista rozetė?
+
+Pirmiausia patikrinkite, ar skydelyje neišsijungė automatinis jungiklis ar nuotėkio relė. Jei rozetė kaista, jaučiate degėsių kvapą ar matote kibirkštis, išjunkite tos grandinės jungiklį ir nebenaudokite rozetės. Tada paskambinkite +370 608 26399 arba parašykite žinutę su nuotrauka.
+
+### Iki kokios įtampos dirbate?
+
+Elektros instaliacijos darbus atliekame iki 1000 V. Tai apima įprastą buto ir namo instaliaciją.
+
+### Ar taikote nuolaidą?
+
+Taip. Pagrindiniame puslapyje įjunkite visas bute esančias šviesas ir gausite 20 % nuolaidos kodą pirmam apsilankymui. Kodas galioja 30 dienų ir taikomas vieną kartą vienam telefono numeriui ar adresui.
+
+### Kaip su jumis susisiekti?
+
+Skambinkite +370 608 26399, rašykite per Viber ar WhatsApp tuo pačiu numeriu arba el. paštu sarutrak@proton.me.
+
 ## Puslapiai
 
 - [Pagrindinis puslapis](https://elektrikopagalba.lt/): paslaugos, kainos ir kontaktai.
