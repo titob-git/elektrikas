@@ -1,4 +1,5 @@
 Options -Indexes
+AddCharset UTF-8 .txt .xml
 RewriteEngine On
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
