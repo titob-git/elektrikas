@@ -66,6 +66,38 @@ Taip. Pagrindiniame puslapyje įjunkite visas bute esančias šviesas ir gausite
 
 Skambinkite +370 608 26399, rašykite per Viber ar WhatsApp tuo pačiu numeriu arba el. paštu sarutrak@proton.me.
 
+### Kiek kainuoja elektriko valanda Vilniuje ar Kaune su atvykimu?
+
+Iškvietimas ir pirma darbo valanda kainuoja 30 €. Kiekviena kita valanda kainuoja 20 €. Kainos Vilniuje ir Kaune vienodos.
+
+### Kiek kainuoja prijungti indukcinę kaitlentę ar orkaitę prie elektros?
+
+Kaina skaičiuojama pagal darbo laiką: pirma valanda su atvykimu 30 €, kita 20 €/val. Atsiųskite prietaiso ir esamo kabelio nuotraukas per Viber ar WhatsApp, ir pasakysime, kiek laiko užtruks.
+
+### Kodėl išmuša automatinį jungiklį, kai įjungiu kelis prietaisus vienu metu?
+
+Dažniausiai grandinė perkrauta: bendra prietaisų galia viršija jungiklio ribą. Jei išmuša ir įjungus vieną prietaisą, gali būti trumpasis jungimas prietaise ar laiduose. Atjunkite prietaisus ir kvieskite elektriką.
+
+### Kodėl išmuša nuotėkio relę ir jos nepavyksta vėl įjungti?
+
+Relė išsijungia, kai srovė nuteka į žemę. Dažnos priežastys: sugedęs prietaisas, drėgmė rozetėje ar dėžutėje, pažeistas laidas. Ištraukite visus prietaisus iš rozečių ir bandykite įjungti relę. Jei neįsijungia, gedimas instaliacijoje.
+
+### Kodėl mirksi ar blyškiai šviečia LED juosta ar LED šviestuvai?
+
+Dažniausios priežastys: per silpnas ar sugedęs maitinimo šaltinis, LED šviestuvams netinkantis šviesos reguliatorius arba atsilaisvinę kontaktai. Patikriname visą grandinę ir pakeičiame netinkamą dalį.
+
+### Kaip suprasti, kad bute reikia keisti seną elektros skydelį?
+
+Ženklai: skydelis kaista ar jaučiamas degėsių kvapas, vis dar naudojami kamštiniai saugikliai, nėra nuotėkio relės arba jungikliai dažnai išsijungia be aiškios priežasties.
+
+### Ką daryti, jei po remonto ar gręžimo sienoje nustojo veikti rozetės?
+
+Išjunkite tos grandinės jungiklį skydelyje ir nebandykite įjungti iš naujo. Gręžiant galėjo būti pažeistas laidas. Paskambinkite arba atsiųskite vietos nuotrauką, gedimą surasime ir sutvarkysime.
+
+### Kaip pasiruošti elektriko vizitui, kad darbai užtruktų kuo trumpiau?
+
+Iš anksto atsiųskite problemos aprašymą ir nuotraukas, užtikrinkite priėjimą prie skydelio ir darbo vietos, o jei jungiamas prietaisas, turėkite jo instrukciją.
+
 ## Puslapiai
 
 - [Pagrindinis puslapis](https://elektrikopagalba.lt/): paslaugos, kainos ir kontaktai.
