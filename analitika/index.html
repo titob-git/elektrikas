@@ -152,6 +152,11 @@ tbody tr:last-child td{border-bottom:0}
  </section>
 
  <section class="sec">
+  <div class="secH"><h2 class="h2">Skelbimai</h2><p class="sub">Kiek žmonių iš skelbimo atėjo į svetainę, susisiekė ir tapo klientais. Skelbimo peržiūros pačiame portale čia nematomos.</p></div>
+  <div class="lists" id="adsL"></div>
+ </section>
+
+ <section class="sec">
   <div class="secH"><h2 class="h2">Google paieška</h2><p class="sub" id="scSub"></p></div>
   <div class="kpis" id="scK"></div>
   <div class="chart" id="scC"></div>
@@ -271,6 +276,13 @@ function render(D){
  ]);
  chart($('ownC'),P.daily,[['Lankytojai','#FFC978',d=>d[1]],['Peržiūros','#5B6273',d=>d[2]],['Kontaktai','#7CD39A',d=>d[3]]]);
  $('ownL').innerHTML=list('Iš kur ateina',O.visitorSource,k=>NAME[k]||k)+list('Ką spaudžia',O.contact,k=>CN[k]||k)+list('Kontaktai pagal šaltinį',O.contactSource,k=>NAME[k]||k)+list('Klientai – iš kur sužinojo',O.clientSource,k=>NAME[k]||k)+list('Įrenginiai',O.device,k=>DEV[k]||k);
+
+ const ADS=[['skelbiu','skelbiu.lt'],['alio','alio.lt']];
+ const n0=(o,k)=>(o&&o[k])||0;
+ $('adsL').innerHTML=ADS.map(([k,n])=>{const R=[['Peržiūros svetainėje',n0(O.source,k),n0(Op.source,k)],['Unikalūs lankytojai',n0(O.visitorSource,k),n0(Op.visitorSource,k)],['Kontakto paspaudimai',n0(O.contactSource,k),n0(Op.contactSource,k)],['Klientai („+ Klientas“)',n0(O.clientSource,k),n0(Op.clientSource,k)]];
+  const mx=Math.max(1,...R.map(r=>r[1]));
+  return `<div class="list"><h3>${n}</h3>${R.map(([l,c,pv])=>`<div class="li" style="--w:${(c/mx*100).toFixed(1)}%"><span>${l}</span><b>${c}<span class="none" style="font-weight:400;font-size:12px"> (ankst. ${pv})</span></b></div>`).join('')}</div>`}).join('');
+ gsap.fromTo('#adsL .li',{opacity:0,x:-8},{opacity:1,x:0,duration:.4,stagger:.04,ease:'power2.out'});
 
  const sc=g&&g.gsc,gr=g&&g.range;
  $('scSub').textContent=gr?fmtD(gr.startDate)+' – '+fmtD(gr.endDate):'';
